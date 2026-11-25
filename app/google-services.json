@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "124007007714",
+    "project_id": "cuidado-gestacional",
+    "storage_bucket": "cuidado-gestacional.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:124007007714:android:a3eceff981b48d2992a5bb",
+        "android_client_info": {
+          "package_name": "com.example.autocuidado"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSAZ1YEWXrLBXayxAtNdwC79wZJuspHNs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

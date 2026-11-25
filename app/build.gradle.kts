@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -33,11 +34,17 @@ android {
 
 dependencies {
     // Import the Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     // Firebase Authentication - Login e cadastro
     implementation("com.google.firebase:firebase-auth")
     // Cloud Firestore - Banco de dados
     implementation("com.google.firebase:firebase-firestore")
+
+    implementation("com.google.firebase:firebase-analytics")
+
+
+
+
 
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)

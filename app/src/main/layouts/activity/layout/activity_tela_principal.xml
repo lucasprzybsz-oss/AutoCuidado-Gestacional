@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.TelaInicialActivity"
+    android:id="@+id/tela_principal"
+    android:background="@color/color_background">
+
+    <include layout="@layout/component_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/dashboard_margin"
+            android:paddingTop="@dimen/dashboard_margin"
+            android:paddingBottom="@dimen/spacing_lg">
+
+            <TextView
+                android:textAppearance="@style/App.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_heading" />
+
+
+
+            <include layout="@layout/component_card_gestation" />
+
+            <include layout="@layout/component_card_weight" />
+
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/App.Card"
+                android:id="@+id/cardMinhasDuvidas"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_padding">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/card_padding"
+                    android:paddingVertical="@dimen/spacing_form">
+                    <ImageView
+                        android:layout_width="@dimen/secondary_card_icon_size"
+                        android:layout_height="@dimen/secondary_card_icon_size"
+                        android:src="@drawable/tela_duvidas"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_form">
+                        <TextView
+                            android:textAppearance="@style/App.Text.Subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_questions" />
+
+                        <TextView
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_questions_description" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            style="@style/App.Card"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_marginTop="@dimen/spacing_compact"
+                            app:cardBackgroundColor="@color/color_panel_soft"
+                            app:cardCornerRadius="@dimen/spacing_md">
+
+                            <TextView
+                                android:textAppearance="@style/App.Text.Badge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="@dimen/spacing_form"
+                                android:paddingVertical="3dp"
+                                android:text="@string/dashboard_questions_pending" />
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="@dimen/screen_margin"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_compact"
+                        android:gravity="end"
+                        android:importantForAccessibility="no"
+                        android:text="@string/dashboard_chevron"
+                        android:textColor="@color/color_text"
+                        android:textSize="@dimen/text_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/App.Card"
+                android:id="@+id/cardAutocuidado"
+                android:focusable="true"
+                android:clickable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/card_padding">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/card_padding"
+                    android:paddingVertical="@dimen/spacing_form">
+                    <ImageView
+                        android:layout_width="@dimen/secondary_card_icon_size"
+                        android:layout_height="@dimen/secondary_card_icon_size"
+                        android:src="@drawable/tela_autocuidado"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_form">
+                        <TextView
+                            android:textAppearance="@style/App.Text.Subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_self_care" />
+
+                        <TextView
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_self_care_description" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="@dimen/screen_margin"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_compact"
+                        android:gravity="end"
+                        android:importantForAccessibility="no"
+                        android:text="@string/dashboard_chevron"
+                        android:textColor="@color/color_text"
+                        android:textSize="@dimen/text_title" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

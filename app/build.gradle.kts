@@ -8,6 +8,16 @@ android {
         version = release(37)
     }
 
+    sourceSets.named("main") {
+        res.directories.addAll(
+            listOf(
+                "src/main/layouts/fragments",
+                "src/main/layouts/activity",
+                "src/main/layouts/component",
+                "src/main/imagens",
+            )
+        )
+    }
     defaultConfig {
         applicationId = "com.example.autocuidado"
         minSdk = 24

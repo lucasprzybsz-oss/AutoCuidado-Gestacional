@@ -1,9 +1,20 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
-    <style name="Base.Theme.AutocuidadoGestacional" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Theme.AutocuidadoGestacional" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="colorPrimary">@color/color_text</item>
+        <item name="colorSecondary">@color/color_panel</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_title</item>
+        <item name="android:windowBackground">@color/color_background</item>
     </style>
 
-    <style name="Theme.AutocuidadoGestacional" parent="Base.Theme.AutocuidadoGestacional" />
+    <style name="LastMenstrualPeriodDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:datePickerStyle">@style/LastMenstrualPeriodPicker</item>
+    </style>
+
+    <style name="LastMenstrualPeriodPicker" parent="android:style/Widget.Material.Light.DatePicker">
+        <item name="android:datePickerMode">spinner</item>
+    </style>
 </resources>

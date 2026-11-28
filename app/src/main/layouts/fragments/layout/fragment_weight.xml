@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.register.fragments.WeightFragment"
+    tools:showIn="@layout/activity_register">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:gravity="top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_form">
+
+            <TextView
+                android:textAppearance="@style/App.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_sm"
+                android:labelFor="@+id/edtPrePregnancyWeight"
+                android:text="@string/weight_before" />
+
+            <EditText
+                style="@style/App.Input"
+                android:id="@id/edtPrePregnancyWeight"
+                android:layout_width="match_parent"
+                android:imeOptions="actionNext"
+                android:inputType="numberDecimal"
+                android:nextFocusForward="@+id/edtCurrentWeight"
+                android:singleLine="true" />
+
+            <TextView
+                android:textAppearance="@style/App.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_input"
+                android:layout_marginBottom="@dimen/spacing_sm"
+                android:labelFor="@id/edtCurrentWeight"
+                android:text="@string/weight_current" />
+
+            <EditText
+                style="@style/App.Input"
+                android:id="@id/edtCurrentWeight"
+                android:layout_width="match_parent"
+                android:imeOptions="actionDone"
+                android:inputType="numberDecimal"
+                android:singleLine="true" />
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

@@ -3,14 +3,15 @@ package com.example.autocuidado.firebase;
 import com.example.autocuidado.callback.Callback;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 // Responsabilidade: Gabriel Olimpio
 public class FirebaseAuth {
-    private final com.google.firebase.auth.FirebaseAuth auth;
+    private final FirebaseAuth auth;
 
     public FirebaseAuth() {
-        auth = com.google.firebase.auth.FirebaseAuth.getInstance();
+        auth = FirebaseAuth.getInstance();
     }
 
     public void cadastrar(

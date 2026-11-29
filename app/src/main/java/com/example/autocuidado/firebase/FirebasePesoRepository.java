@@ -51,6 +51,32 @@ public class FirebasePesoRepository implements PesoRepository {
 
     }
     @Override public void listar(String uid, Callback<List<RegistroPeso>> cb){
+        if(cb == null){
+            throw new NullPointerException("Callback não pode ser nulo.");
+        }
+        if (uid == null || uid.trim().isEmpty()) {
+            cb.onError(new IllegalArgumentException("UID não pode ser nulo ou em branco."));
+            return;
+        }
 
+        db.collection("gestantes")
+                .document(uid)
+                .collection("registrosPeso")
+                .orderBy("data", Query.Direction.ASCENDING)
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    List<RegistroPeso> registros = new ArrayList<>();
+
+                    for(QueryDocumentSnapshot doc: querySnapshot){
+                        String id = doc.getId();
+                        String data = doc.getString("data");
+                        Double peso = doc.getDouble("pesoKg");
+
+                        if (data != null && peso != null) {
+                            registros.add(new RegistroPeso(id, data, peso));
+                        }                    }
+                    cb.onSuccess(registros);
+                })
+                .addOnFailureListener(cb::onError);
     }
 }

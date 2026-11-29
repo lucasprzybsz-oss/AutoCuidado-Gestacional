@@ -1,5 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- IDENTIDADE VISUAL -->
+
+    <color name="color_header">#FFEDD9</color>
+    <color name="color_panel">#EDCAD1</color>
+    <color name="color_background">#FDF6F0</color>
+    <color name="color_button">#FFC9C9</color>
+    <color name="color_accent">#A56A91</color>
+
+    <!-- TIPOGRAFIA -->
+
+    <color name="color_title">#4D3548</color>
+    <color name="color_text">#704767</color>
+    <color name="color_text_secondary">#60565C</color>
+    <color name="color_hint">#857780</color>
+
+    <!-- SUPERFÍCIES E BORDAS -->
+
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_border">#E5D5DD</color>
+    <color name="color_disabled">#E8DFE3</color>
+    <color name="color_divider">#C5A2B7</color>
+
+    <!-- ESTADOS FUNCIONAIS -->
+
+    <color name="color_success">#39734D</color>
+    <color name="color_warning">#94621C</color>
+    <color name="color_error">#B3261E</color>
+
+    <color name="color_accent_text">#4B1941</color>
+    <color name="color_progress">#A0648A</color>
+    <color name="color_panel_soft">#FAE4EA</color>
 </resources>

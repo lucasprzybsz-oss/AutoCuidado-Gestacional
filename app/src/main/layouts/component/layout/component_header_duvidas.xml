@@ -1,0 +1,50 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/header"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dashboard_header_min_height"
+    android:background="@color/color_header"
+    android:paddingHorizontal="@dimen/spacing_md"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Botão voltar -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="43dp"
+        android:layout_height="45dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Voltar"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/seta_esquerda"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/color_text" />
+
+    <!-- Título centralizado -->
+    <TextView
+        android:id="@+id/txtTitle"
+        style="@style/App.Text.Title"
+
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Minhas dúvidas"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintEnd_toStartOf="@id/imgDuvidas"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- Ícone de dúvidas -->
+    <ImageView
+        android:id="@+id/imgDuvidas"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

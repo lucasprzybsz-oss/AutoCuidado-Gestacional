@@ -1,5 +1,6 @@
 package com.example.autocuidado.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -9,6 +10,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -22,5 +24,11 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Intent intent = new Intent(this, TelaInicialActivity.class);
+        startActivity(intent);
+        finish();
+
+
     }
 }

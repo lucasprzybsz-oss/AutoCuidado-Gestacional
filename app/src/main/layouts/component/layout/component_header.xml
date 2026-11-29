@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/color_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:strokeColor="@color/color_header"
+
+    app:cardBackgroundColor="@color/color_header">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/dashboard_header_min_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/card_padding"
+        android:paddingVertical="@dimen/spacing_form">
+
+        <LinearLayout
+            android:id="@+id/linkAna"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:foreground="?attr/selectableItemBackground">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/App.Card"
+                android:layout_width="@dimen/avatar_size"
+                android:layout_height="@dimen/avatar_size"
+                app:cardBackgroundColor="@color/color_panel"
+                app:cardCornerRadius="25dp">
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/spacing_form"
+                android:orientation="vertical">
+
+                <TextView
+                    android:textAppearance="@style/App.Text.Greeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_greeting" />
+
+                <TextView
+                    android:textAppearance="@style/App.Text.Support"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_greeting_support" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="@dimen/button_height"
+            android:layout_height="@dimen/button_height"
+            android:gravity="center"
+            android:text="@string/dashboard_menu_icon"
+            android:textColor="@color/color_text"
+            android:textSize="22sp"
+            android:contentDescription="@string/action_menu" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

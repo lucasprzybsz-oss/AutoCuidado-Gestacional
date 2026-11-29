@@ -15,11 +15,16 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.implementation.SharedPreferencesDuvidaImpl;
+import com.example.autocuidado.interfaces.DuvidaRepository;
 
 public class TelaInicialActivity extends AppCompatActivity {
 
     private CardView cardMinhasDuvidas;
     private Intent telaMinhasDuvidas;
+
+    private DuvidaRepository duvidaRepository;
+    private TextView txtDuvidasPendentes;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +40,11 @@ public class TelaInicialActivity extends AppCompatActivity {
 
         cardMinhasDuvidas = findViewById(R.id.cardMinhasDuvidas);
 
+        duvidaRepository = new SharedPreferencesDuvidaImpl(this);
+        txtDuvidasPendentes = findViewById(R.id.duvidasPendentes);
+        int numDuvidasPendentes = duvidaRepository.contarPendentes();
+        txtDuvidasPendentes.setText(numDuvidasPendentes + " Dúvidas pendentes");
+
         cardMinhasDuvidas.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -43,22 +53,15 @@ public class TelaInicialActivity extends AppCompatActivity {
             }
         });
 
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
 
-
-
+        int pendentes = duvidaRepository.contarPendentes();
+        txtDuvidasPendentes.setText(pendentes + " Dúvidas pendentes");
     }
 
 
-
-    private void setupLink(int viewId, String screenName) {
-        TextView link = findViewById(viewId);
-        link.setPaintFlags(link.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-        link.setFocusable(true);
-        link.setOnClickListener(view -> showPendingScreen(screenName));
-    }
-
-    private void showPendingScreen(String screenName) {
-        Toast.makeText(this, screenName + " em breve", Toast.LENGTH_SHORT).show();
-    }
 }

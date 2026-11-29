@@ -84,6 +84,19 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
         List<Duvida> lista=listar();lista.removeIf(d->d.getId().equals(id));gravar(lista);
     }
 
+    @Override
+    public int contarPendentes() {
+        int total = 0;
+
+        for (Duvida duvida : listar()) {
+            if (!duvida.isConversada()) {
+                total++;
+            }
+        }
+
+        return total;
+    }
+
     private void validar(Duvida d){
         if (d == null) {
             throw new IllegalArgumentException("Dúvida inválida.");

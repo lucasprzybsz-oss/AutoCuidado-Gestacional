@@ -19,4 +19,6 @@ public interface DuvidaRepository {
     void atualizar(Duvida duvida);
     /** Remove a duvida com o id informado. Se o id não existir não faz nada */
     void excluir(String id);
+
+    int contarPendentes();
 }

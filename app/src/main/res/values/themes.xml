@@ -17,4 +17,15 @@
     <style name="LastMenstrualPeriodPicker" parent="android:style/Widget.Material.Light.DatePicker">
         <item name="android:datePickerMode">spinner</item>
     </style>
+
+    <style name="DialogAnimator">
+        <item name="android:windowEnterAnimation">
+            @anim/slider_in_animator
+        </item>
+        <item name="android:windowExitAnimation">
+            @anim/slider_out_animator
+        </item>
+    </style>
+
+
 </resources>

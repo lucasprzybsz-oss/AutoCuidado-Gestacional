@@ -4,6 +4,6 @@
 
     <solid android:color="@color/color_divider"/>
 
-    <corners android:radius="@dimen/radius_small"/>
+    <corners android:radius="@dimen/radius_medium"/>
 
 </shape>

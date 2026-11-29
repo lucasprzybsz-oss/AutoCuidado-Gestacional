@@ -88,12 +88,13 @@
                             app:cardCornerRadius="@dimen/spacing_md">
 
                             <TextView
+                                android:id="@+id/duvidasPendentes"
                                 android:textAppearance="@style/App.Text.Badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingHorizontal="@dimen/spacing_form"
                                 android:paddingVertical="3dp"
-                                android:text="@string/dashboard_questions_pending" />
+                                android:text="0 Dúvidas Pendentes" />
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
 

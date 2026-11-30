@@ -1,15 +1,6 @@
 package com.example.autocuidado.ui;
 
-import android.app.Dialog;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -22,24 +13,19 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.implementation.SharedPreferencesDuvidaImpl;
+import com.example.autocuidado.service.SharedPreferencesDuvidaImpl;
 import com.example.autocuidado.interfaces.DuvidaRepository;
 import com.example.autocuidado.model.Duvida;
-import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.ui.dialog.RegisterDuvidaDialog;
 import com.example.autocuidado.ui.recyclerview.DuvidasRecyclerViewAdapater;
 import com.example.autocuidado.ui.recyclerview.OnDuvidaEstadoAlteradoListener;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class TelaMinhasDuvidas extends AppCompatActivity
         implements OnDuvidaEstadoAlteradoListener {
-
-    private interface OnDuvidaSalva {
-        void onSalvar(Duvida duvida);
-    }
 
     private final List<Duvida> duvidaList = new ArrayList<>();
     private TextView txtDiscussedCount, txtPendingCount;
@@ -57,35 +43,28 @@ public class TelaMinhasDuvidas extends AppCompatActivity
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tela_minhas_duvidas);
+        ViewCompat.setOnApplyWindowInsetsListener(
+                findViewById(R.id.main), (view, insets) -> {
+                    Insets systemBars = insets.getInsets(
+                            WindowInsetsCompat.Type.systemBars()
+                    );
+                    view.setPadding(
+                            systemBars.left,
+                            systemBars.top,
+                            systemBars.right,
+                            systemBars.bottom
+                    );
+                    return insets;
+                }
+        );
+
         inicializarViews();
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         duvidaList.addAll(duvidaRepository.listar());
+
         inicializarRecyclerView();
         atualizarContadores();
-
-        btnNewQuestion.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showBottomDialog(duvida -> {
-                    duvidaRepository.salvar(duvida);
-
-                    int posicao = duvidaList.size();
-                    duvidaList.add(duvida);
-                    duvidasAdapater.notifyItemInserted(posicao);
-
-                    atualizarContadores();
-                });
-            }
-        });
-
-        btnVoltar.setOnClickListener(view -> finish());
-
+        inicializarEventos();
     }
 
     @Override
@@ -95,12 +74,33 @@ public class TelaMinhasDuvidas extends AppCompatActivity
         atualizarContadores();
     }
 
+    private void inicializarEventos() {
+
+        btnNewQuestion.setOnClickListener(v ->
+                RegisterDuvidaDialog.show(
+                        this,
+                        this::salvarDuvida
+                )
+        );
+
+        btnVoltar.setOnClickListener(v -> finish());
+    }
+
+    private void salvarDuvida(Duvida duvida) {
+        duvidaRepository.salvar(duvida);
+
+        int posicao = duvidaList.size();
+        duvidaList.add(duvida);
+        duvidasAdapater.notifyItemInserted(posicao);
+
+        atualizarContadores();
+    }
+
     private void inicializarRecyclerView(){
         recyclerViewMinhasDuvidas.setLayoutManager(new LinearLayoutManager(this));
         duvidasAdapater = new DuvidasRecyclerViewAdapater(duvidaList, this, this);
         recyclerViewMinhasDuvidas.setAdapter(duvidasAdapater);
     }
-
     private void inicializarViews() {
         duvidaRepository = new SharedPreferencesDuvidaImpl(this);
         btnVoltar = findViewById(R.id.btnBack);
@@ -109,65 +109,6 @@ public class TelaMinhasDuvidas extends AppCompatActivity
         txtPendingCount = findViewById(R.id.txtPendingCount);
         btnNewQuestion = findViewById(R.id.btnNewQuestion);
     }
-
-    private void showBottomDialog(OnDuvidaSalva callback) {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.bottom_sheet_nova_duvida);
-
-        ImageButton btnClose = dialog.findViewById(R.id.btnClose);
-        MaterialButton btnSave = dialog.findViewById(R.id.btnSaveQuestion);
-        MaterialButton btnCancel = dialog.findViewById(R.id.btnCancel);
-        MaterialAutoCompleteTextView tipoDuvida = dialog.findViewById(R.id.actCategory);
-        EditText edtDescription = dialog.findViewById(R.id.edtDescription);
-
-        btnClose.setOnClickListener(v -> dialog.dismiss());
-        btnCancel.setOnClickListener(v -> dialog.dismiss());
-
-        btnSave.setOnClickListener(v -> {
-            String categoria = tipoDuvida.getText().toString().trim();
-            String descricao = edtDescription.getText().toString().trim();
-
-            if (categoria.isEmpty()) {
-                tipoDuvida.setError("Selecione uma categoria");
-                tipoDuvida.requestFocus();
-                return;
-            }
-
-            if (descricao.isEmpty()) {
-                edtDescription.setError("Digite uma descrição");
-                edtDescription.requestFocus();
-                return;
-            }
-
-            String id = java.util.UUID.randomUUID().toString();
-            String dataCriacao = new java.text.SimpleDateFormat(
-                    "yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT
-            ).format(new java.util.Date());
-
-            Duvida duvida = new Duvida(id, categoria, descricao, dataCriacao, false);
-            callback.onSalvar(duvida);
-            dialog.dismiss();
-        });
-
-        Window window = dialog.getWindow();
-        if (window != null) {
-            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            window.setGravity(Gravity.BOTTOM);
-            window.setWindowAnimations(R.style.DialogAnimator);
-        }
-
-        dialog.show();
-
-        if (window != null) {
-            window.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            );
-        }
-    }
-
-
     private void atualizarContadores() {
         int conversadas = 0;
         int pendentes = 0;

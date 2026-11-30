@@ -1,11 +1,9 @@
 package com.example.autocuidado.ui;
 
 import android.content.Intent;
-import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,7 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.implementation.SharedPreferencesDuvidaImpl;
+import com.example.autocuidado.service.SharedPreferencesDuvidaImpl;
 import com.example.autocuidado.interfaces.DuvidaRepository;
 
 public class TelaInicialActivity extends AppCompatActivity {

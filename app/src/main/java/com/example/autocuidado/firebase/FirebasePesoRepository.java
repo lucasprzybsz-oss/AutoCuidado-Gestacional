@@ -1,4 +1,5 @@
 package com.example.autocuidado.firebase;
+import java.time.LocalDate;
 import java.util.*;
 
 import com.example.autocuidado.callback.Callback;
@@ -28,7 +29,7 @@ public class FirebasePesoRepository implements PesoRepository {
 
         String uidLimpo = uid.trim();
         double peso = r.getPesoKg();
-        String data = r.getData();
+        String data = r.getData().toString();
 
         if (!Double.isFinite(peso) || peso <= 0) {
             cb.onError(new IllegalArgumentException("Peso deve ser finito e maior que zero."));
@@ -73,7 +74,7 @@ public class FirebasePesoRepository implements PesoRepository {
 
                     for (QueryDocumentSnapshot doc : querySnapshot) {
                         String id = doc.getId();
-                        String data = doc.getString("data");
+                        LocalDate data = LocalDate.parse(doc.getString("data"));
                         Double peso = doc.getDouble("pesoKg");
 
                         if (data != null && peso != null) {

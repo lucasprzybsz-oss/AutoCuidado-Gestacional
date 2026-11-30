@@ -1,19 +1,29 @@
 package com.example.autocuidado.model;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
+
 public class Gestante {
-    private String id, dataUltimaMenstruacao, dataUltrassom, fonteDatacao;
-    private Integer idadeGestacionalUltrassomDias;
+    private String id;
+    private LocalDate dataUltimaMenstruacao;
     private double pesoPreGestacional, altura;
-    public Gestante() {}
-    public Gestante(String id, String dum, String ultrassom, Integer idadeUS, String fonte, double peso, double altura) {
-        this.id=id; this.dataUltimaMenstruacao=dum; this.dataUltrassom=ultrassom;
-        this.idadeGestacionalUltrassomDias=idadeUS; this.fonteDatacao=fonte;
-        this.pesoPreGestacional=peso; this.altura=altura;
+
+    public Gestante(String id, LocalDate dataUltimaMenstruacao, double pesoPreGestacional, double altura) {
+        this.id = id;
+        this.dataUltimaMenstruacao = dataUltimaMenstruacao;
+        this.pesoPreGestacional = pesoPreGestacional;
+        this.altura = altura;
     }
+
     public String getId(){return id;}
-    public String getDataUltimaMenstruacao(){return dataUltimaMenstruacao;}
-    public String getDataUltrassom(){return dataUltrassom;}
-    public Integer getIdadeGestacionalUltrassomDias(){return idadeGestacionalUltrassomDias;}
-    public String getFonteDatacao(){return fonteDatacao;}
+    public int getIdadeGestacionalSemanas() {
+        return (int) ChronoUnit.WEEKS.between(
+                dataUltimaMenstruacao,
+                LocalDate.now()
+        );
+    }
+    public LocalDate getDataUltimaMenstruacao(){return dataUltimaMenstruacao;}
     public double getPesoPreGestacional(){return pesoPreGestacional;}
     public double getAltura(){return altura;}
 }

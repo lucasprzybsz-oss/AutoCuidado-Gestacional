@@ -3,6 +3,8 @@ package com.example.autocuidado.interfaces;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 
+import java.util.List;
+
 public interface PesoService {
 
     /**
@@ -26,4 +28,14 @@ public interface PesoService {
      *                                  ou não for finito
      */
     double calcularGanhoPeso(Gestante gestante, RegistroPeso registro);
+
+
+    double converter_data_semana(
+            Gestante gestante,
+            RegistroPeso registro
+    );
+
+
+
+
 }

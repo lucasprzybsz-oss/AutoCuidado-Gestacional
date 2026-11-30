@@ -1,4 +1,4 @@
-package com.example.autocuidado.implementation;
+package com.example.autocuidado.service;
 import android.content.*;
 
 import com.example.autocuidado.model.Duvida;

@@ -1,7 +1,9 @@
 package com.example.autocuidado.ui.register.fragments;
 
+import com.example.autocuidado.helpers.ValidadorCadastro;
+
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.View;
 import android.widget.EditText;
 
@@ -11,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.ui.LoginActivity;
 import com.example.autocuidado.ui.register.RegisterStep;
 import com.example.autocuidado.ui.register.RegisterViewModel;
 
@@ -30,6 +33,15 @@ public class AccountFragment extends Fragment implements RegisterStep {
         registerViewModel = new ViewModelProvider(requireActivity()).get(RegisterViewModel.class);
         edtEmail = view.findViewById(R.id.edtEmail);
         edtPassword = view.findViewById(R.id.edtPassword);
+        view.findViewById(R.id.txtLogin).setOnClickListener(v -> {
+            Intent login = new Intent(requireContext(), LoginActivity.class);
+            login.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(login);
+            requireActivity().finish();
+        });
+        edtEmail.setText(registerViewModel.getEmail());
+        edtPassword.setSaveEnabled(false);
+        edtPassword.setText(registerViewModel.getPassword());
     }
 
     @Override
@@ -37,11 +49,11 @@ public class AccountFragment extends Fragment implements RegisterStep {
         String email = edtEmail.getText().toString().trim();
         String password = edtPassword.getText().toString();
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (!ValidadorCadastro.emailValido(email)) {
             edtEmail.setError("Informe um e-mail válido");
             return false;
         }
-        if (password.length() < 6) {
+        if (!ValidadorCadastro.senhaValida(password)) {
             edtPassword.setError("Informe pelo menos 6 caracteres");
             return false;
         }

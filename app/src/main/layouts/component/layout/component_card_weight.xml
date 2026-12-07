@@ -47,12 +47,14 @@
             android:textAppearance="@style/App.Text.Metric"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:id="@+id/txtPesoAtual"
             android:text="@string/dashboard_weight_value" />
 
         <TextView
             android:textAppearance="@style/App.Text.CardDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:id="@+id/txtDataUltimoPeso"
             android:text="@string/dashboard_weight_date" />
 
         <com.google.android.material.button.MaterialButton

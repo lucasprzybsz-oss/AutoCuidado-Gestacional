@@ -1,5 +1,7 @@
 package com.example.autocuidado.ui.register.fragments;
 
+import com.example.autocuidado.helpers.ValidadorCadastro;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -29,6 +31,10 @@ public class WeightFragment extends Fragment implements RegisterStep {
         registerViewModel = new ViewModelProvider(requireActivity()).get(RegisterViewModel.class);
         edtPrePregnancyWeight = view.findViewById(R.id.edtPrePregnancyWeight);
         edtCurrentWeight = view.findViewById(R.id.edtCurrentWeight);
+        if (registerViewModel.getPrePregnancyWeightKg() > 0) {
+            edtPrePregnancyWeight.setText(Double.toString(registerViewModel.getPrePregnancyWeightKg()));
+            edtCurrentWeight.setText(Double.toString(registerViewModel.getCurrentWeightKg()));
+        }
     }
 
     @Override
@@ -44,12 +50,9 @@ public class WeightFragment extends Fragment implements RegisterStep {
     }
 
     private Double readWeight(EditText field) {
-        String text = field.getText().toString().trim().replace(',', '.');
-        if (text.matches("[0-9]+(\\.[0-9]+)?")) {
-            double weight = Double.parseDouble(text);
-            if (Double.isFinite(weight) && weight > 0) {
-                return weight;
-            }
+        Double peso = ValidadorCadastro.validarPesoDigitado(field.getText().toString());
+        if (peso != null) {
+            return peso;
         }
 
         field.setError("Informe um peso válido em kg");

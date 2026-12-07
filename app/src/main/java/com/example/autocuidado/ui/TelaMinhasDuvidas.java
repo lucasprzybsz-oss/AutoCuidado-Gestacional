@@ -3,6 +3,7 @@ package com.example.autocuidado.ui;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,13 +14,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.service.SharedPreferencesDuvidaImpl;
-import com.example.autocuidado.interfaces.DuvidaRepository;
+import com.example.autocuidado.firebase.FirebaseAuthService;
+import com.example.autocuidado.firebase.FirebaseDuvidaRepository;
 import com.example.autocuidado.model.Duvida;
 import com.example.autocuidado.ui.dialog.RegisterDuvidaDialog;
 import com.example.autocuidado.ui.recyclerview.DuvidasRecyclerViewAdapater;
 import com.example.autocuidado.ui.recyclerview.OnDuvidaEstadoAlteradoListener;
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +36,8 @@ public class TelaMinhasDuvidas extends AppCompatActivity
 
     private RecyclerView recyclerViewMinhasDuvidas;
 
-    private DuvidaRepository duvidaRepository;
+    private FirebaseDuvidaRepository duvidaRepository;
+    private ListenerRegistration observacao;
     private DuvidasRecyclerViewAdapater duvidasAdapater;
 
 
@@ -58,9 +61,13 @@ public class TelaMinhasDuvidas extends AppCompatActivity
                 }
         );
 
+        String uid = new FirebaseAuthService().obterUidAtual();
+        if (uid == null) {
+            finish();
+            return;
+        }
+        duvidaRepository = new FirebaseDuvidaRepository(uid);
         inicializarViews();
-
-        duvidaList.addAll(duvidaRepository.listar());
 
         inicializarRecyclerView();
         atualizarContadores();
@@ -68,10 +75,34 @@ public class TelaMinhasDuvidas extends AppCompatActivity
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        if (duvidaRepository != null) {
+            observacao = duvidaRepository.observar(duvidas -> {
+                duvidaList.clear();
+                duvidaList.addAll(duvidas);
+                duvidasAdapater.notifyDataSetChanged();
+                atualizarContadores();
+            }, erro -> mostrarErro(R.string.erro_carregar_duvidas));
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        if (observacao != null) {
+            observacao.remove();
+            observacao = null;
+        }
+        super.onStop();
+    }
+
+    @Override
     public void onEstadoAlterado(Duvida duvida, boolean conversada) {
-        duvida.setConversada(conversada);
-        duvidaRepository.atualizar(duvida);
-        atualizarContadores();
+        duvidaRepository.atualizarEstado(duvida.getId(), conversada)
+                .addOnFailureListener(this, erro -> {
+                    duvidasAdapater.notifyDataSetChanged();
+                    mostrarErro(R.string.erro_gravar_duvida);
+                });
     }
 
     private void inicializarEventos() {
@@ -87,13 +118,12 @@ public class TelaMinhasDuvidas extends AppCompatActivity
     }
 
     private void salvarDuvida(Duvida duvida) {
-        duvidaRepository.salvar(duvida);
+        duvidaRepository.salvar(duvida)
+                .addOnFailureListener(this, erro -> mostrarErro(R.string.erro_gravar_duvida));
+    }
 
-        int posicao = duvidaList.size();
-        duvidaList.add(duvida);
-        duvidasAdapater.notifyItemInserted(posicao);
-
-        atualizarContadores();
+    private void mostrarErro(int mensagem) {
+        Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show();
     }
 
     private void inicializarRecyclerView(){
@@ -102,7 +132,6 @@ public class TelaMinhasDuvidas extends AppCompatActivity
         recyclerViewMinhasDuvidas.setAdapter(duvidasAdapater);
     }
     private void inicializarViews() {
-        duvidaRepository = new SharedPreferencesDuvidaImpl(this);
         btnVoltar = findViewById(R.id.btnBack);
         recyclerViewMinhasDuvidas = findViewById(R.id.recyclerDuvida);
         txtDiscussedCount = findViewById(R.id.txtDiscussedCount);
@@ -113,7 +142,7 @@ public class TelaMinhasDuvidas extends AppCompatActivity
         int conversadas = 0;
         int pendentes = 0;
 
-        for (Duvida duvida : duvidaRepository.listar()) {
+        for (Duvida duvida : duvidaList) {
             if (duvida.isConversada()) {
                 conversadas++;
             } else {

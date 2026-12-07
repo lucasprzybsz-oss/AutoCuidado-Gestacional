@@ -1,4 +1,4 @@
-package com.example.autocuidado.service;
+package com.example.autocuidado.sharedpreference;
 import android.content.*;
 
 import com.example.autocuidado.model.Duvida;

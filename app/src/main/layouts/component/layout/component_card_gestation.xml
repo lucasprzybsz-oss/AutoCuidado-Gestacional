@@ -29,12 +29,14 @@
                 android:textAppearance="@style/App.Text.Trimester"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/txtTrimestreGestacional"
                 android:text="@string/dashboard_trimester" />
 
             <TextView
                 android:textAppearance="@style/App.Text.AccentTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/txtIdadeGestacional"
                 android:text="@string/dashboard_gestational_age" />
 
             <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -42,8 +44,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_compact"
                 android:importantForAccessibility="no"
-                android:max="40"
-                android:progress="24"
+                android:id="@+id/progressoGestacional"
+                android:max="280"
                 app:indicatorColor="@color/color_progress"
                 app:trackColor="@color/color_panel_soft"
                 app:trackCornerRadius="@dimen/progress_radius"
@@ -54,6 +56,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
+                android:id="@+id/txtProgressoGestacional"
                 android:text="@string/dashboard_progress" />
 
             <TextView

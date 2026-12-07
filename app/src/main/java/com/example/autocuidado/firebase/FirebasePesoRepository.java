@@ -1,4 +1,6 @@
 package com.example.autocuidado.firebase;
+
+import com.example.autocuidado.helpers.ValidadorCadastro;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -6,7 +8,8 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.helpers.ValidadorData;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.interfaces.PesoRepository;
-import com.google.firebase.firestore.*;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 //Responsabilidade: Rodrigo
 public class FirebasePesoRepository implements PesoRepository {
@@ -18,7 +21,7 @@ public class FirebasePesoRepository implements PesoRepository {
         if (cb == null) {
             throw new NullPointerException("Callback não pode ser nulo.");
         }
-        if (uid == null || uid.trim().isEmpty()) {
+        if (!ValidadorCadastro.preenchido(uid)) {
             cb.onError(new IllegalArgumentException("UID não pode ser nulo ou em branco."));
             return;
         }
@@ -31,7 +34,7 @@ public class FirebasePesoRepository implements PesoRepository {
         double peso = r.getPesoKg();
         String data = r.getData().toString();
 
-        if (!Double.isFinite(peso) || peso <= 0) {
+        if (!ValidadorCadastro.valorPositivo(peso)) {
             cb.onError(new IllegalArgumentException("Peso deve ser finito e maior que zero."));
             return;
         }
@@ -57,7 +60,7 @@ public class FirebasePesoRepository implements PesoRepository {
         if (cb == null) {
             throw new NullPointerException("Callback não pode ser nulo.");
         }
-        if (uid == null || uid.trim().isEmpty()) {
+        if (!ValidadorCadastro.preenchido(uid)) {
             cb.onError(new IllegalArgumentException("UID não pode ser nulo ou em branco."));
             return;
         }
@@ -67,20 +70,24 @@ public class FirebasePesoRepository implements PesoRepository {
         db.collection("gestantes")
                 .document(uidLimpo)
                 .collection("registrosPeso")
-                .orderBy("data", Query.Direction.ASCENDING)
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
                     List<RegistroPeso> registros = new ArrayList<>();
 
-                    for (QueryDocumentSnapshot doc : querySnapshot) {
-                        String id = doc.getId();
-                        LocalDate data = LocalDate.parse(doc.getString("data"));
-                        Double peso = doc.getDouble("pesoKg");
-
-                        if (data != null && peso != null) {
-                            registros.add(new RegistroPeso(id, data, peso));
+                    try {
+                        for (QueryDocumentSnapshot doc : querySnapshot) {
+                            String data = doc.getString("data");
+                            Double peso = doc.getDouble("pesoKg");
+                            if (!ValidadorCadastro.registroPesoValido(data, peso)) {
+                                throw new IllegalStateException("Registro de peso inválido: " + doc.getId());
+                            }
+                            registros.add(new RegistroPeso(LocalDate.parse(data), peso));
                         }
+                    } catch (RuntimeException erro) {
+                        cb.onError(erro);
+                        return;
                     }
+                    registros.sort(Comparator.comparing(RegistroPeso::getData));
                     cb.onSuccess(registros);
                 })
                 .addOnFailureListener(cb::onError);

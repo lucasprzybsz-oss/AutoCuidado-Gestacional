@@ -5,11 +5,17 @@ import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.callback.Callback;
+import com.example.autocuidado.firebase.FirebaseAuthService;
+import com.example.autocuidado.firebase.FirebaseGestanteRepository;
+import com.example.autocuidado.model.PerfilGestante;
+import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
 import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -25,10 +31,60 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Intent intent = new Intent(this, TelaInicialActivity.class);
-        startActivity(intent);
+        carregarSessao();
+    }
+
+    private void carregarSessao() {
+
+        String uid = new FirebaseAuthService().obterUidAtual();
+        if (uid == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
+        SharedPreferencesPerfilGestante armazenamento = new SharedPreferencesPerfilGestante(this);
+        PerfilGestante perfilLocal = armazenamento.carregar(uid);
+        if (perfilLocal != null) {
+            abrirTelaInicial(perfilLocal);
+            return;
+        }
+
+        new FirebaseGestanteRepository().buscarPorId(uid, new Callback<PerfilGestante>() {
+            @Override
+            public void onSuccess(PerfilGestante perfil) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                if (perfil == null) {
+                    abrirRegistro();
+                    return;
+                }
+                armazenamento.salvar(uid, perfil);
+                abrirTelaInicial(perfil);
+            }
+
+            @Override
+            public void onError(Exception erro) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                new AlertDialog.Builder(MainActivity.this)
+                        .setMessage("Não foi possível carregar o seu cadastro.")
+                        .setPositiveButton("Tentar novamente", (dialog, which) -> carregarSessao())
+                        .setNegativeButton("Fechar", (dialog, which) -> finish())
+                        .show();
+            }
+        });
+    }
+
+    private void abrirTelaInicial(PerfilGestante perfil) {
+        startActivity(TelaInicialActivity.criarIntent(this, perfil));
         finish();
+    }
 
-
+    private void abrirRegistro() {
+        startActivity(new Intent(this, RegisterActivity.class));
+        finish();
     }
 }

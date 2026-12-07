@@ -6,19 +6,33 @@
     <string name="register_step_account">Etapa 1 de 3</string>
     <string name="action_next">Avançar</string>
     <string name="action_back">Voltar</string>
-    <string name="dashboard_greeting">Olá, Ana!</string>
+    <string name="dashboard_greeting">Olá!</string>
+    <string name="dashboard_greeting_name">Olá, %1$s!</string>
+    <string name="dashboard_trimester_number">%1$dº trimestre</string>
+    <string name="dashboard_gestation_duration">%1$s e %2$s</string>
+    <string name="dashboard_gestation_progress_format">%1$d de %2$d semanas</string>
+    <string name="dashboard_weight_format">%1$s kg</string>
+    <string name="dashboard_weight_date_format">Último registro em %1$s</string>
+    <plurals name="dashboard_gestation_weeks">
+        <item quantity="one">%d semana</item>
+        <item quantity="other">%d semanas</item>
+    </plurals>
+    <plurals name="dashboard_gestation_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
     <string name="dashboard_greeting_support">Como você está?</string>
     <string name="dashboard_menu_icon">☰</string>
     <string name="action_menu">Menu</string>
     <string name="dashboard_heading">Minha gestação</string>
-    <string name="dashboard_trimester">Segundo trimestre</string>
-    <string name="dashboard_gestational_age">24 semanas e 3 dias</string>
-    <string name="dashboard_progress">24 de 40 semanas</string>
+    <string name="dashboard_trimester">Trimestre indisponível</string>
+    <string name="dashboard_gestational_age">Idade gestacional indisponível</string>
+    <string name="dashboard_progress"></string>
     <string name="dashboard_open_gestation">Ver minha gestação  ›</string>
     <string name="dashboard_weight">Meu peso</string>
     <string name="dashboard_history">Ver histórico</string>
-    <string name="dashboard_weight_value">70,0 kg</string>
-    <string name="dashboard_weight_date">Último registro em 20/11</string>
+    <string name="dashboard_weight_value">Sem peso registrado</string>
+    <string name="dashboard_weight_date"></string>
     <string name="dashboard_register_weight">Registrar peso</string>
     <string name="dashboard_questions">Minhas dúvidas</string>
     <string name="dashboard_questions_description">Faça perguntas para seu profissional.</string>
@@ -37,4 +51,7 @@
     <string name="gestation_date_hint">dd/mm/aaaa</string>
     <string name="weight_before">Peso antes da gestação (kg)</string>
     <string name="weight_current">Peso atual (kg)</string>
+    <string name="erro_carregar_duvidas">Não foi possível carregar as dúvidas.</string>
+    <string name="erro_gravar_duvida">Não foi possível gravar a dúvida.</string>
+    <string name="total_duvidas_pendentes">%1$d Dúvidas pendentes</string>
 </resources>

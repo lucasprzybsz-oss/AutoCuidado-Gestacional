@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/loginRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    tools:context=".ui.LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_margin"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/borda_layout"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_form">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/caixa_cadastro"
+            android:padding="@dimen/spacing_form"
+            android:accessibilityHeading="true"
+            android:text="@string/login_title"
+            android:textAppearance="@style/App.Text.RegisterTitle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:labelFor="@+id/edtEmail"
+            android:text="@string/account_email"
+            android:textAppearance="@style/App.Text.Label" />
+
+        <EditText
+            android:id="@id/edtEmail"
+            style="@style/App.Input"
+            android:layout_width="match_parent"
+            android:autofillHints="emailAddress"
+            android:hint="@string/account_email_hint"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:labelFor="@+id/edtPassword"
+            android:text="@string/account_password"
+            android:textAppearance="@style/App.Text.Label" />
+
+        <EditText
+            android:id="@id/edtPassword"
+            style="@style/App.Input"
+            android:layout_width="match_parent"
+            android:autofillHints="password"
+            android:hint="@string/account_password_hint"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword"
+            android:saveEnabled="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecoverPassword"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/login_recover"
+            android:textAllCaps="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogin"
+            style="@style/App.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/login_submit" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCreateAccount"
+            style="@style/App.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/login_create_account" />
+
+    </LinearLayout>
+</ScrollView>

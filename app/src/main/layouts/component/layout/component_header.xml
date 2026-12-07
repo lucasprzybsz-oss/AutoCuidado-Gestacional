@@ -49,6 +49,7 @@
                     android:textAppearance="@style/App.Text.Greeting"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:id="@+id/txtSaudacaoGestante"
                     android:text="@string/dashboard_greeting" />
 
                 <TextView

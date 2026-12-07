@@ -1,5 +1,6 @@
 package com.example.autocuidado.service;
 
+import com.example.autocuidado.helpers.ValidadorCadastro;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.interfaces.PesoService;
@@ -16,7 +17,7 @@ public class PesoServiceImpl implements PesoService {
 
         double peso = g.getPesoPreGestacional();
         double altura = g.getAltura();
-        if (!Double.isFinite(peso)|| peso <=0 || !Double.isFinite(altura) || altura <=0) {
+        if (!ValidadorCadastro.valorPositivo(peso) || !ValidadorCadastro.valorPositivo(altura)) {
             throw new IllegalArgumentException("Peso pré-gestacional e altura devem ser positivos e finitos.");
         }
         return peso/(altura*altura);
@@ -30,8 +31,8 @@ public class PesoServiceImpl implements PesoService {
         double pesoPreGestacional = g.getPesoPreGestacional();
         double pesoRegistrado = r.getPesoKg();
 
-        if (!Double.isFinite(pesoPreGestacional) || pesoPreGestacional <= 0
-                || !Double.isFinite(pesoRegistrado) || pesoRegistrado <= 0) {
+        if (!ValidadorCadastro.valorPositivo(pesoPreGestacional)
+                || !ValidadorCadastro.valorPositivo(pesoRegistrado)) {
             throw new IllegalArgumentException(
                     "Os pesos devem ser positivos e finitos.");
         }
@@ -44,17 +45,13 @@ public class PesoServiceImpl implements PesoService {
             Gestante gestante,
             RegistroPeso registro
     ) {
-        long dias = ChronoUnit.DAYS.between(
-                gestante.getDataUltimaMenstruacao(),
-                registro.getData()
-        );
-
-        if (dias < 0) {
+        if (!ValidadorCadastro.dataNaoAnterior(registro.getData(), gestante.getDataUltimaMenstruacao())) {
             throw new IllegalArgumentException(
                     "Registro anterior à DUM."
             );
         }
 
+        long dias = ChronoUnit.DAYS.between(gestante.getDataUltimaMenstruacao(), registro.getData());
         return dias / 7.0;
     }
 

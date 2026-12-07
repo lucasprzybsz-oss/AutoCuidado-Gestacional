@@ -1,6 +1,7 @@
 package com.example.autocuidado.ui.register.fragments;
 
-import android.app.DatePickerDialog;
+import com.example.autocuidado.helpers.ValidadorCadastro;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -15,7 +16,7 @@ import com.example.autocuidado.R;
 import com.example.autocuidado.ui.register.RegisterStep;
 import com.example.autocuidado.ui.register.RegisterViewModel;
 
-import java.util.Calendar;
+import java.time.LocalDate;
 import java.util.Locale;
 
 public class GestationalFragment extends Fragment implements RegisterStep {
@@ -38,8 +39,14 @@ public class GestationalFragment extends Fragment implements RegisterStep {
         edtHeight = view.findViewById(R.id.edtHeight);
         btnLastMenstrualPeriod = view.findViewById(R.id.btnLastMenstrualPeriod);
 
+        if (registerViewModel.getHeightCm() > 0) {
+            edtHeight.setText(Integer.toString(registerViewModel.getHeightCm()));
+        }
         if (savedInstanceState != null) {
             lastMenstrualPeriod = savedInstanceState.getString(DATE_KEY);
+        }
+        if (lastMenstrualPeriod == null) {
+            lastMenstrualPeriod = registerViewModel.getLastMenstrualPeriod();
         }
         if (lastMenstrualPeriod != null) {
             String[] date = lastMenstrualPeriod.split("-");
@@ -48,57 +55,38 @@ public class GestationalFragment extends Fragment implements RegisterStep {
         btnLastMenstrualPeriod.setOnClickListener(v -> showDatePicker());
     }
 
-    private void showDatePicker() {
-        Calendar today = Calendar.getInstance();
-        int initialYear = today.get(Calendar.YEAR);
-        int initialMonth = today.get(Calendar.MONTH);
-        int initialDay = today.get(Calendar.DAY_OF_MONTH);
-
-        if (lastMenstrualPeriod != null) {
-            String[] date = lastMenstrualPeriod.split("-");
-            initialYear = Integer.parseInt(date[0]);
-            initialMonth = Integer.parseInt(date[1]) - 1;
-            initialDay = Integer.parseInt(date[2]);
-        }
-
-        DatePickerDialog picker = new DatePickerDialog(
-                requireContext(),
-                R.style.LastMenstrualPeriodDialog,
-                (datePicker, year, month, day) -> {
-                    lastMenstrualPeriod = String.format(
-                            Locale.ROOT, "%04d-%02d-%02d", year, month + 1, day);
-                    btnLastMenstrualPeriod.setText(String.format(
-                            Locale.ROOT, "%02d/%02d/%04d", day, month + 1, year));
-                    btnLastMenstrualPeriod.setError(null);
-                },
-                initialYear,
-                initialMonth,
-                initialDay
-        );
-
-        picker.getDatePicker().setMaxDate(today.getTimeInMillis());
-        picker.show();
-    }
-
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(DATE_KEY, lastMenstrualPeriod);
     }
 
+    private void showDatePicker() {
+        LocalDate dataInicial = lastMenstrualPeriod == null
+                ? LocalDate.now()
+                : LocalDate.parse(lastMenstrualPeriod);
+
+        DatePickerDialogFactory.create(
+                requireContext(),
+                dataInicial,
+                (datePicker, year, month, day) -> {
+                    lastMenstrualPeriod = LocalDate.of(year, month + 1, day).toString();
+
+                    btnLastMenstrualPeriod.setText(String.format(
+                            Locale.ROOT, "%02d/%02d/%04d", day, month + 1, year));
+                    btnLastMenstrualPeriod.setError(null);
+                }
+        ).show();
+    }
+
     @Override
     public boolean onNext() {
-        int heightCm;
-        try {
-            heightCm = Integer.parseInt(edtHeight.getText().toString().trim());
-        } catch (NumberFormatException exception) {
-            heightCm = 0;
-        }
-        if (heightCm <= 0) {
+        Integer heightCm = ValidadorCadastro.validarAlturaDigitada(edtHeight.getText().toString());
+        if (heightCm == null) {
             edtHeight.setError("Informe uma altura válida em cm");
             return false;
         }
-        if (lastMenstrualPeriod == null) {
+        if (!ValidadorCadastro.dataAteHoje(lastMenstrualPeriod)) {
             btnLastMenstrualPeriod.setError("Selecione a data da última menstruação");
             return false;
         }

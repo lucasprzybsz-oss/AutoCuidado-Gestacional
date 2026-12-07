@@ -1,5 +1,7 @@
 package com.example.autocuidado.firebase;
 
+import com.example.autocuidado.helpers.ValidadorCadastro;
+
 import com.example.autocuidado.callback.Callback;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -38,23 +40,24 @@ public class FirebaseAuthService {
                 .addOnCompleteListener(task -> entregarResultado(task, callback));
     }
 
+    public void redefinirSenha(String email, Callback<Void> callback) {
+        if (!ValidadorCadastro.emailValido(email)) {
+            callback.onError(new IllegalArgumentException("Informe um e-mail válido."));
+            return;
+        }
+        auth.sendPasswordResetEmail(email.trim())
+                .addOnSuccessListener(callback::onSuccess)
+                .addOnFailureListener(callback::onError);
+    }
+
     public String obterUidAtual() {
         FirebaseUser usuario = auth.getCurrentUser();
         return usuario == null ? null : usuario.getUid();
     }
 
-    //função só pra teste, remover depois
     public String obterEmailAtual() {
         FirebaseUser usuario = auth.getCurrentUser();
         return usuario == null ? null : usuario.getEmail();
-    }
-
-    public boolean isUsuarioLogado() {
-        return auth.getCurrentUser() != null;
-    }
-
-    public void deslogar() {
-        auth.signOut();
     }
 
     private boolean validarCredenciais(
@@ -62,8 +65,7 @@ public class FirebaseAuthService {
             String senha,
             Callback<String> callback
     ){
-        if (email == null || email.trim().isEmpty()
-                || senha == null || senha.isEmpty()) {
+        if (!ValidadorCadastro.credenciaisPreenchidas(email, senha)) {
             callback.onError(
                     new IllegalArgumentException("Preencha o e-mail e a senha."));
             return false;
@@ -76,9 +78,13 @@ public class FirebaseAuthService {
             Callback<String> callback
     ) {
         if (tarefa.isSuccessful()) {
-            FirebaseUser usuario = auth.getCurrentUser();
-            String uid = usuario == null ? null : usuario.getUid();
-            callback.onSuccess(uid);
+            AuthResult resultado = tarefa.getResult();
+            FirebaseUser usuario = resultado == null ? null : resultado.getUser();
+            if (usuario == null) {
+                callback.onError(new IllegalStateException("Autenticação sem usuário."));
+                return;
+            }
+            callback.onSuccess(usuario.getUid());
         } else {
             Exception e = tarefa.getException();
             callback.onError(e != null ? e : new Exception("Falha na autenticação."));

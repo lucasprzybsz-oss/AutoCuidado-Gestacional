@@ -13,7 +13,7 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
     private final SharedPreferences prefs;
 
     public SharedPreferencesDuvidaImpl(Context context){
-        prefs = context.getSharedPreferences("duvidas_demo",Context.MODE_PRIVATE);
+        prefs = SharedPreferencesFactory.create(context, "duvidas_demo");
     }
 
     @Override public List<Duvida> listar(){
@@ -52,7 +52,7 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
             // Falhou antes de gravar: nada foi alterado em disco
             throw new IllegalStateException("Falha ao converter as dúvidas para JSON.", e);
         }
-        prefs.edit().putString(CHAVE, a.toString()).apply();
+        SharedPreferencesFactory.gravar(prefs, CHAVE, a.toString());
     }
 
     @Override public void salvar(Duvida d){

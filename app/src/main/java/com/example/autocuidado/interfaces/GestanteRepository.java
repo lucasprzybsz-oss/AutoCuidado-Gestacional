@@ -6,5 +6,6 @@ import com.example.autocuidado.model.PerfilGestante;
 
 public interface GestanteRepository {
     void salvar(Gestante gestante,String uid, Callback<Void> callback);
-    void buscarPorId(String uid, Callback<PerfilGestante> callback);
+    void salvarCadastro(PerfilGestante perfil, String uid, Callback<Void> callback);
+    void buscarPorId(String uid, Callback<Gestante> callback);
 }

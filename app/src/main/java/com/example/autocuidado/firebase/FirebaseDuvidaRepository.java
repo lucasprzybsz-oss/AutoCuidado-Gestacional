@@ -3,7 +3,6 @@ package com.example.autocuidado.firebase;
 import com.example.autocuidado.model.Duvida;
 import com.example.autocuidado.service.PerfilGestanteJsonService;
 import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
@@ -35,11 +34,6 @@ public final class FirebaseDuvidaRepository {
 
     public Task<Void> atualizarEstado(String id, boolean conversada) {
         return colecao.document(id).update("conversada", conversada);
-    }
-
-    public Task<List<Duvida>> listar() {
-        return colecao.orderBy("criadaEm").get().onSuccessTask(snapshot ->
-                Tasks.forResult(converter(snapshot)));
     }
 
     public ListenerRegistration observar(Consumer<List<Duvida>> aoAtualizar,

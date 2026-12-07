@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui.recyclerview;
+package com.example.autocuidado.ui.duvidas;
 
 import android.content.Context;
 import android.view.LayoutInflater;

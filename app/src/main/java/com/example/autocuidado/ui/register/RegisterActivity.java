@@ -1,7 +1,5 @@
 package com.example.autocuidado.ui.register;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
-
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -17,12 +15,12 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.firebase.FirebaseGestanteRepository;
-import com.example.autocuidado.model.PerfilGestante;
+import androidx.annotation.NonNull;
+import androidx.lifecycle.ViewModel;
 import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
-import com.example.autocuidado.ui.TelaInicialActivity;
+import com.example.autocuidado.ui.home.TelaInicialActivity;
 import com.example.autocuidado.ui.register.fragments.AccountFragment;
 import com.example.autocuidado.ui.register.fragments.GestationalFragment;
 import com.example.autocuidado.ui.register.fragments.PersonalFragment;
@@ -37,6 +35,16 @@ public class RegisterActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        registerViewModel = new ViewModelProvider(this, new ViewModelProvider.Factory() {
+            @NonNull
+            @Override
+            public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+                return modelClass.cast(new RegisterViewModel(
+                        new FirebaseAuthService(),
+                        new FirebaseGestanteRepository(),
+                        new SharedPreferencesPerfilGestante(getApplicationContext())));
+            }
+        }).get(RegisterViewModel.class);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_register);
         setupButtons();
@@ -46,8 +54,6 @@ public class RegisterActivity extends AppCompatActivity {
             return insets;
         });
 
-        registerViewModel = new ViewModelProvider(this)
-                .get(RegisterViewModel.class);
 
         txtTitle = findViewById(R.id.txtTitle);
         txtStep = findViewById(R.id.txtStep);
@@ -68,12 +74,8 @@ public class RegisterActivity extends AppCompatActivity {
         registerViewModel.getRegistrationResult().observe(this, result -> {
             savingBackCallback.setEnabled(result == RegisterViewModel.Result.SAVING);
             if (result == RegisterViewModel.Result.SAVED) {
-                PerfilGestante perfil = registerViewModel.getPerfilSalvo();
-                String uid = new FirebaseAuthService().obterUidAtual();
-                if (uid != null) {
-                    new SharedPreferencesPerfilGestante(this).salvar(uid, perfil);
-                }
-                startActivity(TelaInicialActivity.criarIntent(this, perfil));
+                startActivity(TelaInicialActivity.criarIntent(
+                        this, registerViewModel.getGestanteSalva()));
                 finish();
             } else {
                 findViewById(R.id.btnNext).setEnabled(result != RegisterViewModel.Result.SAVING);
@@ -185,66 +187,7 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void finishRegistration() {
-        if (registerViewModel.isSaving()) {
-            return;
-        }
-        PerfilGestante perfil = registerViewModel.criarPerfilGestante();
-        String email = registerViewModel.getEmail();
-        String senha = registerViewModel.getPassword();
-        if (perfil == null || !ValidadorCadastro.emailValido(email)
-                || !ValidadorCadastro.senhaValida(senha)) {
-            registerViewModel.informarResultado(RegisterViewModel.Result.INCOMPLETE);
-            return;
-        }
-
-        registerViewModel.informarResultado(RegisterViewModel.Result.SAVING);
-        FirebaseAuthService auth = new FirebaseAuthService();
-        String uid = auth.obterUidAtual();
-        if (uid != null && email.equalsIgnoreCase(auth.obterEmailAtual())) {
-            FirebaseGestanteRepository repositorio = new FirebaseGestanteRepository();
-            repositorio.buscarPorId(uid, new Callback<PerfilGestante>() {
-                @Override
-                public void onSuccess(PerfilGestante perfilExistente) {
-                    if (perfilExistente == null) {
-                        salvarGestante(perfil, uid);
-                    } else {
-                        registerViewModel.confirmarCadastro(perfilExistente);
-                    }
-                }
-
-                @Override
-                public void onError(Exception erro) {
-                    registerViewModel.informarResultado(RegisterViewModel.Result.FAILED);
-                }
-            });
-            return;
-        }
-
-        auth.cadastrar(email, senha, new Callback<String>() {
-            @Override
-            public void onSuccess(String uidCriado) {
-                salvarGestante(perfil, uidCriado);
-            }
-
-            @Override
-            public void onError(Exception erro) {
-                registerViewModel.informarResultado(RegisterViewModel.Result.FAILED);
-            }
-        });
-    }
-
-    private void salvarGestante(PerfilGestante perfil, String uid) {
-        new FirebaseGestanteRepository().salvarCadastro(perfil, uid, new Callback<Void>() {
-            @Override
-            public void onSuccess(Void ignorado) {
-                registerViewModel.confirmarCadastro(perfil);
-            }
-
-            @Override
-            public void onError(Exception erro) {
-                registerViewModel.informarResultado(RegisterViewModel.Result.FAILED);
-            }
-        });
+        registerViewModel.salvarCadastro();
     }
 
     private void previousStep() {

@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui.dialog;
+package com.example.autocuidado.ui.duvidas;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -6,6 +6,8 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.ui.dialog.BottomDialogFactory;
+import com.example.autocuidado.ui.dialog.OnSalvarDados;
 import com.example.autocuidado.model.Duvida;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;

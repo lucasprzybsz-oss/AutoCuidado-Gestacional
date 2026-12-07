@@ -24,7 +24,7 @@ public final class PerfilGestanteJsonService {
     }
 
     public static JSONObject paraJson(PerfilGestante perfil) {
-        return new JSONObject(paraFirestore(perfil));
+        return new JSONObject(perfilParaMapa(perfil));
     }
 
     public static PerfilGestante deArquivoJson(File arquivo) throws IOException, JSONException {
@@ -72,7 +72,7 @@ public final class PerfilGestanteJsonService {
         return gestanteDeJson(dados);
     }
 
-    private static Gestante gestanteDeJson(JSONObject dados) throws JSONException {
+    public static Gestante gestanteDeJson(JSONObject dados) throws JSONException {
         return new Gestante(
                 lerData(dados, "dataUltimaMenstruacao"),
                 dados.getDouble("pesoPreGestacional"),
@@ -132,7 +132,7 @@ public final class PerfilGestanteJsonService {
         return peso;
     }
 
-    public static Map<String, Object> paraFirestore(PerfilGestante perfil) {
+    private static Map<String, Object> perfilParaMapa(PerfilGestante perfil) {
         List<Map<String, Object>> pesos = new ArrayList<>();
         for (RegistroPeso registro : perfil.getPesos()) {
             pesos.add(pesoParaFirestore(registro));

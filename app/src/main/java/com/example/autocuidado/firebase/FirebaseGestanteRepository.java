@@ -33,6 +33,7 @@ public class FirebaseGestanteRepository implements GestanteRepository {
         salvarCadastro(new PerfilGestante(gestante, Collections.emptyList()), uid, callback);
     }
 
+    @Override
     public void salvarCadastro(PerfilGestante perfil, String uid, Callback<Void> callback) {
         if (perfil == null || !ValidadorCadastro.preenchido(uid)) {
             callback.onError(new IllegalArgumentException("Perfil ou UID inválido."));
@@ -57,7 +58,7 @@ public class FirebaseGestanteRepository implements GestanteRepository {
     }
 
     @Override
-    public void buscarPorId(String uid, Callback<PerfilGestante> callback) {
+    public void buscarPorId(String uid, Callback<Gestante> callback) {
         if (!ValidadorCadastro.preenchido(uid)) {
             callback.onError(new IllegalArgumentException("UID inválido."));
             return;
@@ -79,21 +80,7 @@ public class FirebaseGestanteRepository implements GestanteRepository {
                         return;
                     }
 
-                    new FirebasePesoRepository().listar(uidLimpo, new Callback<List<RegistroPeso>>() {
-                        @Override
-                        public void onSuccess(List<RegistroPeso> pesos) {
-                            new FirebaseDuvidaRepository(uidLimpo).listar()
-                                    .addOnSuccessListener(duvidas -> callback.onSuccess(
-                                            new PerfilGestante(gestante, pesos, duvidas)))
-                                    .addOnFailureListener(erro -> callback.onSuccess(
-                                            new PerfilGestante(gestante, pesos)));
-                        }
-
-                        @Override
-                        public void onError(Exception erro) {
-                            callback.onError(erro);
-                        }
-                    });
+                    callback.onSuccess(gestante);
                 })
                 .addOnFailureListener(callback::onError);
     }

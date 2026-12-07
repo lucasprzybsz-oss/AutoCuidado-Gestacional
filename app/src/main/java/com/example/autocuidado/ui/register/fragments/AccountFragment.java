@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.ui.LoginActivity;
+import com.example.autocuidado.ui.auth.LoginActivity;
 import com.example.autocuidado.ui.register.RegisterStep;
 import com.example.autocuidado.ui.register.RegisterViewModel;
 

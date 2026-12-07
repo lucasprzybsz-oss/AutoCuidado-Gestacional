@@ -6,7 +6,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.autocuidado.callback.Callback;
+import com.example.autocuidado.firebase.FirebaseAuthService;
+import com.example.autocuidado.interfaces.GestanteRepository;
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
 
@@ -18,7 +22,10 @@ public class RegisterViewModel extends ViewModel {
     enum Result { SAVING, SAVED, FAILED, INCOMPLETE }
 
     private final MutableLiveData<Result> registrationResult = new MutableLiveData<>();
-    private PerfilGestante perfilSalvo;
+    private final FirebaseAuthService auth;
+    private final GestanteRepository repositorio;
+    private final SharedPreferencesPerfilGestante cache;
+    private Gestante gestanteSalva;
     private double prePregnancyWeightKg;
     private double currentWeightKg;
     private int heightCm;
@@ -27,6 +34,13 @@ public class RegisterViewModel extends ViewModel {
     private String password;
     private String fullName;
     private String birthDate;
+
+    RegisterViewModel(FirebaseAuthService auth, GestanteRepository repositorio,
+                      SharedPreferencesPerfilGestante cache) {
+        this.auth = auth;
+        this.repositorio = repositorio;
+        this.cache = cache;
+    }
 
     LiveData<Result> getRegistrationResult() {
         return registrationResult;
@@ -48,18 +62,74 @@ public class RegisterViewModel extends ViewModel {
         return new PerfilGestante(gestante, Collections.singletonList(pesoInicial));
     }
 
-    void informarResultado(Result resultado) {
-        registrationResult.setValue(resultado);
+    void salvarCadastro() {
+        if (isSaving()) {
+            return;
+        }
+        PerfilGestante perfil = criarPerfilGestante();
+        if (perfil == null || !ValidadorCadastro.emailValido(email)
+                || !ValidadorCadastro.senhaValida(password)) {
+            registrationResult.setValue(Result.INCOMPLETE);
+            return;
+        }
+
+        registrationResult.setValue(Result.SAVING);
+        String uid = auth.obterUidAtual();
+        if (uid != null && email.trim().equalsIgnoreCase(auth.obterEmailAtual())) {
+            repositorio.buscarPorId(uid, new Callback<Gestante>() {
+                @Override
+                public void onSuccess(Gestante existente) {
+                    if (existente == null) {
+                        persistirCadastro(perfil, uid);
+                    } else {
+                        confirmarCadastro(existente, uid);
+                    }
+                }
+
+                @Override
+                public void onError(Exception erro) {
+                    registrationResult.setValue(Result.FAILED);
+                }
+            });
+            return;
+        }
+
+        auth.cadastrar(email, password, new Callback<String>() {
+            @Override
+            public void onSuccess(String uidCriado) {
+                persistirCadastro(perfil, uidCriado);
+            }
+
+            @Override
+            public void onError(Exception erro) {
+                registrationResult.setValue(Result.FAILED);
+            }
+        });
     }
 
-    void confirmarCadastro(PerfilGestante perfil) {
-        perfilSalvo = perfil;
+    private void persistirCadastro(PerfilGestante perfil, String uid) {
+        repositorio.salvarCadastro(perfil, uid, new Callback<Void>() {
+            @Override
+            public void onSuccess(Void ignorado) {
+                confirmarCadastro(perfil.getGestante(), uid);
+            }
+
+            @Override
+            public void onError(Exception erro) {
+                registrationResult.setValue(Result.FAILED);
+            }
+        });
+    }
+
+    private void confirmarCadastro(Gestante gestante, String uid) {
+        cache.salvar(uid, gestante);
+        gestanteSalva = gestante;
         password = null;
-        informarResultado(Result.SAVED);
+        registrationResult.setValue(Result.SAVED);
     }
 
-    PerfilGestante getPerfilSalvo() {
-        return perfilSalvo;
+    Gestante getGestanteSalva() {
+        return gestanteSalva;
     }
 
     public void setPersonalData(String fullName, String birthDate) {

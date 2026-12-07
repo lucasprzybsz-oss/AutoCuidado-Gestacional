@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui;
+package com.example.autocuidado.ui.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.ui.MainActivity;
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.helpers.ValidadorCadastro;

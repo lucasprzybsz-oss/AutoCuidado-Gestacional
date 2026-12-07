@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.LoginActivity"
+            android:name=".ui.auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -30,7 +30,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.TelaInicialActivity"
+            android:name=".ui.home.TelaInicialActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.peso.HistoricoPesoActivity"
             android:exported="false" />
 
         <meta-data
@@ -38,7 +42,7 @@
             android:resource="@array/preloaded_fonts" />
 
         <activity
-            android:name=".ui.TelaMinhasDuvidas"
+            android:name=".ui.duvidas.TelaMinhasDuvidas"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

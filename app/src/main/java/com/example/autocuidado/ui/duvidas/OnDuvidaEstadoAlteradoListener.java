@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui.recyclerview;
+package com.example.autocuidado.ui.duvidas;
 
 import com.example.autocuidado.model.Duvida;
 

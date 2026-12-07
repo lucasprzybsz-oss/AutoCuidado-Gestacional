@@ -2,7 +2,15 @@ package com.example.autocuidado.firebase;
 
 import com.example.autocuidado.helpers.ValidadorCadastro;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+import com.example.autocuidado.service.PerfilGestanteJsonService;
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior;
 
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.helpers.ValidadorData;
@@ -43,9 +51,8 @@ public class FirebasePesoRepository implements PesoRepository {
             return;
         }
 
-        Map<String, Object> dados = new HashMap<>();
-        dados.put("data", data);
-        dados.put("pesoKg", peso);
+        Map<String, Object> dados = PerfilGestanteJsonService.pesoParaFirestore(r);
+        dados.put("criadoEm", FieldValue.serverTimestamp());
 
         db.collection("gestantes")
                 .document(uidLimpo)
@@ -74,8 +81,18 @@ public class FirebasePesoRepository implements PesoRepository {
                 .addOnSuccessListener(querySnapshot -> {
                     List<RegistroPeso> registros = new ArrayList<>();
 
+                    List<QueryDocumentSnapshot> documentos = new ArrayList<>();
+                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                        documentos.add(doc);
+                    }
                     try {
-                        for (QueryDocumentSnapshot doc : querySnapshot) {
+                        documentos.sort(Comparator
+                                .comparing((QueryDocumentSnapshot doc) -> doc.getString("data"),
+                                        Comparator.nullsFirst(Comparator.naturalOrder()))
+                                .thenComparing(doc -> doc.getTimestamp("criadoEm",
+                                                ServerTimestampBehavior.ESTIMATE),
+                                        Comparator.nullsFirst(Comparator.<Timestamp>naturalOrder())));
+                        for (QueryDocumentSnapshot doc : documentos) {
                             String data = doc.getString("data");
                             Double peso = doc.getDouble("pesoKg");
                             if (!ValidadorCadastro.registroPesoValido(data, peso)) {
@@ -87,7 +104,6 @@ public class FirebasePesoRepository implements PesoRepository {
                         cb.onError(erro);
                         return;
                     }
-                    registros.sort(Comparator.comparing(RegistroPeso::getData));
                     cb.onSuccess(registros);
                 })
                 .addOnFailureListener(cb::onError);

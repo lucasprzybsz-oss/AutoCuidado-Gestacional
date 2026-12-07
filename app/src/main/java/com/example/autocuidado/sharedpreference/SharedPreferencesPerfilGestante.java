@@ -5,14 +5,12 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.Nullable;
 
-import com.example.autocuidado.model.PerfilGestante;
+import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.service.PerfilGestanteJsonService;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.time.format.DateTimeParseException;
 import java.util.Objects;
 
 public final class SharedPreferencesPerfilGestante {
@@ -26,20 +24,16 @@ public final class SharedPreferencesPerfilGestante {
         preferences = SharedPreferencesFactory.create(context, ARQUIVO);
     }
 
-    public void salvar(String uid, PerfilGestante dados) {
+    public void salvar(String uid, Gestante dados) {
         String chave = CHAVE + "_" + Objects.requireNonNull(uid);
-        JSONObject perfil = PerfilGestanteJsonService.paraJson(dados);
+        JSONObject perfil = new JSONObject(PerfilGestanteJsonService.gestanteParaFirestore(dados));
         SharedPreferencesFactory.gravar(preferences, chave, perfil.toString());
     }
 
 
     @Nullable
-    public PerfilGestante carregar(String uid) {
-        return carregarDaChave(CHAVE + "_" + Objects.requireNonNull(uid));
-    }
-
-    @Nullable
-    private PerfilGestante carregarDaChave(String chave) {
+    public Gestante carregar(String uid) {
+        String chave = CHAVE + "_" + Objects.requireNonNull(uid);
         try {
             String valor = preferences.getString(chave, null);
             if (valor == null) {
@@ -47,17 +41,14 @@ public final class SharedPreferencesPerfilGestante {
             }
 
             JSONObject perfil = new JSONObject(valor);
-            if (!perfil.has("gestante")) {
-                // Formato gravado pelas versões anteriores.
-                JSONObject formatoAtual = new JSONObject();
-                formatoAtual.put("gestante", perfil);
-                formatoAtual.put("pesos", perfil.getJSONArray("registrosPeso"));
-                formatoAtual.put("duvidas", new JSONArray());
-                perfil = formatoAtual;
+            JSONObject dados = perfil.optJSONObject("gestante");
+            Gestante gestante = PerfilGestanteJsonService.gestanteDeJson(
+                    dados == null ? perfil : dados);
+            if (dados != null || perfil.has("registrosPeso")) {
+                salvar(uid, gestante);
             }
-            return PerfilGestanteJsonService.deJson(perfil);
-        } catch (JSONException | DateTimeParseException | IllegalArgumentException
-                 | ClassCastException erro) {
+            return gestante;
+        } catch (JSONException | RuntimeException erro) {
             return null;
         }
     }

@@ -54,4 +54,14 @@
     <string name="erro_carregar_duvidas">Não foi possível carregar as dúvidas.</string>
     <string name="erro_gravar_duvida">Não foi possível gravar a dúvida.</string>
     <string name="total_duvidas_pendentes">%1$d Dúvidas pendentes</string>
+    <string name="peso_carregando">Carregando registros de peso…</string>
+    <string name="peso_erro_carregar">Não foi possível carregar o peso.</string>
+    <string name="peso_erro_salvar">Não foi possível salvar o peso.</string>
+    <string name="peso_em_kg">Peso (kg)</string>
+    <string name="peso_salvar">Salvar</string>
+    <string name="peso_invalido">Informe um peso válido em kg.</string>
+    <string name="peso_eixos">Semana gestacional × peso (kg)</string>
+    <string name="peso_registro">%1$s  •  %2$s kg</string>
+    <string name="peso_historico_titulo">Histórico de peso</string>
+    <string name="duvidas_carregando">Carregando dúvidas…</string>
 </resources>

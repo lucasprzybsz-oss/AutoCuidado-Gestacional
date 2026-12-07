@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui;
+package com.example.autocuidado.ui.duvidas;
 
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -17,9 +17,6 @@ import com.example.autocuidado.R;
 import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.firebase.FirebaseDuvidaRepository;
 import com.example.autocuidado.model.Duvida;
-import com.example.autocuidado.ui.dialog.RegisterDuvidaDialog;
-import com.example.autocuidado.ui.recyclerview.DuvidasRecyclerViewAdapater;
-import com.example.autocuidado.ui.recyclerview.OnDuvidaEstadoAlteradoListener;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.firestore.ListenerRegistration;
 

@@ -1,37 +1,27 @@
 package com.example.autocuidado.service;
-import com.github.mikephil.charting.data.Entry;
+
+import com.example.autocuidado.interfaces.PesoService;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
+import com.github.mikephil.charting.data.Entry;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public final class PesoChartService {
+    private PesoChartService() {}
 
-
-    private static float getX(
-            Gestante gestante,
-            RegistroPeso registro
-    ) {
-        // Calcular semana gestacional
-        return 0f;
-    }
-
-    private static float getY(
-            Gestante gestante,
-            RegistroPeso registro
-    ) {
-        // Calcular ganho de peso acumulado
-        return 0f;
-    }
-
-    public static List<Entry> gerarPontos(
-            Gestante gestante,
-            List<RegistroPeso> registros
-    ) {
-        // Processar e ordenar os pontos
-        return null;
+    public static List<Entry> gerarPontos(Gestante gestante, List<RegistroPeso> registros) {
+        PesoService calculos = new PesoServiceImpl();
+        List<Entry> pontos = new ArrayList<>();
+        for (RegistroPeso registro : registros) {
+            if (!registro.getData().isBefore(gestante.getDataUltimaMenstruacao())) {
+                float semana = (float) calculos.converter_data_semana(gestante, registro);
+                pontos.add(new Entry(semana, (float) registro.getPesoKg()));
+            }
+        }
+        pontos.sort(Comparator.comparingDouble(Entry::getX));
+        return pontos;
     }
 }
-
-
-

@@ -9,9 +9,20 @@ android {
         version = release(37)
     }
 
+    sourceSets.named("main") {
+        res.directories.addAll(
+            listOf(
+                "src/main/layouts/fragments",
+                "src/main/layouts/activity",
+                "src/main/layouts/component",
+                "src/main/imagens",
+            )
+        )
+    }
+
     defaultConfig {
         applicationId = "com.example.autocuidado"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -41,6 +52,10 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
 
     implementation("com.google.firebase:firebase-analytics")
+
+
+
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 
 
 

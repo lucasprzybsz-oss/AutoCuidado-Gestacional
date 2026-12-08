@@ -1,10 +1,31 @@
 package com.example.autocuidado.model;
-public class RegistroPeso {
-    private String id, data;
-    private double pesoKg;
-    public RegistroPeso(){}
-    public RegistroPeso(String id,String data,double pesoKg){this.id=id;this.data=data;this.pesoKg=pesoKg;}
-    public String getId(){return id;}
-    public String getData(){return data;}
-    public double getPesoKg(){return pesoKg;}
+
+import com.example.autocuidado.helpers.ValidadorCadastro;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.Objects;
+
+public class RegistroPeso implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private final LocalDate data;
+    private final double pesoKg;
+
+    public RegistroPeso(LocalDate data, double pesoKg) {
+        this.data = Objects.requireNonNull(data, "Informe a data do peso.");
+        if (!ValidadorCadastro.valorPositivo(pesoKg)) {
+            throw new IllegalArgumentException("Informe um peso positivo e finito.");
+        }
+        this.pesoKg = pesoKg;
+    }
+
+
+    public LocalDate getData() {
+        return data;
+    }
+
+    public double getPesoKg() {
+        return pesoKg;
+    }
 }

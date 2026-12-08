@@ -1,5 +1,6 @@
 package com.example.autocuidado.model;
-public class Duvida {
+public class Duvida implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
     private String id, categoria, descricao, dataCriacao;
     private boolean conversada;
     public Duvida(){}

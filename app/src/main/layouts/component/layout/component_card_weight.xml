@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/App.Card"
+    android:id="@+id/cardMeuPeso"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/card_padding">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/card_padding"
+        android:paddingVertical="@dimen/spacing_form">
+        <ImageView
+            android:layout_width="@dimen/secondary_card_icon_size"
+            android:layout_height="@dimen/secondary_card_icon_size"
+            android:src="@drawable/tela_balanca"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_form">
+            <TextView
+                android:textAppearance="@style/App.Text.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_weight" />
+
+            <TextView
+                android:textAppearance="@style/App.Text.CardDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_weight_description" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/App.Card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/spacing_compact"
+                app:cardBackgroundColor="@color/color_panel_soft"
+                app:cardCornerRadius="@dimen/spacing_md">
+
+                <TextView
+                    android:id="@+id/txtPesoAtual"
+                    android:textAppearance="@style/App.Text.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/spacing_form"
+                    android:paddingVertical="3dp"
+                    android:text="@string/dashboard_weight_empty"
+                    tools:text="Último registro: 80 kg" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="@dimen/screen_margin"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_compact"
+            android:gravity="end"
+            android:importantForAccessibility="no"
+            android:text="@string/dashboard_chevron"
+            android:textColor="@color/color_text"
+            android:textSize="@dimen/text_title" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,4 +1,4 @@
-package com.example.autocuidado.implementation;
+package com.example.autocuidado.sharedpreference;
 import android.content.*;
 
 import com.example.autocuidado.model.Duvida;
@@ -13,7 +13,7 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
     private final SharedPreferences prefs;
 
     public SharedPreferencesDuvidaImpl(Context context){
-        prefs = context.getSharedPreferences("duvidas_demo",Context.MODE_PRIVATE);
+        prefs = SharedPreferencesFactory.create(context, "duvidas_demo");
     }
 
     @Override public List<Duvida> listar(){
@@ -52,7 +52,7 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
             // Falhou antes de gravar: nada foi alterado em disco
             throw new IllegalStateException("Falha ao converter as dúvidas para JSON.", e);
         }
-        prefs.edit().putString(CHAVE, a.toString()).apply();
+        SharedPreferencesFactory.gravar(prefs, CHAVE, a.toString());
     }
 
     @Override public void salvar(Duvida d){
@@ -82,6 +82,19 @@ public class SharedPreferencesDuvidaImpl implements DuvidaRepository {
 
     @Override public void excluir(String id){
         List<Duvida> lista=listar();lista.removeIf(d->d.getId().equals(id));gravar(lista);
+    }
+
+    @Override
+    public int contarPendentes() {
+        int total = 0;
+
+        for (Duvida duvida : listar()) {
+            if (!duvida.isConversada()) {
+                total++;
+            }
+        }
+
+        return total;
     }
 
     private void validar(Duvida d){

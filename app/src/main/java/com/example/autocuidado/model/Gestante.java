@@ -1,6 +1,6 @@
 package com.example.autocuidado.model;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

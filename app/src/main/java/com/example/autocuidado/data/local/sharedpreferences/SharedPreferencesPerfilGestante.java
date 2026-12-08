@@ -1,4 +1,4 @@
-package com.example.autocuidado.sharedpreference;
+package com.example.autocuidado.data.local.sharedpreferences;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
 
 import com.example.autocuidado.model.PerfilGestante;
-import com.example.autocuidado.service.PerfilGestanteJsonService;
+import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 
 import org.json.JSONArray;
 import org.json.JSONException;

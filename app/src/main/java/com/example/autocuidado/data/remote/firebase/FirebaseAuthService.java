@@ -1,6 +1,6 @@
-package com.example.autocuidado.firebase;
+package com.example.autocuidado.data.remote.firebase;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import com.example.autocuidado.callback.Callback;
 import com.google.android.gms.tasks.Task;

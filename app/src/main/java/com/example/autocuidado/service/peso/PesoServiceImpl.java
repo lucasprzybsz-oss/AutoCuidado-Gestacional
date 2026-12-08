@@ -1,9 +1,8 @@
-package com.example.autocuidado.service;
+package com.example.autocuidado.service.peso;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.interfaces.PesoService;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

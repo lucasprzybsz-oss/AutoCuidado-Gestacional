@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui.register.fragments;
+package com.example.autocuidado.ui.dialog;
 
 import android.app.DatePickerDialog;
 import android.content.Context;

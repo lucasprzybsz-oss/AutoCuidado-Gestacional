@@ -1,4 +1,4 @@
-package com.example.autocuidado.ui.dialog;
+package com.example.autocuidado.ui.peso;
 
 import android.app.DatePickerDialog;
 import android.app.Dialog;
@@ -9,12 +9,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.helpers.ValidadorCadastro;
-import com.example.autocuidado.interfaces.PesoService;
+import com.example.autocuidado.validation.ValidadorCadastro;
+import com.example.autocuidado.service.peso.PesoService;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.service.PesoServiceImpl;
-import com.example.autocuidado.ui.register.fragments.DatePickerDialogFactory;
+import com.example.autocuidado.service.peso.PesoServiceImpl;
+import com.example.autocuidado.ui.dialog.DatePickerDialogFactory;
+import com.example.autocuidado.ui.dialog.BottomDialogFactory;
+import com.example.autocuidado.ui.dialog.OnSalvarDados;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import java.time.LocalDate;

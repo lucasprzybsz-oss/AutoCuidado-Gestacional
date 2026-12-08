@@ -1,6 +1,6 @@
 package com.example.autocuidado.ui.register.fragments;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import android.os.Bundle;
 import android.view.View;
@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.ui.dialog.DatePickerDialogFactory;
 import com.example.autocuidado.ui.register.RegisterStep;
 import com.example.autocuidado.ui.register.RegisterViewModel;
 

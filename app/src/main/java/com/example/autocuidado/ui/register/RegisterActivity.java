@@ -16,11 +16,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.firebase.FirebaseGestanteRepository;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.data.remote.firebase.FirebaseGestanteRepository;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
-import com.example.autocuidado.repository.PerfilGestanteRepository;
+import com.example.autocuidado.data.repository.PerfilGestanteRepository;
 import com.example.autocuidado.ui.home.TelaInicialActivity;
 import com.example.autocuidado.ui.register.fragments.AccountFragment;
 import com.example.autocuidado.ui.register.fragments.GestationalFragment;

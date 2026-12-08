@@ -1,11 +1,12 @@
-package com.example.autocuidado.ui.dialog;
+package com.example.autocuidado.ui.perfil;
 
 import android.app.Dialog;
 import android.content.Context;
 import android.widget.TextView;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.ui.dialog.BottomDialogFactory;
+import com.example.autocuidado.validation.ValidadorCadastro;
 import com.example.autocuidado.model.Gestante;
 
 import java.text.NumberFormat;

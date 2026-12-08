@@ -1,24 +1,24 @@
-package com.example.autocuidado.firebase;
+package com.example.autocuidado.data.remote.firebase;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-import com.example.autocuidado.service.PerfilGestanteJsonService;
+import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.DocumentSnapshot.ServerTimestampBehavior;
 
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.helpers.ValidadorData;
+import com.example.autocuidado.validation.ValidadorData;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.interfaces.PesoRepository;
-import com.example.autocuidado.interfaces.PesoService;
+import com.example.autocuidado.data.repository.PesoRepository;
+import com.example.autocuidado.service.peso.PesoService;
 import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.service.PesoServiceImpl;
+import com.example.autocuidado.service.peso.PesoServiceImpl;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.Source;

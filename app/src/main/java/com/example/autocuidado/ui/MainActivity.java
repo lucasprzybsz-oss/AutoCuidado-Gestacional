@@ -14,10 +14,10 @@ import com.example.autocuidado.R;
 import com.example.autocuidado.ui.auth.LoginActivity;
 import com.example.autocuidado.ui.home.TelaInicialActivity;
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.firebase.FirebaseGestanteRepository;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.data.remote.firebase.FirebaseGestanteRepository;
 import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.repository.PerfilGestanteRepository;
+import com.example.autocuidado.data.repository.PerfilGestanteRepository;
 import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {

@@ -16,15 +16,13 @@ import androidx.core.content.IntentCompat;
 
 import com.example.autocuidado.R;
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.firebase.FirebasePesoRepository;
-import com.example.autocuidado.interfaces.PesoRepository;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.data.remote.firebase.FirebasePesoRepository;
+import com.example.autocuidado.data.repository.PesoRepository;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.service.PesoChartConfig;
-import com.example.autocuidado.service.PesoChartService;
-import com.example.autocuidado.service.PesoServiceImpl;
-import com.example.autocuidado.ui.dialog.RegisterPesoDialog;
+import com.example.autocuidado.service.peso.PesoChartService;
+import com.example.autocuidado.service.peso.PesoServiceImpl;
 import com.github.mikephil.charting.charts.LineChart;
 
 import java.text.NumberFormat;

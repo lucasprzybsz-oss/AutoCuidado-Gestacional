@@ -1,4 +1,4 @@
-package com.example.autocuidado.interfaces;
+package com.example.autocuidado.service.peso;
 
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;

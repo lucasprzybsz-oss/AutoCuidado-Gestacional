@@ -1,4 +1,4 @@
-package com.example.autocuidado.helpers;
+package com.example.autocuidado.validation;
 
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;

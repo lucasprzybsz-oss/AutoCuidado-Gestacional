@@ -16,8 +16,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.autocuidado.R;
 import com.example.autocuidado.ui.MainActivity;
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.validation.ValidadorCadastro;
 import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class LoginActivity extends AppCompatActivity {

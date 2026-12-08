@@ -1,4 +1,4 @@
-package com.example.autocuidado.repository;
+package com.example.autocuidado.data.repository;
 
 import android.content.Context;
 
@@ -8,7 +8,7 @@ import com.example.autocuidado.model.Duvida;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
+import com.example.autocuidado.data.local.sharedpreferences.SharedPreferencesPerfilGestante;
 
 import java.util.Collections;
 import java.util.List;

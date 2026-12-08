@@ -1,4 +1,4 @@
-package com.example.autocuidado.interfaces;
+package com.example.autocuidado.data.repository;
 import com.example.autocuidado.model.Duvida;
 
 import java.util.List;

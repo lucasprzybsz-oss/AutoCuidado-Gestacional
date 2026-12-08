@@ -1,6 +1,6 @@
 package com.example.autocuidado.ui.register.fragments;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import android.os.Bundle;
 import android.view.View;

@@ -1,4 +1,4 @@
-package com.example.autocuidado.service;
+package com.example.autocuidado.data.mapper;
 
 import com.example.autocuidado.model.Duvida;
 import com.example.autocuidado.model.Gestante;

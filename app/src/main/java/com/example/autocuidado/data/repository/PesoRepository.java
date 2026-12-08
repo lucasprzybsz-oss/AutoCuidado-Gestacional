@@ -1,4 +1,4 @@
-package com.example.autocuidado.interfaces;
+package com.example.autocuidado.data.repository;
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;

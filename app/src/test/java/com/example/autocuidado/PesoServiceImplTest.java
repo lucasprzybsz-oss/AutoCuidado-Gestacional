@@ -2,7 +2,7 @@ package com.example.autocuidado;
 
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.service.PesoServiceImpl;
+import com.example.autocuidado.service.peso.PesoServiceImpl;
 
 import org.junit.Test;
 

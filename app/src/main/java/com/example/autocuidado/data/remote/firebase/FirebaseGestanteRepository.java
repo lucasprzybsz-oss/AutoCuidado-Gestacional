@@ -1,13 +1,13 @@
-package com.example.autocuidado.firebase;
+package com.example.autocuidado.data.remote.firebase;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.interfaces.GestanteRepository;
+import com.example.autocuidado.data.repository.GestanteRepository;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
-import com.example.autocuidado.service.PerfilGestanteJsonService;
+import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.SetOptions;

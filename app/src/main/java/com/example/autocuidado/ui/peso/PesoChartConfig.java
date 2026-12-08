@@ -1,4 +1,4 @@
-package com.example.autocuidado.service;
+package com.example.autocuidado.ui.peso;
 
 import android.content.Context;
 

@@ -1,7 +1,7 @@
-package com.example.autocuidado.firebase;
+package com.example.autocuidado.data.remote.firebase;
 
 import com.example.autocuidado.model.Duvida;
-import com.example.autocuidado.service.PerfilGestanteJsonService;
+import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;

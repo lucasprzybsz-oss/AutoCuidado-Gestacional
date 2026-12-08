@@ -14,8 +14,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.firebase.FirebaseDuvidaRepository;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.data.remote.firebase.FirebaseDuvidaRepository;
 import com.example.autocuidado.model.Duvida;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.firestore.ListenerRegistration;

@@ -1,4 +1,4 @@
-package com.example.autocuidado.sharedpreference;
+package com.example.autocuidado.data.local.sharedpreferences;
 
 import android.content.Context;
 import android.content.SharedPreferences;

@@ -1,16 +1,16 @@
 package com.example.autocuidado.ui.register;
 
-import com.example.autocuidado.helpers.ValidadorCadastro;
+import com.example.autocuidado.validation.ValidadorCadastro;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.autocuidado.callback.Callback;
-import com.example.autocuidado.firebase.FirebaseAuthService;
-import com.example.autocuidado.interfaces.GestanteRepository;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
+import com.example.autocuidado.data.repository.GestanteRepository;
 import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.repository.PerfilGestanteRepository;
+import com.example.autocuidado.data.repository.PerfilGestanteRepository;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
 

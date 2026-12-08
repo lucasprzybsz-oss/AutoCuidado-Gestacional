@@ -1,6 +1,5 @@
-package com.example.autocuidado.service;
+package com.example.autocuidado.service.peso;
 
-import com.example.autocuidado.interfaces.PesoService;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.github.mikephil.charting.data.Entry;

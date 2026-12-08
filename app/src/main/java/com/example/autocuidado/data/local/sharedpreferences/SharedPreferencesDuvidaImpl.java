@@ -1,8 +1,8 @@
-package com.example.autocuidado.sharedpreference;
+package com.example.autocuidado.data.local.sharedpreferences;
 import android.content.*;
 
 import com.example.autocuidado.model.Duvida;
-import com.example.autocuidado.interfaces.DuvidaRepository;
+import com.example.autocuidado.data.repository.DuvidaRepository;
 
 import org.json.*;
 import java.util.*;

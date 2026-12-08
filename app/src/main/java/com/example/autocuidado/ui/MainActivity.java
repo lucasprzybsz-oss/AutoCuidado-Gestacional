@@ -17,7 +17,7 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.firebase.FirebaseGestanteRepository;
 import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
+import com.example.autocuidado.repository.PerfilGestanteRepository;
 import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -45,10 +45,9 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        SharedPreferencesPerfilGestante armazenamento = new SharedPreferencesPerfilGestante(this);
-        Gestante perfilLocal = armazenamento.carregar(uid);
-        if (perfilLocal != null) {
-            abrirTelaInicial(perfilLocal);
+        PerfilGestanteRepository armazenamento = new PerfilGestanteRepository(this);
+        if (armazenamento.carregar(uid) != null) {
+            abrirTelaInicial();
             return;
         }
 
@@ -62,8 +61,8 @@ public class MainActivity extends AppCompatActivity {
                     abrirRegistro();
                     return;
                 }
-                armazenamento.salvar(uid, perfil);
-                abrirTelaInicial(perfil);
+                armazenamento.atualizarCadastro(uid, perfil);
+                abrirTelaInicial();
             }
 
             @Override
@@ -80,8 +79,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void abrirTelaInicial(Gestante perfil) {
-        startActivity(TelaInicialActivity.criarIntent(this, perfil));
+    private void abrirTelaInicial() {
+        startActivity(new Intent(this, TelaInicialActivity.class));
         finish();
     }
 

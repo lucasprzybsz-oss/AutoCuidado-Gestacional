@@ -18,6 +18,7 @@ import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.interfaces.PesoRepository;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.Source;
 
 //Responsabilidade: Rodrigo
 public class FirebasePesoRepository implements PesoRepository {
@@ -64,6 +65,14 @@ public class FirebasePesoRepository implements PesoRepository {
 
     @Override
     public void listar(String uid, Callback<List<RegistroPeso>> cb) {
+        listar(uid, Source.DEFAULT, cb);
+    }
+
+    public void listarDoServidor(String uid, Callback<List<RegistroPeso>> cb) {
+        listar(uid, Source.SERVER, cb);
+    }
+
+    private void listar(String uid, Source origem, Callback<List<RegistroPeso>> cb) {
         if (cb == null) {
             throw new NullPointerException("Callback não pode ser nulo.");
         }
@@ -77,7 +86,7 @@ public class FirebasePesoRepository implements PesoRepository {
         db.collection("gestantes")
                 .document(uidLimpo)
                 .collection("registrosPeso")
-                .get()
+                .get(origem)
                 .addOnSuccessListener(querySnapshot -> {
                     List<RegistroPeso> registros = new ArrayList<>();
 

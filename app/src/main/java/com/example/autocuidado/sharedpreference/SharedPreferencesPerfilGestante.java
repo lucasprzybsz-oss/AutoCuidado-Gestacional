@@ -5,9 +5,10 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.Nullable;
 
-import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.service.PerfilGestanteJsonService;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -24,15 +25,15 @@ public final class SharedPreferencesPerfilGestante {
         preferences = SharedPreferencesFactory.create(context, ARQUIVO);
     }
 
-    public void salvar(String uid, Gestante dados) {
+    public void salvar(String uid, PerfilGestante dados) {
         String chave = CHAVE + "_" + Objects.requireNonNull(uid);
-        JSONObject perfil = new JSONObject(PerfilGestanteJsonService.gestanteParaFirestore(dados));
+        JSONObject perfil = PerfilGestanteJsonService.paraJson(dados);
         SharedPreferencesFactory.gravar(preferences, chave, perfil.toString());
     }
 
 
     @Nullable
-    public Gestante carregar(String uid) {
+    public PerfilGestante carregar(String uid) {
         String chave = CHAVE + "_" + Objects.requireNonNull(uid);
         try {
             String valor = preferences.getString(chave, null);
@@ -41,13 +42,17 @@ public final class SharedPreferencesPerfilGestante {
             }
 
             JSONObject perfil = new JSONObject(valor);
-            JSONObject dados = perfil.optJSONObject("gestante");
-            Gestante gestante = PerfilGestanteJsonService.gestanteDeJson(
-                    dados == null ? perfil : dados);
-            if (dados != null || perfil.has("registrosPeso")) {
-                salvar(uid, gestante);
+            if (perfil.has("gestante")) {
+                return PerfilGestanteJsonService.deJson(perfil);
             }
-            return gestante;
+
+            // Formatos antigos guardavam o cadastro diretamente na raiz.
+            JSONObject atualizado = new JSONObject();
+            atualizado.put("gestante", perfil);
+            JSONArray pesos = perfil.optJSONArray("registrosPeso");
+            atualizado.put("pesos", pesos == null ? new JSONArray() : pesos);
+            atualizado.put("duvidas", new JSONArray());
+            return PerfilGestanteJsonService.deJson(atualizado);
         } catch (JSONException | RuntimeException erro) {
             return null;
         }

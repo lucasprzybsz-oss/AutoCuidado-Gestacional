@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <ScrollView
+    android:id="@+id/folhaNovaDuvida"
     android:background="@drawable/dialog_bkg"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,18 +10,24 @@
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/conteudoNovaDuvida"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="@dimen/screen_margin">
 
-        <!-- Indicador de arraste -->
-        <View
-            android:layout_width="36dp"
-            android:layout_height="4dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_sheet_handle"
-            android:layout_marginBottom="@dimen/spacing_md"/>
+        <FrameLayout
+            android:id="@+id/alcaNovaDuvida"
+            android:layout_width="match_parent"
+            android:layout_height="32dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/bg_sheet_handle" />
+
+        </FrameLayout>
 
         <!-- Cabeçalho -->
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -98,6 +105,8 @@
                 android:textColorHint="@color/color_hint"
                 android:hint="Selecione uma categoria"
                 android:inputType="none"
+                app:dropDownBackgroundTint="@color/color_surface"
+                app:simpleItemLayout="@layout/item_categoria_duvida"
                 app:simpleItems="@array/question_categories"/>
 
         </com.google.android.material.textfield.TextInputLayout>

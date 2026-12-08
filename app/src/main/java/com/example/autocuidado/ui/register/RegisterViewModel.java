@@ -10,7 +10,7 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.interfaces.GestanteRepository;
 import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
+import com.example.autocuidado.repository.PerfilGestanteRepository;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
 
@@ -24,8 +24,7 @@ public class RegisterViewModel extends ViewModel {
     private final MutableLiveData<Result> registrationResult = new MutableLiveData<>();
     private final FirebaseAuthService auth;
     private final GestanteRepository repositorio;
-    private final SharedPreferencesPerfilGestante cache;
-    private Gestante gestanteSalva;
+    private final PerfilGestanteRepository cache;
     private double prePregnancyWeightKg;
     private double currentWeightKg;
     private int heightCm;
@@ -36,7 +35,7 @@ public class RegisterViewModel extends ViewModel {
     private String birthDate;
 
     RegisterViewModel(FirebaseAuthService auth, GestanteRepository repositorio,
-                      SharedPreferencesPerfilGestante cache) {
+                      PerfilGestanteRepository cache) {
         this.auth = auth;
         this.repositorio = repositorio;
         this.cache = cache;
@@ -57,7 +56,8 @@ public class RegisterViewModel extends ViewModel {
         }
 
         Gestante gestante = new Gestante(LocalDate.parse(lastMenstrualPeriod),
-                prePregnancyWeightKg, heightCm / 100.0, LocalDate.parse(birthDate), fullName);
+                prePregnancyWeightKg, heightCm / 100.0, LocalDate.parse(birthDate), fullName,
+                email == null ? null : email.trim());
         RegistroPeso pesoInicial = new RegistroPeso(LocalDate.now(), currentWeightKg);
         return new PerfilGestante(gestante, Collections.singletonList(pesoInicial));
     }
@@ -82,7 +82,8 @@ public class RegisterViewModel extends ViewModel {
                     if (existente == null) {
                         persistirCadastro(perfil, uid);
                     } else {
-                        confirmarCadastro(existente, uid);
+                        cache.atualizarCadastro(uid, existente);
+                        confirmarCadastro();
                     }
                 }
 
@@ -111,7 +112,8 @@ public class RegisterViewModel extends ViewModel {
         repositorio.salvarCadastro(perfil, uid, new Callback<Void>() {
             @Override
             public void onSuccess(Void ignorado) {
-                confirmarCadastro(perfil.getGestante(), uid);
+                cache.salvarNovoCadastro(uid, perfil);
+                confirmarCadastro();
             }
 
             @Override
@@ -121,15 +123,9 @@ public class RegisterViewModel extends ViewModel {
         });
     }
 
-    private void confirmarCadastro(Gestante gestante, String uid) {
-        cache.salvar(uid, gestante);
-        gestanteSalva = gestante;
+    private void confirmarCadastro() {
         password = null;
         registrationResult.setValue(Result.SAVED);
-    }
-
-    Gestante getGestanteSalva() {
-        return gestanteSalva;
     }
 
     public void setPersonalData(String fullName, String birthDate) {

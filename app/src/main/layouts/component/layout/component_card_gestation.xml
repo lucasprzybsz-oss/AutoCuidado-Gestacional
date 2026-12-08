@@ -22,7 +22,7 @@
             android:minHeight="120dp"
             android:paddingStart="@dimen/screen_margin"
             android:paddingEnd="100dp"
-            android:paddingVertical="@dimen/spacing_input"
+            android:paddingVertical="20dp"
             android:gravity="center_vertical">
 
             <TextView
@@ -59,14 +59,6 @@
                 android:id="@+id/txtProgressoGestacional"
                 android:text="@string/dashboard_progress" />
 
-            <TextView
-                android:textAppearance="@style/App.Text.Link"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/linkPerfil"
-                android:foreground="?attr/selectableItemBackground"
-                android:text="@string/dashboard_open_gestation"
-                android:layout_marginTop="@dimen/spacing_compact" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

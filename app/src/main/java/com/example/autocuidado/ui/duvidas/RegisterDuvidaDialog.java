@@ -27,7 +27,10 @@ public final class RegisterDuvidaDialog {
     ) {
         Dialog dialog = BottomDialogFactory.create(
                 context,
-                R.layout.bottom_sheet_nova_duvida
+                R.layout.bottom_sheet_nova_duvida,
+                R.id.folhaNovaDuvida,
+                R.id.alcaNovaDuvida,
+                R.id.conteudoNovaDuvida
         );
 
         ImageButton btnClose = dialog.findViewById(R.id.btnClose);

@@ -8,6 +8,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import org.json.JSONException;
@@ -38,9 +39,24 @@ public final class FirebaseDuvidaRepository {
 
     public ListenerRegistration observar(Consumer<List<Duvida>> aoAtualizar,
                                          Consumer<Exception> aoFalhar) {
-        return colecao.orderBy("criadaEm").addSnapshotListener((snapshot, erro) -> {
+        return observar(false, aoAtualizar, aoFalhar);
+    }
+
+    public ListenerRegistration observarConfirmadas(Consumer<List<Duvida>> aoAtualizar,
+                                                       Consumer<Exception> aoFalhar) {
+        return observar(true, aoAtualizar, aoFalhar);
+    }
+
+    private ListenerRegistration observar(boolean apenasConfirmadas, Consumer<List<Duvida>> aoAtualizar,
+                                           Consumer<Exception> aoFalhar) {
+        MetadataChanges metadados = apenasConfirmadas ? MetadataChanges.INCLUDE : MetadataChanges.EXCLUDE;
+        return colecao.orderBy("criadaEm").addSnapshotListener(metadados, (snapshot, erro) -> {
             if (erro != null) {
                 aoFalhar.accept(erro);
+                return;
+            }
+            if (snapshot == null || (apenasConfirmadas
+                    && (snapshot.getMetadata().isFromCache() || snapshot.getMetadata().hasPendingWrites()))) {
                 return;
             }
             List<Duvida> duvidas;

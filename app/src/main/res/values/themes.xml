@@ -10,7 +10,7 @@
         <item name="android:windowBackground">@color/color_background</item>
     </style>
 
-    <style name="LastMenstrualPeriodDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+    <style name="DatePickerDialogTheme" parent="android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:datePickerStyle">@style/LastMenstrualPeriodPicker</item>
     </style>
 

@@ -2,11 +2,13 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/color_background"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:strokeColor="@color/color_header"
+
+    app:strokeColor="@color/color_border"
+    app:strokeWidth="1dp"
+
 
     app:cardBackgroundColor="@color/color_header">
 
@@ -61,6 +63,7 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/VerPerfil"
             android:layout_width="@dimen/button_height"
             android:layout_height="@dimen/button_height"
             android:gravity="center"

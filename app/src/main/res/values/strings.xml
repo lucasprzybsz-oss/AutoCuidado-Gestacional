@@ -64,4 +64,7 @@
     <string name="peso_registro">%1$s  •  %2$s kg</string>
     <string name="peso_historico_titulo">Histórico de peso</string>
     <string name="duvidas_carregando">Carregando dúvidas…</string>
+    <string name="perfil_nao_informado">Não informado</string>
+    <string name="perfil_altura_format">%1$s m</string>
+    <string name="perfil_fechar">Fechar perfil</string>
 </resources>

@@ -19,7 +19,7 @@ public final class DatePickerDialogFactory {
     ) {
         DatePickerDialog dialog = new DatePickerDialog(
                 context,
-                R.style.LastMenstrualPeriodDialog,
+                R.style.DatePickerDialogTheme,
                 onDateSet,
                 dataInicial.getYear(),
                 dataInicial.getMonthValue() - 1,

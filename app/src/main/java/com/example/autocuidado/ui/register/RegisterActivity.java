@@ -1,5 +1,6 @@
 package com.example.autocuidado.ui.register;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -19,7 +20,7 @@ import com.example.autocuidado.firebase.FirebaseAuthService;
 import com.example.autocuidado.firebase.FirebaseGestanteRepository;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
-import com.example.autocuidado.sharedpreference.SharedPreferencesPerfilGestante;
+import com.example.autocuidado.repository.PerfilGestanteRepository;
 import com.example.autocuidado.ui.home.TelaInicialActivity;
 import com.example.autocuidado.ui.register.fragments.AccountFragment;
 import com.example.autocuidado.ui.register.fragments.GestationalFragment;
@@ -42,7 +43,7 @@ public class RegisterActivity extends AppCompatActivity {
                 return modelClass.cast(new RegisterViewModel(
                         new FirebaseAuthService(),
                         new FirebaseGestanteRepository(),
-                        new SharedPreferencesPerfilGestante(getApplicationContext())));
+                        new PerfilGestanteRepository(getApplicationContext())));
             }
         }).get(RegisterViewModel.class);
         EdgeToEdge.enable(this);
@@ -74,8 +75,7 @@ public class RegisterActivity extends AppCompatActivity {
         registerViewModel.getRegistrationResult().observe(this, result -> {
             savingBackCallback.setEnabled(result == RegisterViewModel.Result.SAVING);
             if (result == RegisterViewModel.Result.SAVED) {
-                startActivity(TelaInicialActivity.criarIntent(
-                        this, registerViewModel.getGestanteSalva()));
+                startActivity(new Intent(this, TelaInicialActivity.class));
                 finish();
             } else {
                 findViewById(R.id.btnNext).setEnabled(result != RegisterViewModel.Result.SAVING);

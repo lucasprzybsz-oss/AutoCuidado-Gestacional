@@ -19,12 +19,15 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
 import com.example.autocuidado.validation.ValidadorCadastro;
 import com.example.autocuidado.ui.register.RegisterActivity;
+import com.google.android.material.textfield.TextInputLayout;
 
 public class LoginActivity extends AppCompatActivity {
 
     private FirebaseAuthService auth;
     private EditText email;
     private EditText senha;
+    private TextInputLayout layoutEmail;
+    private TextInputLayout layoutSenha;
     private View entrar;
     private View recuperar;
     private View criarConta;
@@ -43,6 +46,8 @@ public class LoginActivity extends AppCompatActivity {
         auth = new FirebaseAuthService();
         email = findViewById(R.id.edtEmail);
         senha = findViewById(R.id.edtPassword);
+        layoutEmail = findViewById(R.id.layoutEmail);
+        layoutSenha = findViewById(R.id.layoutPassword);
         entrar = findViewById(R.id.btnLogin);
         recuperar = findViewById(R.id.btnRecoverPassword);
         criarConta = findViewById(R.id.btnCreateAccount);
@@ -65,9 +70,11 @@ public class LoginActivity extends AppCompatActivity {
     private String lerEmail() {
         String valor = email.getText().toString().trim();
         if (ValidadorCadastro.emailValido(valor)) {
+            layoutEmail.setError(null);
             return valor;
         }
-        email.setError(getString(R.string.login_invalid_email));
+        layoutEmail.setError(getString(valor.isEmpty()
+                ? R.string.login_missing_email : R.string.login_invalid_email));
         email.requestFocus();
         return null;
     }
@@ -76,13 +83,14 @@ public class LoginActivity extends AppCompatActivity {
         if (!entrar.isEnabled()) {
             return;
         }
+        layoutSenha.setError(null);
         String endereco = lerEmail();
         if (endereco == null) {
             return;
         }
         String credencial = senha.getText().toString();
         if (!ValidadorCadastro.credenciaisPreenchidas(endereco, credencial)) {
-            senha.setError(getString(R.string.login_missing_password));
+            layoutSenha.setError(getString(R.string.login_missing_password));
             senha.requestFocus();
             return;
         }

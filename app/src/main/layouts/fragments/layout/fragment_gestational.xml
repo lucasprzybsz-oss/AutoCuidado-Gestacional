@@ -1,54 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ui.register.fragments.GestationalFragment"
-    tools:showIn="@layout/activity_register">
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="top"
-            android:paddingHorizontal="@dimen/spacing_form">
-
-            <TextView
-                android:textAppearance="@style/App.Text.Label"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_sm"
-                android:labelFor="@+id/edtHeight"
-                android:text="@string/gestation_height" />
-
-            <EditText
-                style="@style/App.Input"
-                android:id="@id/edtHeight"
-                android:layout_width="match_parent"
-                android:imeOptions="actionDone"
-                android:inputType="number"
-                android:singleLine="true" />
-
-            <TextView
-                android:textAppearance="@style/App.Text.Label"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_input"
-                android:layout_marginBottom="@dimen/spacing_sm"
-                android:labelFor="@+id/btnLastMenstrualPeriod"
-                android:text="@string/gestation_last_period" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                style="@style/App.Input.Date"
-                android:id="@id/btnLastMenstrualPeriod"
-                android:layout_width="match_parent"
-                android:gravity="start|center_vertical"
-                android:text="@string/gestation_date_hint" />
-
-        </LinearLayout>
-    </ScrollView>
-</FrameLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false"
+    tools:context=".ui.register.fragments.GestationalFragment">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="@dimen/spacing_md">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/register_ihc_gestation_intro" android:textAppearance="@style/App.Text.Body"  />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/gestation_height" android:textAppearance="@style/App.Text.Label" android:labelFor="@+id/edtHeight" android:layout_marginTop="@dimen/spacing_md" android:layout_marginBottom="@dimen/spacing_sm" />
+        <com.google.android.material.textfield.TextInputLayout
+            
+            style="@style/App.InputLayout"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:startIconDrawable="@drawable/ic_register_ruler" >
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtHeight" style="@style/App.Input.Material"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/register_ihc_height_hint" android:inputType="number"
+                android:singleLine="true" android:imeOptions="actionDone" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/register_ihc_height_help" android:textAppearance="@style/App.Text.Caption" android:layout_marginTop="@dimen/spacing_xs" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/gestation_last_period" android:textAppearance="@style/App.Text.Label" android:labelFor="@+id/btnLastMenstrualPeriod" android:layout_marginTop="@dimen/spacing_lg" android:layout_marginBottom="@dimen/spacing_sm" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@id/btnLastMenstrualPeriod" style="@style/App.Register.Date"
+            android:layout_width="match_parent" android:layout_height="@dimen/input_height"
+            android:drawableStart="@drawable/ic_register_calendar"
+            android:text="@string/gestation_date_hint" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/register_ihc_dum_help" android:textAppearance="@style/App.Text.Body" android:layout_marginTop="@dimen/spacing_md" android:background="@color/color_panel_soft" android:padding="@dimen/spacing_md" />
+    </LinearLayout>
+</ScrollView>

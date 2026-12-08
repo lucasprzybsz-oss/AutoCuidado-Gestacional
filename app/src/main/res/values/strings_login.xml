@@ -2,11 +2,15 @@
 <resources>
     <string name="login_title">Entre na sua conta</string>
     <string name="login_submit">Entrar</string>
-    <string name="login_recover">Esqueceu a senha?</string>
+    <string name="login_recover"><u>Esqueceu a senha?</u></string>
     <string name="login_create_account">Criar conta</string>
     <string name="login_invalid_email">Informe um e-mail válido</string>
     <string name="login_missing_password">Informe sua senha</string>
     <string name="login_failed">Não foi possível entrar. Confira seu e-mail e senha e tente novamente.</string>
     <string name="login_reset_sent">Se houver uma conta com esse e-mail, você receberá as instruções para redefinir a senha.</string>
     <string name="login_reset_failed">Não foi possível solicitar a redefinição agora. Tente novamente.</string>
+    <string name="login_welcome">Bem-vinda!</string>
+    <string name="login_welcome_description">Cuidado e acompanhamento em cada etapa da sua gestação.</string>
+    <string name="login_no_account">Não possui uma conta?</string>
+    <string name="login_missing_email">Informe seu e-mail</string>
 </resources>

@@ -50,13 +50,14 @@ public class RegisterViewModel extends ViewModel {
     }
 
     public PerfilGestante criarPerfilGestante() {
-        if (!ValidadorCadastro.dadosGestanteValidos(fullName, birthDate, lastMenstrualPeriod,
+        if (!ValidadorCadastro.dadosGestanteValidos(birthDate, lastMenstrualPeriod,
                 prePregnancyWeightKg, currentWeightKg, heightCm)) {
             return null;
         }
 
+        LocalDate nascimento = birthDate == null ? null : LocalDate.parse(birthDate);
         Gestante gestante = new Gestante(LocalDate.parse(lastMenstrualPeriod),
-                prePregnancyWeightKg, heightCm / 100.0, LocalDate.parse(birthDate), fullName,
+                prePregnancyWeightKg, heightCm / 100.0, nascimento, fullName,
                 email == null ? null : email.trim());
         RegistroPeso pesoInicial = new RegistroPeso(LocalDate.now(), currentWeightKg);
         return new PerfilGestante(gestante, Collections.singletonList(pesoInicial));
@@ -129,7 +130,7 @@ public class RegisterViewModel extends ViewModel {
     }
 
     public void setPersonalData(String fullName, String birthDate) {
-        this.fullName = fullName;
+        this.fullName = ValidadorCadastro.preenchido(fullName) ? fullName.trim() : null;
         this.birthDate = birthDate;
     }
     public void setAccount(String email, String password) {

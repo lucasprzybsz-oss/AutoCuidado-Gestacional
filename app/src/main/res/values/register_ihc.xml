@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="App.Register.Date" parent="App.Input.Date">
+        <item name="android:background">@drawable/bg_register_date</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:drawablePadding">@dimen/spacing_sm</item>
+        <item name="android:drawableTint">@color/color_text</item>
+        <item name="android:gravity">start|center_vertical</item>
+    </style>
+    <string name="register_ihc_title">Cadastro</string>
+    <string name="register_ihc_continue">Continuar</string>
+    <string name="register_ihc_finish">Finalizar cadastro</string>
+    <string name="register_ihc_saving">Salvando cadastro…</string>
+    <string name="register_ihc_step">Etapa %1$d de 4</string>
+    <string name="register_ihc_account_title">Criar sua conta</string>
+    <string name="register_ihc_personal_title">Vamos nos conhecer?</string>
+    <string name="register_ihc_weight_title">Sobre seu peso</string>
+    <string name="register_ihc_gestation_title">Sobre sua gestação</string>
+    <string name="register_ihc_account_intro">Informe seu e-mail e crie uma senha para acessar o aplicativo.</string>
+    <string name="register_ihc_weight_intro">Informe os pesos em quilogramas (kg).</string>
+    <string name="register_ihc_gestation_intro">Esses dados ajudam no acompanhamento da sua gestação.</string>
+    <string name="register_ihc_name">Nome completo</string>
+    <string name="register_ihc_name_hint">Digite seu nome</string>
+    <string name="register_ihc_birth">Data de nascimento</string>
+    <string name="register_ihc_birth_hint">Selecione sua data de nascimento</string>
+    <string name="register_ihc_confirm">Confirmar senha *</string>
+    <string name="register_ihc_confirm_hint">Repita sua senha</string>
+    <string name="register_ihc_password_rule">Mínimo de 6 caracteres</string>
+    <string name="register_ihc_password_rule_ok">✓ Mínimo de 6 caracteres atendido</string>
+    <string name="register_ihc_email_error">Informe um e-mail válido</string>
+    <string name="register_ihc_password_error">Informe pelo menos 6 caracteres</string>
+    <string name="register_ihc_confirm_error">As senhas não coincidem</string>
+    <string name="register_ihc_weight_hint">Ex.: 62,0</string>
+    <string name="register_ihc_current_weight_hint">Ex.: 68,5</string>
+    <string name="register_ihc_height_hint">Ex.: 168</string>
+    <string name="register_ihc_weight_help">Seu peso antes do início da gravidez.</string>
+    <string name="register_ihc_current_weight_help">Seu peso mais recente, medido em kg.</string>
+    <string name="register_ihc_dum_help">A data da última menstruação ajuda a calcular a idade gestacional.</string>
+    <string name="register_ihc_height_help">Informe sua altura em centímetros (cm).</string>
+    <string name="register_ihc_required">Todos os campos desta etapa são obrigatórios.</string>
+</resources>

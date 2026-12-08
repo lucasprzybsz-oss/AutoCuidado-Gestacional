@@ -89,18 +89,13 @@ public class PersonalFragment extends Fragment implements RegisterStep {
     public boolean onNext() {
         String nomeCompleto = edtNomeCompleto.getText().toString().trim();
 
-        if (!ValidadorCadastro.preenchido(nomeCompleto)) {
-            edtNomeCompleto.setError("Informe seu nome completo");
-            edtNomeCompleto.requestFocus();
-            return false;
-        }
-
-        if (!ValidadorCadastro.dataAteHoje(dataNascimento)) {
+        if (dataNascimento != null && !ValidadorCadastro.dataAteHoje(dataNascimento)) {
             btnDataNascimento.setError("Selecione uma data de nascimento válida");
             return false;
         }
 
-        registerViewModel.setPersonalData(nomeCompleto, dataNascimento.toString());
+        registerViewModel.setPersonalData(nomeCompleto,
+                dataNascimento == null ? null : dataNascimento.toString());
         return true;
     }
 

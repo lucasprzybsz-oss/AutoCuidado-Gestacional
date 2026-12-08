@@ -3,6 +3,9 @@ package com.example.autocuidado.ui.register;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.view.View;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -49,9 +52,15 @@ public class RegisterActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_register);
         setupButtons();
+        View back = findViewById(R.id.btnBack);
+        View footer = findViewById(R.id.registerFooter);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            int navigationVisibility = insets.isVisible(WindowInsetsCompat.Type.ime())
+                    ? View.GONE : View.VISIBLE;
+            back.setVisibility(navigationVisibility);
+            footer.setVisibility(navigationVisibility);
             return insets;
         });
 
@@ -80,6 +89,7 @@ public class RegisterActivity extends AppCompatActivity {
             } else {
                 findViewById(R.id.btnNext).setEnabled(result != RegisterViewModel.Result.SAVING);
                 updateBackButton();
+                updateStepUi();
                 if (result == RegisterViewModel.Result.FAILED
                         || result == RegisterViewModel.Result.INCOMPLETE) {
                     String message = result == RegisterViewModel.Result.INCOMPLETE
@@ -99,26 +109,32 @@ public class RegisterActivity extends AppCompatActivity {
     private void updateStepUi() {
         Fragment currentFragment = getSupportFragmentManager()
                 .findFragmentById(R.id.register_container);
-
-        if (currentFragment instanceof GestationalFragment) {
-            txtTitle.setText("Dados gestacionais");
-            txtStep.setText("Etapa 4 de 4");
+        int step = 1;
+        int title = R.string.register_ihc_account_title;
+        if (currentFragment instanceof PersonalFragment) {
+            step = 2;
+            title = R.string.register_ihc_personal_title;
         } else if (currentFragment instanceof WeightFragment) {
-            txtTitle.setText("Informações do peso");
-            txtStep.setText("Etapa 3 de 4");
-        } else if (currentFragment instanceof PersonalFragment) {
-            txtTitle.setText("Dados pessoais");
-            txtStep.setText("Etapa 2 de 4");
-        } else {
-            txtTitle.setText("Criar sua conta");
-            txtStep.setText("Etapa 1 de 4");
+            step = 3;
+            title = R.string.register_ihc_weight_title;
+        } else if (currentFragment instanceof GestationalFragment) {
+            step = 4;
+            title = R.string.register_ihc_gestation_title;
         }
+        txtTitle.setText(title);
+        txtStep.setText(getString(R.string.register_ihc_step, step));
+        LinearProgressIndicator progress = findViewById(R.id.registerProgress);
+        progress.setProgressCompat(step, true);
+        findViewById(R.id.imgPregnant).setVisibility(step == 4 ? View.VISIBLE : View.GONE);
+        MaterialButton next = findViewById(R.id.btnNext);
+        next.setText(registerViewModel.isSaving() ? R.string.register_ihc_saving
+                : step == 4 ? R.string.register_ihc_finish : R.string.register_ihc_continue);
+        if (step == 4) next.setIcon(null);
+        else next.setIconResource(R.drawable.ic_register_forward);
     }
 
     private void updateBackButton() {
-        Button btnBack = findViewById(R.id.btnBack);
-        boolean hasPreviousStep = getSupportFragmentManager().getBackStackEntryCount() > 0;
-        btnBack.setEnabled(hasPreviousStep && !registerViewModel.isSaving());
+        findViewById(R.id.btnBack).setEnabled(!registerViewModel.isSaving());
     }
 
     public void openFragment(Fragment fragment, boolean addToBackStack) {
@@ -156,12 +172,11 @@ public class RegisterActivity extends AppCompatActivity {
             Fragment fragment = getSupportFragmentManager()
                     .findFragmentById(R.id.register_container);
 
-            if (fragment instanceof RegisterStep) {
-                RegisterStep step = (RegisterStep) fragment;
-
-                if (step.onBack()) {
-                    previousStep();
-                }
+            if (registerViewModel.isSaving()) return;
+            if (getSupportFragmentManager().getBackStackEntryCount() == 0) {
+                finish();
+            } else if (fragment instanceof RegisterStep && ((RegisterStep) fragment).onBack()) {
+                previousStep();
             }
         });
     }

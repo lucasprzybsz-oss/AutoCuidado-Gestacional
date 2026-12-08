@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/loginRoot"
     android:layout_width="match_parent"
@@ -12,38 +13,82 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/screen_margin"
         android:layout_gravity="center_vertical"
-        android:background="@drawable/borda_layout"
         android:orientation="vertical"
-        android:padding="@dimen/spacing_form">
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingVertical="@dimen/spacing_lg">
+
+        <!-- APRESENTAÇÃO E MASCOTE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:gravity="start"
+                    android:text="@string/login_welcome"
+                    android:textAppearance="@style/App.Text.Welcome" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:gravity="start"
+                    android:text="@string/login_welcome_description"
+                    android:textAppearance="@style/App.Text.Body" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imgMascote"
+                android:layout_width="100dp"
+                android:layout_height="210dp"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/mamae_welcome" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/caixa_cadastro"
-            android:padding="@dimen/spacing_form"
-            android:accessibilityHeading="true"
-            android:text="@string/login_title"
-            android:textAppearance="@style/App.Text.RegisterTitle" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginTop="@dimen/spacing_md"
             android:layout_marginBottom="@dimen/spacing_sm"
             android:labelFor="@+id/edtEmail"
             android:text="@string/account_email"
             android:textAppearance="@style/App.Text.Label" />
 
-        <EditText
-            android:id="@id/edtEmail"
-            style="@style/App.Input"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutEmail"
+            style="@style/App.InputLayout"
             android:layout_width="match_parent"
-            android:autofillHints="emailAddress"
-            android:hint="@string/account_email_hint"
-            android:imeOptions="actionNext"
-            android:inputType="textEmailAddress" />
+            android:layout_height="wrap_content"
+            app:startIconDrawable="@drawable/ic_perfil_email">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtEmail"
+                style="@style/App.Input.Material"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress"
+                android:hint="@string/account_email_hint"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:singleLine="true" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -54,24 +99,36 @@
             android:text="@string/account_password"
             android:textAppearance="@style/App.Text.Label" />
 
-        <EditText
-            android:id="@id/edtPassword"
-            style="@style/App.Input"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutPassword"
+            style="@style/App.InputLayout"
             android:layout_width="match_parent"
-            android:autofillHints="password"
-            android:hint="@string/account_password_hint"
-            android:imeOptions="actionDone"
-            android:inputType="textPassword"
-            android:saveEnabled="false" />
+            android:layout_height="wrap_content"
+            app:startIconDrawable="@drawable/ic_lock"
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtPassword"
+                style="@style/App.Input.Material"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="password"
+                android:hint="@string/account_password_hint"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:saveEnabled="false" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRecoverPassword"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/App.Button.Link"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:text="@string/login_recover"
-            android:textAllCaps="false" />
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/login_recover" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
@@ -80,11 +137,19 @@
             android:layout_marginTop="@dimen/spacing_md"
             android:text="@string/login_submit" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:gravity="center"
+            android:text="@string/login_no_account"
+            android:textAppearance="@style/App.Text.Body" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCreateAccount"
-            style="@style/App.Button.Secondary"
+            style="@style/App.Button.Outlined"
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/spacing_md"
             android:text="@string/login_create_account" />
 
     </LinearLayout>

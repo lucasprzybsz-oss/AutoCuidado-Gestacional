@@ -1,86 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="top"
-    android:paddingHorizontal="@dimen/spacing_form"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".ui.register.fragments.AccountFragment">
 
-    tools:context=".ui.register.fragments.AccountFragment"
-    tools:showIn="@layout/activity_register">
-
-    <!-- Rótulo do e-mail -->
-    <TextView
-        android:textAppearance="@style/App.Text.Label"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/spacing_sm"
-        android:text="@string/account_email"/>
-
-    <!-- Campo de e-mail -->
-    <EditText
-        style="@style/App.Input"
-        android:id="@+id/edtEmail"
-        android:layout_width="match_parent"
-        android:hint="@string/account_email_hint"
-        android:inputType="textEmailAddress"
-        android:autofillHints="emailAddress"
-        android:imeOptions="actionNext"/>
-
-    <!-- Rótulo da senha -->
-    <TextView
-        android:textAppearance="@style/App.Text.Label"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:layout_marginBottom="@dimen/spacing_sm"
-        android:text="@string/account_password"/>
-
-    <!-- Campo de senha -->
-    <EditText
-        style="@style/App.Input"
-        android:id="@+id/edtPassword"
-        android:layout_width="match_parent"
-        android:hint="@string/account_password_hint"
-        android:inputType="textPassword"
-        android:autofillHints="newPassword"
-        android:imeOptions="actionDone"
-        android:saveEnabled="false"/>
-
-    <!-- Link para login -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:orientation="horizontal"
-        android:gravity="center">
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/spacing_md">
 
         <TextView
-            android:textAppearance="@style/App.Text.Body"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/account_existing"/>
+            android:text="@string/register_ihc_account_intro"
+            android:textAppearance="@style/App.Text.Body" />
 
         <TextView
-            android:id="@+id/txtLogin"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:minHeight="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:labelFor="@+id/edtEmail"
+            android:text="@string/account_email"
+            android:textAppearance="@style/App.Text.Label" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/registerEmailLayout"
+            style="@style/App.InputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:startIconDrawable="@drawable/ic_register_mail">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtEmail"
+                style="@style/App.Input.Material"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress"
+                android:hint="@string/account_email_hint"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:labelFor="@+id/edtPassword"
+            android:text="@string/account_password"
+            android:textAppearance="@style/App.Text.Label" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/registerPasswordLayout"
+            style="@style/App.InputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:endIconMode="password_toggle"
+            app:startIconDrawable="@drawable/ic_register_lock">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtPassword"
+                style="@style/App.Input.Material"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="newPassword"
+                android:hint="@string/account_password_hint"
+                android:imeOptions="actionNext"
+                android:inputType="textPassword"
+                android:saveEnabled="false"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/txtPasswordRule"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/register_ihc_password_rule"
+            android:textAppearance="@style/App.Text.Caption" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:labelFor="@+id/edtConfirmPassword"
+            android:text="@string/register_ihc_confirm"
+            android:textAppearance="@style/App.Text.Label" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/registerConfirmLayout"
+            style="@style/App.InputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:endIconMode="password_toggle"
+            app:startIconDrawable="@drawable/ic_register_lock">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@id/edtConfirmPassword"
+                style="@style/App.Input.Material"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/register_ihc_confirm_hint"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:saveEnabled="false"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
             android:gravity="center"
-            android:fontFamily="@font/nunito_medium"
-            android:text="@string/account_login"
-            android:textColor="@color/color_text"
-            android:textSize="@dimen/text_small"
-            android:textStyle="bold"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"/>
+            android:orientation="horizontal">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/account_existing"
+                android:textAppearance="@style/App.Text.Body" />
+
+            <TextView
+                android:id="@+id/txtLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="@dimen/button_height"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="@string/account_login"
+                android:textAppearance="@style/App.Text.Link"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
-
-</LinearLayout>
+</ScrollView>

@@ -40,9 +40,9 @@ public final class ValidadorCadastro {
         return ValidadorData.isDataValida(data) && dataAteHoje(LocalDate.parse(data));
     }
 
-    public static boolean dadosGestanteValidos(String nome, String nascimento, String dum,
+    public static boolean dadosGestanteValidos(String nascimento, String dum,
                                                double pesoInicial, double pesoAtual, int alturaCm) {
-        return preenchido(nome) && dataAteHoje(nascimento) && dataAteHoje(dum)
+        return (nascimento == null || dataAteHoje(nascimento)) && dataAteHoje(dum)
                 && valorPositivo(pesoInicial) && valorPositivo(pesoAtual) && valorPositivo(alturaCm);
     }
 

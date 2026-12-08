@@ -1,4 +1,5 @@
 <resources>
+    <string name="register_ihc_personal_intro">Informe seu nome e sua data de nascimento, se desejar. Esses dados são opcionais.</string>
     <string name="app_name">Autocuidado Gestacional</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -40,9 +41,9 @@
     <string name="dashboard_chevron">›</string>
     <string name="dashboard_self_care">Autocuidado</string>
     <string name="dashboard_self_care_description">Veja orientações de cuidado durante a gestação.</string>
-    <string name="account_email">E-mail</string>
+    <string name="account_email">E-mail *</string>
     <string name="account_email_hint">Digite seu e-mail</string>
-    <string name="account_password">Senha</string>
+    <string name="account_password">Senha *</string>
     <string name="account_password_hint">Digite sua senha</string>
     <string name="account_existing">Já possui uma conta?</string>
     <string name="account_login">Entrar</string>

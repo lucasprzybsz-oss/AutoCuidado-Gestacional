@@ -23,6 +23,15 @@
         <item name="strokeWidth">@dimen/stroke_standard</item>
     </style>
 
+    <style name="App.Button.Toggle" parent="App.Button.Secondary">
+        <item name="android:checkable">true</item>
+        <item name="backgroundTint">@color/bg_date_button_selector</item>
+        <item name="strokeColor">@color/stroke_date_button_selector</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/color_border</item>
+        <item name="android:textColor">@color/color_text</item>
+    </style>
+
     <style name="App.Input" parent="Widget.AppCompat.EditText">
         <item name="android:layout_height">@dimen/input_height</item>
         <item name="android:background">@drawable/campo_texto</item>
@@ -151,5 +160,30 @@
     <style name="App.Text.Badge" parent="App.Text.Body">
         <item name="android:fontFamily">@font/nunito_medium</item>
         <item name="android:textSize">@dimen/text_badge</item>
+    </style>
+    <style name="App.WeightIndicatorCard" parent="Widget.MaterialComponents.CardView">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="cardBackgroundColor">@android:color/white</item>
+        <item name="cardCornerRadius">@dimen/radius_medium</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/color_border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="App.WeightLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+    </style>
+
+    <style name="App.WeightValue" parent="App.WeightLabel">
+        <item name="android:text">@string/peso_indicador_indisponivel</item>
+        <item name="android:textColor">@color/color_title</item>
+        <item name="android:textSize">@dimen/text_action_large</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

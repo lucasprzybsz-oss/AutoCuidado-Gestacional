@@ -30,4 +30,12 @@
     <color name="color_accent_text">#4B1941</color>
     <color name="color_progress">#A0648A</color>
     <color name="color_panel_soft">#FAE4EA</color>
+
+    <color name="chart_line">#C77D93</color>
+    <color name="chart_grid">#E5E5E5</color>
+    <color name="chart_label">#808080</color>
+    <color name="chart_circle">#FFFFFF</color>
+    <color name="chart_fill_start">#40C77D93</color>
+    <color name="chart_fill_end">#00C77D93</color>
+    <color name="color_weight_button">#E5A1B3</color>
 </resources>

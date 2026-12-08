@@ -16,6 +16,9 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.helpers.ValidadorData;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.interfaces.PesoRepository;
+import com.example.autocuidado.interfaces.PesoService;
+import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.service.PesoServiceImpl;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.Source;
@@ -24,9 +27,10 @@ import com.google.firebase.firestore.Source;
 public class FirebasePesoRepository implements PesoRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+    private final PesoService pesoService = new PesoServiceImpl();
 
     @Override
-    public void salvar(String uid, RegistroPeso r, Callback<Void> cb) {
+    public void salvar(String uid, Gestante gestante, RegistroPeso r, Callback<Void> cb) {
         if (cb == null) {
             throw new NullPointerException("Callback não pode ser nulo.");
         }
@@ -36,6 +40,10 @@ public class FirebasePesoRepository implements PesoRepository {
         }
         if (r == null) {
             cb.onError(new IllegalArgumentException("Registro não pode ser nulo."));
+            return;
+        }
+        if (!pesoService.validarDataRegistro(gestante, r.getData())) {
+            cb.onError(new IllegalArgumentException("Data do peso fora do período gestacional."));
             return;
         }
 

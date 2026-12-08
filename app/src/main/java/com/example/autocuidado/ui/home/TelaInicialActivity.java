@@ -4,14 +4,12 @@ import android.content.Intent;
 import android.view.View;
 import android.os.Bundle;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.Lifecycle;
 
 import com.example.autocuidado.R;
 import com.example.autocuidado.ui.MainActivity;
@@ -24,37 +22,35 @@ import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.firebase.FirebasePesoRepository;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.repository.PerfilGestanteRepository;
+import com.example.autocuidado.service.PesoServiceImpl;
 import java.util.Objects;
 import com.example.autocuidado.ui.dialog.MeuPerfilDialog;
-import com.example.autocuidado.ui.dialog.RegisterPesoDialog;
 import com.example.autocuidado.ui.peso.HistoricoPesoActivity;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.helpers.ValidadorCadastro;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.firebase.firestore.ListenerRegistration;
 
-import java.text.NumberFormat;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Locale;
 
 public class TelaInicialActivity extends AppCompatActivity {
 
     private static final int SEMANAS_REFERENCIA = 40;
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private final FirebaseAuthService auth = new FirebaseAuthService();
     private final FirebasePesoRepository pesoRepository = new FirebasePesoRepository();
+    private final PesoServiceImpl calculosPeso = new PesoServiceImpl();
     private Gestante gestante;
     private int versaoConsultaPeso;
-    private boolean salvandoPeso;
-    private View botaoRegistrarPeso;
 
     private String uidSessao;
     private PerfilGestanteRepository perfis;
 
     private ListenerRegistration observacaoDuvidas;
     private TextView txtDuvidasPendentes;
+    private TextView txtPesoAtual;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,15 +85,13 @@ public class TelaInicialActivity extends AppCompatActivity {
         findViewById(R.id.linkAna).setOnClickListener(abrirPerfil);
         findViewById(R.id.VerPerfil).setOnClickListener(abrirPerfil);
         txtDuvidasPendentes = findViewById(R.id.duvidasPendentes);
+        txtPesoAtual = findViewById(R.id.txtPesoAtual);
         mostrarPeso(perfil.getPesos());
         atualizarContadorDuvidas(perfil.getDuvidas());
         findViewById(R.id.cardMinhasDuvidas).setOnClickListener(v ->
                 startActivity(new Intent(this, TelaMinhasDuvidas.class)));
 
-        botaoRegistrarPeso = findViewById(R.id.btnRegistrarPeso);
-        botaoRegistrarPeso.setOnClickListener(v ->
-                RegisterPesoDialog.show(this, this::salvarPeso));
-        findViewById(R.id.linkHistorico).setOnClickListener(v ->
+        findViewById(R.id.cardMeuPeso).setOnClickListener(v ->
                 startActivity(HistoricoPesoActivity.criarIntent(this, gestante)));
     }
 
@@ -144,67 +138,32 @@ public class TelaInicialActivity extends AppCompatActivity {
                 }
                 perfis.atualizarPesos(uid, pesos);
                 mostrarPeso(pesos);
+                txtPesoAtual.setError(null);
             }
 
             @Override
             public void onError(Exception erro) {
-                if (versao == versaoConsultaPeso) {
-                    texto(R.id.txtDataUltimoPeso).setText(R.string.peso_erro_carregar);
+                if (versao == versaoConsultaPeso && sessaoAtual()) {
+                    txtPesoAtual.setError(getString(R.string.peso_erro_carregar));
                 }
             }
         });
     }
 
     private void mostrarPeso(List<RegistroPeso> pesos) {
-        if (pesos.isEmpty()) {
-            texto(R.id.txtPesoAtual).setText(R.string.dashboard_weight_value);
-            texto(R.id.txtDataUltimoPeso).setText("");
-            return;
+        for (int i = pesos.size() - 1; i >= 0; i--) {
+            RegistroPeso peso = pesos.get(i);
+            if (calculosPeso.validarDataRegistro(gestante, peso.getData())) {
+                String pesoFormatado = String.format(Locale.getDefault(), "%.1f", peso.getPesoKg());
+                txtPesoAtual.setText(getString(R.string.dashboard_weight_last_record, pesoFormatado));
+                return;
+            }
         }
-        RegistroPeso ultimo = pesos.get(pesos.size() - 1);
-        texto(R.id.txtPesoAtual).setText(getString(R.string.dashboard_weight_format,
-                NumberFormat.getNumberInstance().format(ultimo.getPesoKg())));
-        texto(R.id.txtDataUltimoPeso).setText(getString(R.string.dashboard_weight_date_format,
-                ultimo.getData().format(FORMATO_DATA)));
+        txtPesoAtual.setText(R.string.dashboard_weight_empty);
     }
 
     private boolean sessaoAtual() {
         return uidSessao != null && Objects.equals(uidSessao, auth.obterUidAtual());
-    }
-
-    private void salvarPeso(RegistroPeso registro) {
-        String uid = auth.obterUidAtual();
-        if (!sessaoAtual() || salvandoPeso) {
-            return;
-        }
-        salvandoPeso = true;
-        botaoRegistrarPeso.setEnabled(false);
-        pesoRepository.salvar(uid, registro, new Callback<Void>() {
-            @Override
-            public void onSuccess(Void ignorado) {
-                finalizarGravacao();
-                if (getLifecycle().getCurrentState().isAtLeast(
-                        Lifecycle.State.STARTED)) {
-                    atualizarPeso(uid);
-                }
-            }
-
-            @Override
-            public void onError(Exception erro) {
-                finalizarGravacao();
-                if (!isFinishing() && !isDestroyed()) {
-                    Toast.makeText(TelaInicialActivity.this, R.string.peso_erro_salvar,
-                            Toast.LENGTH_LONG).show();
-                }
-            }
-        });
-    }
-
-    private void finalizarGravacao() {
-        salvandoPeso = false;
-        if (!isDestroyed()) {
-            botaoRegistrarPeso.setEnabled(true);
-        }
     }
 
     private TextView texto(int id) {

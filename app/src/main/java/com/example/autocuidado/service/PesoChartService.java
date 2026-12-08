@@ -16,7 +16,7 @@ public final class PesoChartService {
         PesoService calculos = new PesoServiceImpl();
         List<Entry> pontos = new ArrayList<>();
         for (RegistroPeso registro : registros) {
-            if (!registro.getData().isBefore(gestante.getDataUltimaMenstruacao())) {
+            if (calculos.validarDataRegistro(gestante, registro.getData())) {
                 float semana = (float) calculos.converter_data_semana(gestante, registro);
                 pontos.add(new Entry(semana, (float) registro.getPesoKg()));
             }

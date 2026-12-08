@@ -5,10 +5,20 @@ import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.interfaces.PesoService;
 
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 // Serviço que implementa as regras de cálculo do peso na gestação
 public class PesoServiceImpl implements PesoService {
+
+    @Override
+    public boolean validarDataRegistro(Gestante gestante, LocalDate dataRegistro) {
+        if (gestante == null || dataRegistro == null) {
+            return false;
+        }
+        LocalDate dum = gestante.getDataUltimaMenstruacao();
+        return dum != null && !dataRegistro.isBefore(dum) && !dataRegistro.isAfter(LocalDate.now());
+    }
 
     @Override public double calcularIMC(Gestante g){
         if(g == null){
@@ -45,9 +55,9 @@ public class PesoServiceImpl implements PesoService {
             Gestante gestante,
             RegistroPeso registro
     ) {
-        if (!ValidadorCadastro.dataNaoAnterior(registro.getData(), gestante.getDataUltimaMenstruacao())) {
+        if (registro == null || !validarDataRegistro(gestante, registro.getData())) {
             throw new IllegalArgumentException(
-                    "Registro anterior à DUM."
+                    "Data do peso fora do período gestacional."
             );
         }
 

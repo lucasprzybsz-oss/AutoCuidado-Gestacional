@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,17 +23,19 @@ import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.service.PesoChartConfig;
 import com.example.autocuidado.service.PesoChartService;
+import com.example.autocuidado.service.PesoServiceImpl;
+import com.example.autocuidado.ui.dialog.RegisterPesoDialog;
 import com.github.mikephil.charting.charts.LineChart;
-import com.github.mikephil.charting.data.LineData;
-import com.github.mikephil.charting.data.LineDataSet;
 
 import java.text.NumberFormat;
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public final class HistoricoPesoActivity extends AppCompatActivity {
     private static final String EXTRA_GESTANTE = "gestante";
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final PesoServiceImpl calculos = new PesoServiceImpl();
+    private final NumberFormat formatoIndicador = NumberFormat.getNumberInstance();
 
     public static Intent criarIntent(Context context, Gestante gestante) {
         return new Intent(context, HistoricoPesoActivity.class).putExtra(EXTRA_GESTANTE, gestante);
@@ -53,53 +56,105 @@ public final class HistoricoPesoActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.historicoPeso), (view, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
-            int padding = getResources().getDimensionPixelSize(R.dimen.card_padding);
-            view.setPadding(barras.left + padding, barras.top + padding,
-                    barras.right + padding, barras.bottom + padding);
+            view.setPadding(barras.left, barras.top, barras.right, barras.bottom);
             return insets;
         });
-        findViewById(R.id.btnVoltarHistoricoPeso).setOnClickListener(v -> finish());
-        LineChart grafico = findViewById(R.id.graficoPeso);
-        TextView registros = findViewById(R.id.registrosHistoricoPeso);
-        PesoChartConfig.configurar(grafico, getString(R.string.dashboard_weight_value),
-                getString(R.string.peso_eixos));
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        formatoIndicador.setMinimumFractionDigits(1);
+        formatoIndicador.setMaximumFractionDigits(1);
+        texto(R.id.txtPesoInicial).setText(formatarPeso(gestante.getPesoPreGestacional()));
+        texto(R.id.txtIMCInicial).setText(formatoIndicador.format(calculos.calcularIMC(gestante)));
+        if (!gestante.getDataUltimaMenstruacao().isAfter(LocalDate.now())) {
+            texto(R.id.txtIdadeGestacional).setText(getString(R.string.peso_semana_abreviada,
+                    (float) gestante.getIdadeGestacionalSemanas()));
+        }
+        LineChart grafico = findViewById(R.id.chartPeso);
+        PesoChartConfig.configurar(grafico);
         PesoRepository repositorio = new FirebasePesoRepository();
+        View botaoRegistrar = findViewById(R.id.btnRegistrarPeso);
+        botaoRegistrar.setOnClickListener(v -> RegisterPesoDialog.show(this, gestante,
+                registro -> salvarPeso(repositorio, uid, gestante, registro)));
+        carregarPesos(repositorio, uid, gestante);
+    }
+
+    private TextView texto(int id) {
+        return findViewById(id);
+    }
+
+    private String formatarPeso(double peso) {
+        return getString(R.string.dashboard_weight_format, formatoIndicador.format(peso));
+    }
+
+    private void mostrarPesoAtual(Gestante gestante, RegistroPeso ultimo) {
+        texto(R.id.txtPesoAtual).setText(formatarPeso(ultimo.getPesoKg()));
+        double ganho = calculos.calcularGanhoPeso(gestante, ultimo);
+        String variacao = formatarPeso(ganho);
+        if (ganho > 0) {
+            variacao = getString(R.string.peso_ganho_positivo, variacao);
+        }
+        texto(R.id.txtGanhoAcumulado).setText(variacao);
+        TextView selo = texto(R.id.txtVariacaoPeso);
+        selo.setText(variacao);
+        selo.setVisibility(View.VISIBLE);
+    }
+
+    private void carregarPesos(PesoRepository repositorio, String uid, Gestante gestante) {
+        LineChart grafico = findViewById(R.id.chartPeso);
+        TextView status = texto(R.id.statusCarregamentoPeso);
+        View botaoRegistrar = findViewById(R.id.btnRegistrarPeso);
+        botaoRegistrar.setEnabled(false);
+        status.setText(R.string.peso_carregando);
+        status.setVisibility(View.VISIBLE);
         repositorio.listar(uid, new Callback<List<RegistroPeso>>() {
             @Override
-            public void onSuccess(List<RegistroPeso> pesos) {
+            public void onSuccess(List<RegistroPeso> registrosCarregados) {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                if (pesos.isEmpty()) {
-                    registros.setText(R.string.dashboard_weight_value);
-                    return;
+                List<RegistroPeso> pesos = registrosCarregados.stream()
+                        .filter(peso -> calculos.validarDataRegistro(gestante, peso.getData()))
+                        .collect(Collectors.toList());
+                PesoChartConfig.atualizar(grafico, PesoChartService.gerarPontos(gestante, pesos));
+                grafico.setVisibility(View.VISIBLE);
+                botaoRegistrar.setEnabled(true);
+                status.setVisibility(View.GONE);
+                if (!pesos.isEmpty()) {
+                    mostrarPesoAtual(gestante, pesos.get(pesos.size() - 1));
+                } else {
+                    texto(R.id.txtPesoAtual).setText(R.string.peso_indicador_indisponivel);
+                    texto(R.id.txtGanhoAcumulado).setText(R.string.peso_indicador_indisponivel);
+                    texto(R.id.txtVariacaoPeso).setVisibility(View.GONE);
                 }
-                LineDataSet serie = new LineDataSet(PesoChartService.gerarPontos(gestante, pesos),
-                        getString(R.string.peso_em_kg));
-                if (serie.getEntryCount() > 0) {
-                    serie.setDrawValues(false);
-                    grafico.setData(new LineData(serie));
-                    grafico.setVisibility(View.VISIBLE);
-                    findViewById(R.id.rotuloEixosPeso).setVisibility(View.VISIBLE);
-                    grafico.invalidate();
-                }
-                NumberFormat formatoPeso = NumberFormat.getNumberInstance();
-                StringBuilder linhas = new StringBuilder();
-                for (int i = pesos.size() - 1; i >= 0; i--) {
-                    RegistroPeso peso = pesos.get(i);
-                    linhas.append(getString(R.string.peso_registro, peso.getData().format(FORMATO_DATA),
-                            formatoPeso.format(peso.getPesoKg())));
-                    if (i > 0) {
-                        linhas.append('\n');
-                    }
-                }
-                registros.setText(linhas);
             }
 
             @Override
             public void onError(Exception erro) {
                 if (!isFinishing() && !isDestroyed()) {
-                    registros.setText(R.string.peso_erro_carregar);
+                    botaoRegistrar.setEnabled(true);
+                    status.setText(R.string.peso_erro_carregar);
+                }
+            }
+        });
+    }
+
+    private void salvarPeso(PesoRepository repositorio, String uid, Gestante gestante,
+                            RegistroPeso registro) {
+        View botaoRegistrar = findViewById(R.id.btnRegistrarPeso);
+        botaoRegistrar.setEnabled(false);
+        repositorio.salvar(uid, gestante, registro, new Callback<Void>() {
+            @Override
+            public void onSuccess(Void ignorado) {
+                if (!isFinishing() && !isDestroyed()) {
+                    carregarPesos(repositorio, uid, gestante);
+                }
+            }
+
+            @Override
+            public void onError(Exception erro) {
+                if (!isFinishing() && !isDestroyed()) {
+                    botaoRegistrar.setEnabled(true);
+                    Toast.makeText(HistoricoPesoActivity.this, R.string.peso_erro_salvar,
+                            Toast.LENGTH_LONG).show();
                 }
             }
         });

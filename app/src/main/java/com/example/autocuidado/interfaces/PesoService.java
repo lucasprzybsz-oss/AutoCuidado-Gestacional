@@ -3,9 +3,11 @@ package com.example.autocuidado.interfaces;
 import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.model.RegistroPeso;
 
-import java.util.List;
+import java.time.LocalDate;
 
 public interface PesoService {
+
+    boolean validarDataRegistro(Gestante gestante, LocalDate dataRegistro);
 
     /**
      * Calcula o Índice de Massa Corporal (IMC) pré-gestacional de uma gestante.

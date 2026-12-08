@@ -12,7 +12,6 @@
     <string name="dashboard_gestation_duration">%1$s e %2$s</string>
     <string name="dashboard_gestation_progress_format">%1$d de %2$d semanas</string>
     <string name="dashboard_weight_format">%1$s kg</string>
-    <string name="dashboard_weight_date_format">Último registro em %1$s</string>
     <plurals name="dashboard_gestation_weeks">
         <item quantity="one">%d semana</item>
         <item quantity="other">%d semanas</item>
@@ -30,9 +29,10 @@
     <string name="dashboard_progress"></string>
     <string name="dashboard_open_gestation">Ver minha gestação  ›</string>
     <string name="dashboard_weight">Meu peso</string>
-    <string name="dashboard_history">Ver histórico</string>
+    <string name="dashboard_weight_description">Acompanhe sua evolução de peso durante a gestação.</string>
+    <string name="dashboard_weight_empty">Nenhum peso registrado</string>
+    <string name="dashboard_weight_last_record">Último registro: %1$s kg</string>
     <string name="dashboard_weight_value">Sem peso registrado</string>
-    <string name="dashboard_weight_date"></string>
     <string name="dashboard_register_weight">Registrar peso</string>
     <string name="dashboard_questions">Minhas dúvidas</string>
     <string name="dashboard_questions_description">Faça perguntas para seu profissional.</string>
@@ -59,12 +59,24 @@
     <string name="peso_erro_salvar">Não foi possível salvar o peso.</string>
     <string name="peso_em_kg">Peso (kg)</string>
     <string name="peso_salvar">Salvar</string>
+    <string name="peso_data_hoje">Hoje</string>
+    <string name="peso_data_dum_invalida">Confira a data da última menstruação antes de registrar o peso.</string>
+    <string name="peso_data_fora_gestacao">A data deve estar entre o início da gestação e hoje.</string>
+    <string name="peso_outra_data">Outra data</string>
+    <string name="peso_data_registro_format">Data do registro: %1$s</string>
     <string name="peso_invalido">Informe um peso válido em kg.</string>
     <string name="peso_eixos">Semana gestacional × peso (kg)</string>
-    <string name="peso_registro">%1$s  •  %2$s kg</string>
+    <string name="peso_semana_abreviada">%1$.0f sem</string>
     <string name="peso_historico_titulo">Histórico de peso</string>
     <string name="duvidas_carregando">Carregando dúvidas…</string>
     <string name="perfil_nao_informado">Não informado</string>
     <string name="perfil_altura_format">%1$s m</string>
     <string name="perfil_fechar">Fechar perfil</string>
+    <string name="peso_inicial">Peso inicial</string>
+    <string name="peso_ganho_acumulado">Ganho acumulado</string>
+    <string name="peso_idade_gestacional">Idade gestacional</string>
+    <string name="peso_imc_inicial">IMC inicial</string>
+    <string name="peso_evolucao">Evolução do peso</string>
+    <string name="peso_indicador_indisponivel">—</string>
+    <string name="peso_ganho_positivo">+%1$s</string>
 </resources>

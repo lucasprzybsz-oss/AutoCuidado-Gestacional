@@ -36,6 +36,20 @@ public class PesoServiceImplTest {
     }
 
     @Test
+    public void calculaImcPreGestacionalEImcDeCadaRegistroComAMesmaAltura() {
+        assertEquals(26.5625, servico.calcularIMC(gestante), 0.000001);
+        assertEquals(28.125, servico.calcularIMC(gestante, new RegistroPeso(hoje, 72)), 0.000001);
+        assertEquals(25.0, servico.calcularIMC(gestante, new RegistroPeso(dum.plusWeeks(1), 64)), 0.000001);
+    }
+
+    @Test
+    public void rejeitaImcSemRegistroOuSemDadosDaGestante() {
+        RegistroPeso registro = new RegistroPeso(hoje, 72);
+        assertThrows(NullPointerException.class, () -> servico.calcularIMC(gestante, null));
+        assertThrows(NullPointerException.class, () -> servico.calcularIMC(null, registro));
+    }
+
+    @Test
     public void converteDatasValidasEmSemanasComFracaoDeDia() {
         assertEquals(0, servico.converter_data_semana(gestante, new RegistroPeso(dum, 68)), 0);
         assertEquals(1, servico.converter_data_semana(gestante,

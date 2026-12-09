@@ -2,7 +2,6 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     style="@style/App.Card"
     android:id="@+id/cardMeuPeso"
     android:focusable="true"
@@ -16,7 +15,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="@dimen/card_padding"
-        android:paddingVertical="@dimen/spacing_form">
+        android:paddingVertical="@dimen/spacing_md">
         <ImageView
             android:layout_width="@dimen/secondary_card_icon_size"
             android:layout_height="@dimen/secondary_card_icon_size"
@@ -42,25 +41,27 @@
                 android:layout_height="wrap_content"
                 android:text="@string/dashboard_weight_description" />
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/App.Card"
-                android:layout_width="wrap_content"
+            <TextView
+                android:id="@+id/txtPesoAtual"
+                android:textAppearance="@style/App.Text.Metric"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="@dimen/spacing_compact"
-                app:cardBackgroundColor="@color/color_panel_soft"
-                app:cardCornerRadius="@dimen/spacing_md">
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/dashboard_weight_empty" />
 
-                <TextView
-                    android:id="@+id/txtPesoAtual"
-                    android:textAppearance="@style/App.Text.Badge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="@dimen/spacing_form"
-                    android:paddingVertical="3dp"
-                    android:text="@string/dashboard_weight_empty"
-                    tools:text="Último registro: 80 kg" />
-            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textAppearance="@style/App.Text.Label"
+                android:text="@string/dashboard_imc_pre_gestacional" />
+
+            <TextView
+                android:id="@+id/txtImcPreGestacional"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/App.Text.Subtitle" />
         </LinearLayout>
 
         <TextView

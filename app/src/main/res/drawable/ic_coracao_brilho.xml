@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Contorno do coração -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/color_text"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M3.5,12
+            C0,5.5 7,1.5 12,7
+            C13,5.8 14.4,4.8 16,4.7
+            M21,9
+            C22,13 17,17.5 12,21
+            L9.5,18.8" />
+
+    <!-- Brilho inferior esquerdo -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/color_text"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M5.5,12.5
+            Q5.5,16 9,16
+            Q5.5,16 5.5,19.5
+            Q5.5,16 2,16
+            Q5.5,16 5.5,12.5
+            Z" />
+
+    <!-- Brilho superior direito -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/color_text"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M20,1.5
+            Q20,5 23,5
+            Q20,5 20,8.5
+            Q20,5 17,5
+            Q20,5 20,1.5
+            Z" />
+
+</vector>

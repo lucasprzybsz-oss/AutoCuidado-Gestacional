@@ -11,8 +11,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.ui.auth.LoginActivity;
-import com.example.autocuidado.ui.home.TelaInicialActivity;
+import com.example.autocuidado.ui.home.HomeFragment;
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
 import com.example.autocuidado.data.remote.firebase.FirebaseGestanteRepository;
@@ -46,7 +47,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         PerfilGestanteRepository armazenamento = new PerfilGestanteRepository(this);
-        if (armazenamento.carregar(uid) != null) {
+        PerfilGestante PerfilDados = armazenamento.carregar(uid);
+        if (PerfilDados != null) {
             abrirTelaInicial();
             return;
         }
@@ -80,7 +82,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void abrirTelaInicial() {
-        startActivity(new Intent(this, TelaInicialActivity.class));
+        Intent intent = new Intent(this, DashboardActivity.class);
+        startActivity(intent);
         finish();
     }
 

@@ -6,17 +6,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/spacing_md"
+    android:layout_marginBottom="@dimen/spacing_input"
     app:cardBackgroundColor="@color/color_surface"
-    app:cardCornerRadius="@dimen/radius_large"
+    app:cardCornerRadius="@dimen/radius_medium"
     app:cardElevation="0dp"
-    app:strokeWidth="0dp">
+    app:strokeColor="@color/color_border"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/spacing_md">
+        android:paddingHorizontal="@dimen/spacing_input"
+        android:paddingVertical="@dimen/spacing_xs">
 
         <!-- Categoria e data de criação -->
         <LinearLayout
@@ -25,24 +27,37 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <TextView
-                android:id="@+id/txtCategory"
-                style="@style/App.Text.Tag"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                tools:text="Tipo de Dúvida"/>
-
-            <Space
+            <FrameLayout
                 android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1"/>
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/spacing_xs">
+
+                <TextView
+                    android:id="@+id/txtCategory"
+                    style="@style/App.Text.Tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Atividade física" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/txtCreationDate"
                 style="@style/App.Text.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="25/11/2026"/>
+                tools:text="25/11/2026" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/btnDelete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/duvida_excluir"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_delete"
+                app:tint="@color/color_title" />
 
         </LinearLayout>
 
@@ -52,8 +67,8 @@
             style="@style/App.Text.Question"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:layout_marginBottom="@dimen/spacing_md"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:layout_marginBottom="@dimen/spacing_sm"
             tools:text="Descrição"/>
 
         <!-- Divisória -->
@@ -63,17 +78,34 @@
             android:background="@color/color_border"/>
 
         <!-- Estado da dúvida -->
-        <com.google.android.material.checkbox.MaterialCheckBox
-            android:id="@+id/chkDiscussed"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
             android:layout_marginTop="@dimen/spacing_xs"
-            android:fontFamily="@font/nunito"
-            android:textSize="@dimen/text_small"
-            android:textColor="@color/color_text"
-            android:text="Marcar como conversada"
-            app:useMaterialThemeColors="false"/>
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/chkDiscussed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/nunito"
+                android:textSize="@dimen/text_small"
+                android:textColor="@color/color_text"
+                android:text="@string/duvida_marcar_conversada"
+                app:useMaterialThemeColors="false"/>
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/btnEdit"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/duvida_editar"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/ic_edit"
+                app:tint="@color/color_title" />
+        </LinearLayout>
 
     </LinearLayout>
 

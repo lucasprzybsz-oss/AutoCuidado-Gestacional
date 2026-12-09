@@ -19,6 +19,9 @@ public interface PesoService {
      */
     double calcularIMC(Gestante g);
 
+    /** Calcula o IMC numérico para o peso de um registro, usando a altura cadastrada. */
+    double calcularIMC(Gestante gestante, RegistroPeso registro);
+
     /**
      * Calcula o ganho de peso em relação ao peso pré-gestacional.
      *

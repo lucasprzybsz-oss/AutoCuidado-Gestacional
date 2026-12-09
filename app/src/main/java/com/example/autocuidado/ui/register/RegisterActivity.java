@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.view.View;
+
+import com.example.autocuidado.ui.home.HomeFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import android.widget.TextView;
@@ -24,7 +26,6 @@ import com.example.autocuidado.data.remote.firebase.FirebaseGestanteRepository;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import com.example.autocuidado.data.repository.PerfilGestanteRepository;
-import com.example.autocuidado.ui.home.TelaInicialActivity;
 import com.example.autocuidado.ui.register.fragments.AccountFragment;
 import com.example.autocuidado.ui.register.fragments.GestationalFragment;
 import com.example.autocuidado.ui.register.fragments.PersonalFragment;
@@ -84,7 +85,7 @@ public class RegisterActivity extends AppCompatActivity {
         registerViewModel.getRegistrationResult().observe(this, result -> {
             savingBackCallback.setEnabled(result == RegisterViewModel.Result.SAVING);
             if (result == RegisterViewModel.Result.SAVED) {
-                startActivity(new Intent(this, TelaInicialActivity.class));
+                startActivity(new Intent(this, HomeFragment.class));
                 finish();
             } else {
                 findViewById(R.id.btnNext).setEnabled(result != RegisterViewModel.Result.SAVING);

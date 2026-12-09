@@ -54,6 +54,11 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
 
 
+    implementation("androidx.navigation:navigation-fragment:2.9.0")
+    implementation("androidx.navigation:navigation-ui:2.9.0")
+
+
+
 
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 

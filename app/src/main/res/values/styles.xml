@@ -1,83 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="App.Button" parent="Widget.MaterialComponents.Button">
-        <item name="android:layout_height">@dimen/button_height</item>
-        <item name="android:fontFamily">@font/nunito_medium</item>
-        <item name="android:textSize">@dimen/text_body</item>
-        <item name="android:textColor">@color/color_text</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:insetTop">0dp</item>
-        <item name="android:insetBottom">0dp</item>
-        <item name="android:elevation">0dp</item>
-        <item name="android:stateListAnimator">@null</item>
-        <item name="cornerRadius">@dimen/radius_medium</item>
-    </style>
 
-    <style name="App.Button.Primary" parent="App.Button">
-        <item name="backgroundTint">@color/color_button</item>
-    </style>
+    <!-- ================================================== -->
+    <!-- 01. TIPOGRAFIA BASE                                -->
+    <!-- ================================================== -->
 
-    <style name="App.Button.Secondary" parent="App.Button">
-        <item name="backgroundTint">@android:color/transparent</item>
-        <item name="strokeColor">@color/color_panel</item>
-        <item name="strokeWidth">@dimen/stroke_standard</item>
-    </style>
-
-    <style name="App.Button.Toggle" parent="App.Button.Secondary">
-        <item name="android:checkable">true</item>
-        <item name="backgroundTint">@color/bg_date_button_selector</item>
-        <item name="strokeColor">@color/stroke_date_button_selector</item>
-        <item name="strokeWidth">1dp</item>
-        <item name="rippleColor">@color/color_border</item>
-        <item name="android:textColor">@color/color_text</item>
-    </style>
-
-    <style name="App.Input" parent="Widget.AppCompat.EditText">
-        <item name="android:layout_height">@dimen/input_height</item>
-        <item name="android:background">@drawable/campo_texto</item>
+    <!-- Texto padrão -->
+    <style name="App.Text.Body" parent="TextAppearance.AppCompat">
         <item name="android:fontFamily">@font/nunito</item>
-        <item name="android:textColor">@color/color_text</item>
-        <item name="android:textColorHint">@color/color_hint</item>
         <item name="android:textSize">@dimen/text_body</item>
-        <item name="android:paddingStart">@dimen/spacing_input</item>
-        <item name="android:paddingEnd">@dimen/spacing_input</item>
-        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/color_text</item>
     </style>
 
-    <!-- Etiquetas de categoria -->
-    <style name="App.Text.Tag" parent="App.Text.Body">
-        <item name="android:background">@drawable/bg_tag</item>
-        <item name="android:textSize">@dimen/text_small</item>
-        <item name="android:paddingHorizontal">@dimen/spacing_md</item>
-        <item name="android:paddingVertical">@dimen/spacing_xs</item>
-    </style>
-
-    <!-- Informações pequenas -->
-    <style name="App.Text.Caption" parent="App.Text.Body">
-        <item name="android:textSize">@dimen/text_caption</item>
-        <item name="android:textColor">@color/color_text_secondary</item>
-    </style>
-
-    <!-- Descrição da dúvida -->
-    <style name="App.Text.Question" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_medium</item>
+    <!-- Título principal -->
+    <style name="App.Text.Title" parent="App.Text.Body">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="android:textSize">@dimen/text_title</item>
         <item name="android:textColor">@color/color_title</item>
     </style>
 
-
-    <style name="App.Input.Date" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:layout_height">@dimen/input_height</item>
-        <item name="android:background">@drawable/campo_texto</item>
-        <item name="android:fontFamily">@font/nunito</item>
-        <item name="android:textColor">@color/color_text</item>
-        <item name="android:textColorHint">@color/color_hint</item>
-        <item name="android:textSize">@dimen/text_body</item>
-        <item name="android:paddingStart">@dimen/spacing_input</item>
-        <item name="android:paddingEnd">@dimen/spacing_input</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:textAllCaps">false</item>
+    <!-- Subtítulo -->
+    <style name="App.Text.Subtitle" parent="App.Text.Title">
+        <item name="android:fontFamily">@font/nunito_semibold</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
     </style>
 
+
+    <!-- ================================================== -->
+    <!-- 02. TIPOGRAFIA COMPLEMENTAR                        -->
+    <!-- ================================================== -->
+
+    <!-- Rótulo -->
+    <style name="App.Text.Label" parent="App.Text.Body">
+        <item name="android:fontFamily">@font/nunito_medium</item>
+    </style>
+
+    <!-- Texto pequeno -->
+    <style name="App.Text.Small" parent="App.Text.Body">
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <!-- Texto secundário -->
+    <style name="App.Text.CardDescription" parent="App.Text.Body">
+        <item name="android:textColor">@color/color_text_secondary</item>
+    </style>
+
+    <!-- Legendas -->
+    <style name="App.Text.Caption" parent="App.Text.CardDescription">
+        <item name="android:textSize">@dimen/text_caption</item>
+    </style>
+
+    <!-- Texto de apoio -->
+    <style name="App.Text.Support" parent="App.Text.Body">
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!-- ================================================== -->
+    <!-- 03. TIPOGRAFIA SEMÂNTICA                           -->
+    <!-- ================================================== -->
+
+    <!-- Título das etapas de cadastro -->
+    <style name="App.Text.RegisterTitle" parent="App.Text.Body">
+        <item name="android:textSize">@dimen/text_subtitle</item>
+    </style>
+
+    <style name="App.Text.Section" parent="App.Text.Body">
+        <item name="android:fontFamily">@font/nunito_semibold</item>
+        <item name="android:textSize">@dimen/text_section</item>
+        <item name="android:textColor">@color/color_title</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!-- Saudação da tela inicial -->
+    <style name="App.Text.Greeting" parent="App.Text.Body">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/color_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Título da tela de boas-vindas -->
+    <style name="App.Text.Welcome" parent="App.Text.Title">
+        <item name="android:textSize">32sp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Descrição da tela de boas-vindas -->
+    <style name="App.Text.WelcomeDescription" parent="App.Text.Body">
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <!-- Descrição da dúvida -->
+    <style name="App.Text.Question" parent="App.Text.Label">
+        <item name="android:textColor">@color/color_title</item>
+    </style>
+
+    <!-- Informação do trimestre gestacional -->
+    <style name="App.Text.Trimester" parent="App.Text.Label">
+        <item name="android:textSize">@dimen/text_support</item>
+    </style>
+
+    <!-- Links e ações textuais -->
+    <style name="App.Text.Link" parent="App.Text.Label">
+        <item name="android:textColor">@color/color_accent_text</item>
+    </style>
+
+    <!-- Título com destaque -->
+    <style name="App.Text.AccentTitle" parent="App.Text.Title">
+        <item name="android:textColor">@color/color_accent_text</item>
+    </style>
+
+    <!-- Indicadores numéricos -->
+    <style name="App.Text.Metric" parent="App.Text.AccentTitle">
+        <item name="android:textSize">@dimen/text_weight</item>
+    </style>
+
+    <!-- Contadores -->
     <style name="App.Text.Counter" parent="App.Text.Body">
         <item name="android:textSize">30sp</item>
         <item name="android:textColor">@color/color_title</item>
@@ -85,6 +127,172 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
+
+    <!-- ================================================== -->
+    <!-- 04. ETIQUETAS E MARCADORES                         -->
+    <!-- ================================================== -->
+
+    <!-- Etiquetas de categoria -->
+    <style name="App.Text.Tag" parent="App.Text.Small">
+        <item name="android:background">@drawable/bg_tag</item>
+        <item name="android:paddingHorizontal">@dimen/spacing_md</item>
+        <item name="android:paddingVertical">@dimen/spacing_xs</item>
+    </style>
+
+    <!-- Marcadores de status -->
+    <style name="App.Text.Badge" parent="App.Text.Label">
+        <item name="android:textSize">@dimen/text_badge</item>
+    </style>
+
+
+    <!-- ================================================== -->
+    <!-- 05. BOTÕES                                        -->
+    <!-- ================================================== -->
+
+    <!-- Estilo-base dos botões -->
+    <style name="App.Button" parent="Widget.MaterialComponents.Button">
+
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+
+        <item name="android:fontFamily">@font/nunito_medium</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textAllCaps">false</item>
+
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="cornerRadius">@dimen/radius_medium</item>
+
+    </style>
+
+    <!-- Botão primário -->
+    <style name="App.Button.Primary" parent="App.Button">
+        <item name="backgroundTint">@color/color_button</item>
+    </style>
+
+    <!-- Botão secundário -->
+    <style name="App.Button.Secondary" parent="App.Button">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="strokeColor">@color/color_panel</item>
+        <item name="strokeWidth">@dimen/stroke_standard</item>
+    </style>
+
+    <!-- Botão com contorno -->
+    <style name="App.Button.Outlined" parent="App.Button.Secondary">
+        <item name="strokeColor">@color/color_text</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Botão selecionável -->
+    <style name="App.Button.Toggle" parent="App.Button.Secondary">
+        <item name="android:checkable">true</item>
+        <item name="backgroundTint">@color/bg_date_button_selector</item>
+        <item name="strokeColor">@color/stroke_date_button_selector</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/color_border</item>
+    </style>
+
+    <!-- Botão textual -->
+    <style name="App.Button.Link"
+        parent="Widget.MaterialComponents.Button.TextButton">
+
+        <item name="android:fontFamily">@font/nunito_medium</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textColor">@color/color_accent_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+
+    </style>
+
+
+    <!-- ================================================== -->
+    <!-- 06. CAMPOS DE ENTRADA                             -->
+    <!-- ================================================== -->
+
+    <!-- Campo de entrada padrão -->
+    <style name="App.Input" parent="Widget.AppCompat.EditText">
+
+        <item name="android:layout_height">@dimen/input_height</item>
+
+        <item name="android:background">@drawable/campo_texto</item>
+
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textColorHint">@color/color_hint</item>
+        <item name="android:textSize">@dimen/text_body</item>
+
+        <item name="android:paddingStart">@dimen/spacing_input</item>
+        <item name="android:paddingEnd">@dimen/spacing_input</item>
+
+        <item name="android:maxLines">1</item>
+
+    </style>
+
+    <!-- Campo de seleção de data -->
+    <style name="App.Input.Date"
+        parent="Widget.AppCompat.Button.Borderless">
+
+        <item name="android:layout_height">@dimen/input_height</item>
+        <item name="android:background">@drawable/campo_texto</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textColorHint">@color/color_hint</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:paddingStart">@dimen/spacing_input</item>
+        <item name="android:paddingEnd">@dimen/spacing_input</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAllCaps">false</item>
+
+    </style>
+
+    <!-- Campo de entrada Material -->
+    <style name="App.Input.Material"
+        parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="android:textColor">@color/color_text</item>
+        <item name="android:textColorHint">@color/color_hint</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="android:maxLines">1</item>
+
+    </style>
+
+    <!-- Contêiner dos campos Material -->
+    <style name="App.InputLayout"
+        parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+        <item name="boxBackgroundColor">@color/color_surface</item>
+
+        <item name="boxStrokeColor">@color/stroke_auth_input</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+
+        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
+
+        <item name="startIconTint">@color/color_text</item>
+        <item name="endIconTint">@color/color_text</item>
+
+        <item name="errorIconDrawable">@null</item>
+        <item name="errorTextColor">@color/color_error</item>
+
+        <item name="hintEnabled">false</item>
+
+    </style>
+
+
+    <!-- ================================================== -->
+    <!-- 07. CARDS                                         -->
+    <!-- ================================================== -->
+
+    <!-- Card padrão -->
     <style name="App.Card" parent="Widget.MaterialComponents.CardView">
         <item name="cardBackgroundColor">@color/color_surface</item>
         <item name="cardCornerRadius">@dimen/radius_large</item>
@@ -92,86 +300,27 @@
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <style name="App.Text.Title" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/nunito_bold</item>
-        <item name="android:textSize">@dimen/text_title</item>
-        <item name="android:textColor">@color/color_title</item>
-    </style>
+    <!-- Card de indicador de peso -->
+    <style name="App.WeightIndicatorCard" parent="App.Card">
 
-    <style name="App.Text.Subtitle" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/nunito_semibold</item>
-        <item name="android:textSize">@dimen/text_subtitle</item>
-        <item name="android:textColor">@color/color_title</item>
-    </style>
-
-    <style name="App.Text.Body" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/nunito</item>
-        <item name="android:textSize">@dimen/text_body</item>
-        <item name="android:textColor">@color/color_text</item>
-    </style>
-
-    <style name="App.Text.Label" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_medium</item>
-    </style>
-
-    <style name="App.Text.RegisterTitle" parent="App.Text.Body">
-        <item name="android:textSize">@dimen/text_subtitle</item>
-    </style>
-
-    <style name="App.Text.Small" parent="App.Text.Body">
-        <item name="android:textSize">@dimen/text_small</item>
-    </style>
-
-    <style name="App.Text.Greeting" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_semibold</item>
-        <item name="android:textSize">@dimen/text_subtitle</item>
-    </style>
-
-    <style name="App.Text.Support" parent="App.Text.Body">
-        <item name="android:textSize">@dimen/text_support</item>
-    </style>
-
-    <style name="App.Text.AccentTitle" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/nunito_bold</item>
-        <item name="android:textSize">@dimen/text_title</item>
-        <item name="android:textColor">@color/color_accent_text</item>
-    </style>
-
-    <style name="App.Text.Metric" parent="TextAppearance.AppCompat">
-        <item name="android:fontFamily">@font/nunito_bold</item>
-        <item name="android:textSize">@dimen/text_weight</item>
-        <item name="android:textColor">@color/color_accent_text</item>
-    </style>
-
-    <style name="App.Text.Link" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_medium</item>
-        <item name="android:textColor">@color/color_accent_text</item>
-    </style>
-
-    <style name="App.Text.Trimester" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_medium</item>
-        <item name="android:textSize">@dimen/text_support</item>
-    </style>
-
-    <style name="App.Text.CardDescription" parent="App.Text.Body">
-        <item name="android:textColor">@color/color_text_secondary</item>
-    </style>
-
-    <style name="App.Text.Badge" parent="App.Text.Body">
-        <item name="android:fontFamily">@font/nunito_medium</item>
-        <item name="android:textSize">@dimen/text_badge</item>
-    </style>
-    <style name="App.WeightIndicatorCard" parent="Widget.MaterialComponents.CardView">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
+
         <item name="cardBackgroundColor">@android:color/white</item>
         <item name="cardCornerRadius">@dimen/radius_medium</item>
-        <item name="cardElevation">0dp</item>
+
         <item name="strokeColor">@color/color_border</item>
         <item name="strokeWidth">1dp</item>
+
     </style>
 
+
+    <!-- ================================================== -->
+    <!-- 08. INDICADORES DE PESO                            -->
+    <!-- ================================================== -->
+
+    <!-- Rótulo do indicador -->
     <style name="App.WeightLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -180,6 +329,7 @@
         <item name="android:textSize">@dimen/text_caption</item>
     </style>
 
+    <!-- Valor do indicador -->
     <style name="App.WeightValue" parent="App.WeightLabel">
         <item name="android:text">@string/peso_indicador_indisponivel</item>
         <item name="android:textColor">@color/color_title</item>
@@ -187,54 +337,88 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="App.Text.Welcome" parent="App.Text.Title">
-        <item name="android:textSize">32sp</item>
-        <item name="android:gravity">center</item>
+
+    <!-- ================================================== -->
+    <!-- 09. NAVEGAÇÃO INFERIOR                             -->
+    <!-- ================================================== -->
+
+    <!-- Formato do indicador de seleção -->
+    <style name="App.BottomNavigation.IndicatorShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 
-    <style name="App.Text.WelcomeDescription" parent="App.Text.Body">
-        <item name="android:gravity">center</item>
-        <item name="android:lineSpacingExtra">4dp</item>
+    <!-- Indicador de seleção -->
+    <style name="App.BottomNavigation.Indicator" parent="">
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+        <item name="shapeAppearance">@style/App.BottomNavigation.IndicatorShape</item>
     </style>
 
-    <style name="App.InputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">@color/color_surface</item>
-        <item name="boxStrokeColor">@color/stroke_auth_input</item>
-        <item name="boxStrokeWidth">1dp</item>
-        <item name="boxStrokeWidthFocused">2dp</item>
-        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
-        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
-        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
-        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
-        <item name="startIconTint">@color/color_text</item>
-        <item name="endIconTint">@color/color_text</item>
-        <item name="errorIconDrawable">@null</item>
-        <item name="errorTextColor">@color/color_error</item>
-        <item name="hintEnabled">false</item>
-    </style>
+    <!-- Tipografia-base da navegação -->
+    <style name="App.BottomNavigation.Text"
+        parent="TextAppearance.Material3.LabelMedium">
 
-    <style name="App.Input.Material" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
         <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+
+    </style>
+
+    <!-- Texto não selecionado -->
+    <style name="App.BottomNavigation.Text.Inactive"
+        parent="App.BottomNavigation.Text" />
+
+    <!-- Texto selecionado -->
+    <style name="App.BottomNavigation.Text.Active"
+        parent="App.BottomNavigation.Text">
+
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+
+    </style>
+
+    <!-- Estilo principal da navegação inferior -->
+    <style name="App.BottomNavigation"
+        parent="Widget.Material3.BottomNavigationView">
+
+        <!-- Aparência -->
+        <item name="android:background">@drawable/bg_bottom_navigation</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:minHeight">72dp</item>
+
+        <!-- Ícones -->
+        <item name="itemIconSize">24dp</item>
+        <item name="itemIconTint">@color/bottom_nav_color</item>
+
+        <!-- Tipografia -->
+        <item name="itemTextColor">@color/bottom_nav_color</item>
+        <item name="itemTextAppearanceActive">@style/App.BottomNavigation.Text.Active</item>
+        <item name="itemTextAppearanceInactive">@style/App.BottomNavigation.Text.Inactive</item>
+
+        <!-- Indicador -->
+        <item name="itemActiveIndicatorStyle">@style/App.BottomNavigation.Indicator</item>
+
+        <!-- Comportamento -->
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+
+        <!-- Espaçamento vertical -->
+        <item name="itemPaddingTop">12dp</item>
+        <item name="itemPaddingBottom">12dp</item>
+
+    </style>
+
+    <style name="App.Shape.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="App.Text.WeightUnit" parent="">
+        <item name="android:fontFamily">@font/nunito_semibold</item>
+        <item name="android:textSize">@dimen/text_action_large</item>
         <item name="android:textColor">@color/color_text</item>
-        <item name="android:textColorHint">@color/color_hint</item>
-        <item name="android:textSize">@dimen/text_body</item>
-        <item name="android:minHeight">@dimen/input_height</item>
-        <item name="android:maxLines">1</item>
     </style>
-
-    <style name="App.Button.Link" parent="Widget.MaterialComponents.Button.TextButton">
-        <item name="android:fontFamily">@font/nunito_medium</item>
-        <item name="android:textSize">@dimen/text_small</item>
-        <item name="android:textColor">@color/color_accent_text</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:minHeight">48dp</item>
-        <item name="android:insetTop">0dp</item>
-        <item name="android:insetBottom">0dp</item>
-    </style>
-
-    <style name="App.Button.Outlined" parent="App.Button.Secondary">
-        <item name="strokeColor">@color/color_text</item>
-        <item name="strokeWidth">1dp</item>
-    </style>
-
 </resources>

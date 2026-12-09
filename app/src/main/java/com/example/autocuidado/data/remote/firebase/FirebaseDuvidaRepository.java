@@ -15,6 +15,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -31,6 +32,17 @@ public final class FirebaseDuvidaRepository {
         Map<String, Object> dados = PerfilGestanteJsonService.duvidaParaFirestore(duvida);
         dados.put("criadaEm", FieldValue.serverTimestamp());
         return colecao.document(duvida.getId()).set(dados);
+    }
+
+    public Task<Void> atualizarConteudo(Duvida duvida) {
+        Map<String, Object> campos = new HashMap<>();
+        campos.put("categoria", duvida.getCategoria());
+        campos.put("descricao", duvida.getDescricao());
+        return colecao.document(duvida.getId()).update(campos);
+    }
+
+    public Task<Void> excluir(String id) {
+        return colecao.document(id).delete();
     }
 
     public Task<Void> atualizarEstado(String id, boolean conversada) {

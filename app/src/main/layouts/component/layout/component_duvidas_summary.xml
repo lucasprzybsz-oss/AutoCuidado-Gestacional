@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="@color/color_panel"
-    app:cardCornerRadius="@dimen/radius_large"
+    app:cardBackgroundColor="@color/color_duvidas_resumo_fundo"
+    app:cardCornerRadius="@dimen/radius_medium"
     app:cardElevation="0dp"
     app:strokeWidth="0dp">
 
@@ -16,62 +15,83 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingVertical="10dp">
+        android:baselineAligned="false"
+        android:padding="@dimen/spacing_xs">
 
-        <!-- Dúvidas pendentes -->
         <LinearLayout
+            android:id="@+id/filtroPendentes"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:background="@drawable/bg_filtro_resumo_duvidas"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="88dp"
+            android:gravity="center_vertical"
+            android:padding="@dimen/spacing_input">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/App.Text.Small"
+                android:fontFamily="@font/nunito_semibold"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:text="@string/duvidas_filtro_pendentes"
+                app:drawableStartCompat="@drawable/ic_pending" />
 
             <TextView
                 android:id="@+id/txtPendingCount"
                 style="@style/App.Text.Counter"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:fontFamily="@font/nunito_bold"
+                android:textColor="@color/color_title"
+                android:textSize="@dimen/text_action_large"
                 android:text="0"
-                tools:text="2"/>
-
-            <TextView
-                style="@style/App.Text.Body"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pendentes"/>
-
+                tools:text="2" />
         </LinearLayout>
 
-        <!-- Divisória vertical -->
-        <View
-            android:layout_width="1dp"
-            android:layout_height="72dp"
-            android:background="@color/color_divider"/>
+        <Space
+            android:layout_width="@dimen/spacing_xs"
+            android:layout_height="0dp" />
 
-        <!-- Dúvidas conversadas -->
         <LinearLayout
+            android:id="@+id/filtroConversadas"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center">
+            android:background="@drawable/bg_filtro_resumo_duvidas"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="88dp"
+            android:gravity="center_vertical"
+            android:padding="@dimen/spacing_input">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/App.Text.Small"
+                android:fontFamily="@font/nunito_semibold"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:text="@string/duvidas_filtro_conversadas"
+                app:drawableStartCompat="@drawable/ic_discussed" />
 
             <TextView
                 android:id="@+id/txtDiscussedCount"
                 style="@style/App.Text.Counter"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:fontFamily="@font/nunito_bold"
+                android:textColor="@color/color_title"
+                android:textSize="@dimen/text_action_large"
                 android:text="0"
-                tools:text="1"/>
-
-            <TextView
-                style="@style/App.Text.Body"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Conversadas"/>
-
+                tools:text="1" />
         </LinearLayout>
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

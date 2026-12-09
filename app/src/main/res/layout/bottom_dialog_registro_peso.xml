@@ -7,7 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/dialog_bkg"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:id="@+id/conteudoRegistroPeso"
@@ -15,25 +16,26 @@
         android:layout_height="wrap_content"
         android:focusableInTouchMode="true"
         android:orientation="vertical"
-        android:padding="@dimen/screen_margin">
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingBottom="@dimen/spacing_lg">
 
-        <!-- Alça -->
-
+        <!-- Alça do BottomSheet -->
         <FrameLayout
             android:id="@+id/alcaRegistroPeso"
             android:layout_width="match_parent"
-            android:layout_height="32dp">
+            android:layout_height="24dp">
 
             <View
                 android:layout_width="36dp"
                 android:layout_height="4dp"
-                android:layout_gravity="top|center_horizontal"
-                android:background="@drawable/bg_sheet_handle" />
+                android:layout_gravity="center"
+                android:background="@drawable/bg_sheet_handle"
+                android:importantForAccessibility="no" />
 
         </FrameLayout>
 
         <!-- Cabeçalho -->
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -43,6 +45,7 @@
                 style="@style/App.Text.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
                 android:text="@string/dashboard_register_weight"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/btnClose"
@@ -55,10 +58,10 @@
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_close"
-                android:contentDescription="Fechar"
+                android:contentDescription="@string/peso_dialogo_fechar"
                 android:padding="12dp"
                 android:scaleType="fitCenter"
-                app:tint="@color/color_text"
+                app:tint="@color/color_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
@@ -66,35 +69,40 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Descrição -->
-
         <TextView
-            style="@style/App.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:text="Registre seu peso para acompanhar sua evolução durante a gestação." />
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textAppearance="@style/App.Text.Support"
+            android:text="@string/peso_dialogo_descricao" />
 
-        <!-- Data do registro -->
-
+        <!-- Rótulo da data -->
         <TextView
-            style="@style/App.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:fontFamily="@font/nunito_medium"
-            android:text="Data do registro" />
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:fontFamily="@font/nunito_semibold"
+            android:textColor="@color/color_title"
+            android:textSize="@dimen/text_body"
+            android:text="@string/peso_dialogo_data" />
 
-        <TextView
+        <!-- Data selecionada -->
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/txtDataRegistroPeso"
-            style="@style/App.Text.Tag"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
+            android:fontFamily="@font/nunito"
+            android:textColor="@color/color_text"
+            android:textSize="@dimen/text_small"
+            android:drawablePadding="@dimen/spacing_sm"
+            android:gravity="center_vertical"
             android:accessibilityLiveRegion="polite"
-            tools:text="08 de dezembro de 2026" />
+            app:drawableStartCompat="@drawable/ic_perfil_calendario"
+            app:drawableTint="@color/color_title"
+            tools:text="09 de dezembro de 2026" />
 
         <!-- Seleção da data -->
-
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/toggleDataRegistro"
             android:layout_width="match_parent"
@@ -108,67 +116,110 @@
                 android:id="@+id/btnPesoHoje"
                 style="@style/App.Button.Toggle"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_weight="1"
+                android:fontFamily="@font/nunito_semibold"
                 android:text="@string/peso_data_hoje" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPesoOutraData"
                 style="@style/App.Button.Toggle"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_weight="1"
+                android:fontFamily="@font/nunito_semibold"
                 android:text="@string/peso_outra_data" />
 
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
-        <!-- Campo de peso -->
-
+        <!-- Rótulo do peso -->
         <TextView
-            style="@style/App.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:fontFamily="@font/nunito_medium"
-            android:text="Seu peso"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:fontFamily="@font/nunito_semibold"
+            android:textColor="@color/color_title"
+            android:textSize="@dimen/text_body"
+            android:text="@string/peso_dialogo_rotulo"
             android:labelFor="@id/edtPesoRegistro" />
 
-        <EditText
-            android:id="@+id/edtPesoRegistro"
-            style="@style/App.Input"
+        <!-- Campo de peso -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputPesoRegistro"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_sm"
-            android:minHeight="@dimen/input_height"
-            android:paddingHorizontal="@dimen/spacing_md"
+            app:hintEnabled="false"
+            app:expandedHintEnabled="false"
+            app:boxBackgroundColor="@color/color_surface"
+            app:boxStrokeColor="@color/input_stroke_color"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:boxCornerRadiusTopStart="@dimen/radius_medium"
+            app:boxCornerRadiusTopEnd="@dimen/radius_medium"
+            app:boxCornerRadiusBottomStart="@dimen/radius_medium"
+            app:boxCornerRadiusBottomEnd="@dimen/radius_medium"
+            app:suffixText="@string/peso_unidade_kg"
+            app:suffixTextColor="@color/color_text"
+            app:suffixTextAppearance="@style/App.Text.WeightUnit">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtPesoRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:gravity="center_vertical|start"
+                android:fontFamily="@font/nunito_semibold"
+                android:textColor="@color/color_title"
+                android:textColorHint="@color/color_hint"
+                android:hint="@string/peso_dialogo_exemplo"
+                android:inputType="numberDecimal"
+                android:singleLine="true"
+                android:imeOptions="actionDone" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Orientação auxiliar -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
             android:fontFamily="@font/nunito"
-            android:textSize="@dimen/text_small"
             android:textColor="@color/color_text"
-            android:textColorHint="@color/color_hint"
-            android:hint="@string/peso_em_kg"
-            android:inputType="numberDecimal"
-            android:singleLine="true"
-            android:imeOptions="actionDone" />
+            android:textSize="@dimen/text_caption"
+            android:text="@string/peso_dialogo_ajuda" />
 
-        <!-- Salvar -->
-
+        <!-- Salvar registro -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSalvarRegistroPeso"
             style="@style/App.Button.Primary"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:text="@string/peso_salvar" />
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:fontFamily="@font/nunito_bold"
+            android:textSize="@dimen/text_body"
+            android:text="@string/peso_salvar_registro" />
 
         <!-- Cancelar -->
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelarRegistroPeso"
             style="@style/App.Button.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/button_height"
             android:layout_marginTop="@dimen/spacing_sm"
-            android:text="@android:string/cancel" />
+            android:fontFamily="@font/nunito_semibold"
+            android:textSize="@dimen/text_body"
+            android:textColor="@color/color_title"
+            android:text="@android:string/cancel"
+            app:backgroundTint="@android:color/transparent"
+            app:strokeWidth="0dp"
+            app:elevation="0dp" />
 
     </LinearLayout>
 

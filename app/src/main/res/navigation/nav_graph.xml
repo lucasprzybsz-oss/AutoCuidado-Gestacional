@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.autocuidado.ui.home.HomeFragment"
+        android:label="Início"
+        tools:layout="@layout/fragment_tela_inicial" />
+
+    <fragment
+        android:id="@+id/autocuidadoFragment"
+        android:name="com.example.autocuidado.ui.autocuidado.AutoCuidadoFragment"
+        android:label="AutoCuidado"
+        tools:layout="@layout/fragment_autocuidado" />
+
+    <fragment
+        android:id="@+id/duvidasFragment"
+        android:name="com.example.autocuidado.ui.duvidas.DuvidasFragment"
+        android:label="Dúvidas"
+        tools:layout="@layout/fragment_tela_minhas_duvidas" />
+
+</navigation>

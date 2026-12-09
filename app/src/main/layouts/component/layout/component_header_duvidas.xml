@@ -1,67 +1,67 @@
-
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/header"
     android:layout_width="match_parent"
     android:layout_height="@dimen/dashboard_header_min_height"
-    android:background="@color/color_header"
-    android:paddingHorizontal="@dimen/spacing_md"
+    app:cardBackgroundColor="@color/color_header"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
 
-    app:strokeColor="@color/color_border"
-    app:strokeWidth="1dp"
-
-
-    app:cardBackgroundColor="@color/color_header">
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/header"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/dashboard_header_min_height"
-        android:background="@color/color_header"
-        android:paddingHorizontal="@dimen/spacing_md"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:android="http://schemas.android.com/apk/res/android">
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/spacing_md">
 
-        <!-- Botão voltar -->
+        <!-- Botão voltar: preservado para compatibilidade -->
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="43dp"
-            android:layout_height="45dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Voltar"
             android:padding="12dp"
-            android:scaleType="fitCenter"
             android:src="@drawable/seta_esquerda"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:visibility="gone"
+            app:tint="@color/color_text"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/color_text" />
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <!-- Título centralizado -->
         <TextView
             android:id="@+id/txtTitle"
             style="@style/App.Text.Title"
-
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="Minhas dúvidas"
-            app:layout_constraintStart_toEndOf="@id/btnBack"
-            app:layout_constraintEnd_toStartOf="@id/imgDuvidas"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Ícone de dúvidas -->
+        <!-- Ícone reservado para utilização futura -->
         <ImageView
             android:id="@+id/imgDuvidas"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
             android:importantForAccessibility="no"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Linha divisória inferior -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/color_border"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
 
+</com.google.android.material.card.MaterialCardView>

@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/folhaMeuPerfil"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/folhaMeuPerfil"
     android:background="@drawable/bg_meu_perfil"
     android:clipToOutline="true">
 
@@ -26,322 +26,424 @@
                 android:layout_height="@dimen/spacing_xs"
                 android:layout_gravity="top|center_horizontal"
                 android:background="@drawable/bg_sheet_handle" />
-
         </FrameLayout>
-
         <!-- Cabeçalho e botão de fechar -->
         <LinearLayout
-            android:padding="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_perfil_cabecalho"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="@dimen/card_padding"
-            android:paddingEnd="@dimen/spacing_xs">
+            android:paddingBottom="@dimen/spacing_sm">
 
             <TextView
-                android:layout_marginStart="5dp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="@font/nunito_bold"
                 android:text="Meu perfil"
-                android:textAppearance="@style/App.Text.AccentTitle" />
+                android:textAppearance="@style/App.Text.AccentTitle"
+                android:textSize="@dimen/text_title" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/btnFecharPerfil"
-                android:layout_width="@dimen/button_height"
-                android:layout_height="@dimen/button_height"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/perfil_fechar"
                 android:src="@drawable/ic_close" />
         </LinearLayout>
-
         <!-- Identificação da gestante -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_md">
 
             <TextView
                 android:id="@+id/txtPerfilIniciais"
-                android:layout_width="@dimen/avatar_size"
-                android:layout_height="@dimen/avatar_size"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
                 android:background="@drawable/bg_meu_perfil_avatar"
+                android:fontFamily="@font/nunito_bold"
                 android:gravity="center"
                 android:importantForAccessibility="no"
                 android:textAppearance="@style/App.Text.AccentTitle"
+                android:textSize="28sp"
                 tools:text="MC" />
 
             <TextView
                 android:id="@+id/txtPerfilNome"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:layout_weight="1"
-                android:textAppearance="@style/App.Text.Subtitle"
-                tools:text="Mariana Costa" />
-        </LinearLayout>
-
-        <!-- Dados pessoais -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/App.Card"
-            app:cardCornerRadius="@dimen/radius_medium"
-
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md">
-
-            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:background="@color/color_header"
-                    android:padding="@dimen/card_padding"
-                    android:textAppearance="@style/App.Text.Subtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Dados pessoais" />
-
-                <LinearLayout
-                    android:background="#FFFFFF"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/card_padding">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_perfil_pessoa" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="wrap_content"
-                        android:text="Data de nascimento"
-                        android:textAppearance="@style/App.Text.CardDescription" />
-
-                    <TextView
-                        android:id="@+id/txtPerfilNascimento"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:gravity="end"
-                        android:textAppearance="@style/App.Text.Label"
-                        android:textColor="@color/color_accent_text"
-                        tools:text="14/05/1998" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Dados da gestação -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/App.Card"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:fontFamily="@font/nunito_bold"
+                android:gravity="center"
+                android:textAppearance="@style/App.Text.Subtitle"
+                android:textSize="@dimen/text_subtitle"
+                tools:text="Mariana Costa" />
+        </LinearLayout>
+        <!-- Dados pessoais -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            app:cardCornerRadius="@dimen/radius_medium">
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Dados pessoais"
+            android:textAppearance="@style/App.Text.Subtitle"
+            android:textSize="@dimen/text_section" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/color_header"
-                    android:padding="@dimen/card_padding"
-                    android:text="Dados da gestação"
-                    android:textAppearance="@style/App.Text.Subtitle" />
-
-                <!-- Data da última menstruação -->
-                <LinearLayout
-                    android:background="#FFFFFF"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/card_padding">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_perfil_calendario" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Data da última menstruação (DUM)"
-                        android:textAppearance="@style/App.Text.CardDescription" />
-
-                    <TextView
-                        android:id="@+id/txtPerfilDum"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:gravity="end"
-                        android:textAppearance="@style/App.Text.Label"
-                        android:textColor="@color/color_accent_text"
-                        tools:text="06/06/2026" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="@dimen/card_padding"
-                    android:layout_marginEnd="@dimen/card_padding"
-                    android:background="@color/color_border"
-                    android:importantForAccessibility="no" />
-
-                <!-- Altura -->
-                <!-- Altura -->
-                <LinearLayout
-                    android:background="#FFFFFF"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/card_padding">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_perfil_regua" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Altura"
-                        android:textAppearance="@style/App.Text.CardDescription" />
-
-                    <TextView
-                        android:id="@+id/txtPerfilAltura"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:gravity="end"
-                        android:textAppearance="@style/App.Text.Label"
-                        android:textColor="@color/color_accent_text"
-                        tools:text="1,64 m" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="@dimen/card_padding"
-                    android:layout_marginEnd="@dimen/card_padding"
-                    android:background="@color/color_border"
-                    android:importantForAccessibility="no" />
-
-                <!-- Peso antes da gestação -->
-                <LinearLayout
-                    android:background="#FFFFFF"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="@dimen/card_padding">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_marginEnd="@dimen/spacing_sm"
-                        android:importantForAccessibility="no"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_perfil_peso" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Peso antes da gestação"
-                        android:textAppearance="@style/App.Text.CardDescription" />
-
-                    <TextView
-                        android:id="@+id/txtPerfilPesoPreGestacional"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:gravity="end"
-                        android:textAppearance="@style/App.Text.Label"
-                        android:textColor="@color/color_accent_text"
-                        tools:text="68 kg" />
-                </LinearLayout>
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Minha conta -->
         <com.google.android.material.card.MaterialCardView
             style="@style/App.Card"
-            app:cardCornerRadius="@dimen/radius_medium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md">
+            android:layout_marginTop="0dp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/radius_medium"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/color_border"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView
-                    android:background="@color/color_header"
-                    android:padding="@dimen/card_padding"
-                    android:textAppearance="@style/App.Text.Subtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Minha conta" />
-
                 <LinearLayout
-                    android:background="#FFFFFF"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
+                    android:background="@color/white"
                     android:padding="@dimen/card_padding">
 
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_marginEnd="@dimen/spacing_sm"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_perfil_email" />
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="E-mail"
-                        android:textAppearance="@style/App.Text.CardDescription" />
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_perfil_pessoa" />
+                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/txtPerfilEmail"
+                    <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:gravity="end"
-                        android:textAppearance="@style/App.Text.Label"
-                        android:textColor="@color/color_accent_text"
-                        tools:text="mariana@example.com" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito"
+                            android:text="Data de nascimento"
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:textSize="@dimen/text_small" />
+
+                        <TextView
+                            android:id="@+id/txtPerfilNascimento"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:textAppearance="@style/App.Text.Label"
+                            android:textColor="@color/color_accent_text"
+                            android:textSize="@dimen/text_body"
+                            tools:text="14/05/1998" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+        <!-- Dados da gestação -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Dados da gestação"
+            android:textAppearance="@style/App.Text.Subtitle"
+            android:textSize="@dimen/text_section" />
 
+        <com.google.android.material.card.MaterialCardView
+            style="@style/App.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/radius_medium"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/color_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <!-- Data da última menstruação -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/card_padding">
+
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="23dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_perfil_calendario" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito"
+                            android:text="Data da última menstruação (DUM)"
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:textSize="@dimen/text_small" />
+
+                        <TextView
+                            android:id="@+id/txtPerfilDum"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:textAppearance="@style/App.Text.Label"
+                            android:textColor="@color/color_accent_text"
+                            android:textSize="@dimen/text_body"
+                            tools:text="06/06/2026" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="@dimen/card_padding"
+                    android:layout_marginEnd="@dimen/card_padding"
+                    android:background="@color/color_border"
+                    android:importantForAccessibility="no" />
+                <!-- Altura -->
+                <!-- Altura -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/card_padding">
+
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_perfil_regua" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito"
+                            android:text="Altura"
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:textSize="@dimen/text_small" />
+
+                        <TextView
+                            android:id="@+id/txtPerfilAltura"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:textAppearance="@style/App.Text.Label"
+                            android:textColor="@color/color_accent_text"
+                            android:textSize="@dimen/text_body"
+                            tools:text="1,64 m" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="@dimen/card_padding"
+                    android:layout_marginEnd="@dimen/card_padding"
+                    android:background="@color/color_border"
+                    android:importantForAccessibility="no" />
+                <!-- Peso antes da gestação -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/card_padding">
+
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_perfil_peso" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito"
+                            android:text="Peso antes da gestação"
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:textSize="@dimen/text_small" />
+
+                        <TextView
+                            android:id="@+id/txtPerfilPesoPreGestacional"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:textAppearance="@style/App.Text.Label"
+                            android:textColor="@color/color_accent_text"
+                            android:textSize="@dimen/text_body"
+                            tools:text="68 kg" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!-- Minha conta -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/nunito_bold"
+            android:text="Minha conta"
+            android:textAppearance="@style/App.Text.Subtitle"
+            android:textSize="@dimen/text_section" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/App.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            app:cardBackgroundColor="@color/color_surface"
+            app:cardCornerRadius="@dimen/radius_medium"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/color_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:background="@color/white"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/card_padding">
+
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_perfil_email" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito"
+                            android:text="E-mail"
+                            android:textAppearance="@style/App.Text.CardDescription"
+                            android:textSize="@dimen/text_small" />
+
+                        <TextView
+                            android:id="@+id/txtPerfilEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:textAppearance="@style/App.Text.Label"
+                            android:textColor="@color/color_accent_text"
+                            android:textSize="@dimen/text_body"
+                            tools:text="mariana@example.com" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <!-- Ação da conta -->
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
 
-    <solid android:color="@color/color_header"/>
+    <solid android:color="@color/color_tag"/>
 
     <corners android:radius="@dimen/radius_large"/>
 

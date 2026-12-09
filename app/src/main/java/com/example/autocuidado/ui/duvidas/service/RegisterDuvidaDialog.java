@@ -1,9 +1,10 @@
-package com.example.autocuidado.ui.duvidas;
+package com.example.autocuidado.ui.duvidas.service;
 
 import android.app.Dialog;
 import android.content.Context;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.TextView;
 
 import com.example.autocuidado.R;
 import com.example.autocuidado.ui.dialog.BottomDialogFactory;
@@ -25,6 +26,10 @@ public final class RegisterDuvidaDialog {
             Context context,
             OnSalvarDados<Duvida> callback
     ) {
+        show(context, null, callback);
+    }
+
+    public static void show(Context context, Duvida existente, OnSalvarDados<Duvida> callback) {
         Dialog dialog = BottomDialogFactory.create(
                 context,
                 R.layout.bottom_sheet_nova_duvida,
@@ -39,6 +44,13 @@ public final class RegisterDuvidaDialog {
 
         MaterialAutoCompleteTextView tipoDuvida = dialog.findViewById(R.id.actCategory);
         EditText edtDescription = dialog.findViewById(R.id.edtDescription);
+
+        if (existente != null) {
+            TextView titulo = dialog.findViewById(R.id.txtTitle);
+            titulo.setText(R.string.duvida_editar);
+            tipoDuvida.setText(existente.getCategoria(), false);
+            edtDescription.setText(existente.getDescricao());
+        }
 
         btnClose.setOnClickListener(v -> dialog.dismiss());
         btnCancel.setOnClickListener(v -> dialog.dismiss());
@@ -56,6 +68,13 @@ public final class RegisterDuvidaDialog {
             if (descricao.isEmpty()) {
                 edtDescription.setError("Digite uma descrição");
                 edtDescription.requestFocus();
+                return;
+            }
+
+            if (existente != null) {
+                callback.onSalvar(new Duvida(existente.getId(), categoria, descricao,
+                        existente.getDataCriacao(), existente.isConversada()));
+                dialog.dismiss();
                 return;
             }
 

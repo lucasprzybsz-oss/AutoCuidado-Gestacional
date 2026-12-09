@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/historicoPeso"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Cabeçalho -->
+            <include
+                layout="@layout/component_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- Conteúdo da tela inicial -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingTop="@dimen/spacing_md"
+                android:paddingBottom="@dimen/spacing_md">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/dashboard_heading"
+                    android:textAppearance="@style/App.Text.Section" />
+
+                <include layout="@layout/component_card_gestation" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_form"
+                    android:layout_marginBottom="@dimen/spacing_form"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:accessibilityHeading="true"
+                            android:id="@+id/txtTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/painel_titulo_peso"
+                            android:textAppearance="@style/App.Text.Section" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRegistrarPeso"
+                        style="@style/App.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="@string/painel_registrar"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/color_button"
+                        app:cornerRadius="8dp"
+                        app:icon="@drawable/ic_add"
+                        app:iconPadding="4dp"
+                        app:iconSize="12dp"
+                        app:iconTint="@color/color_accent_text" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/statusCarregamentoPeso"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="@font/nunito"
+                    android:text="@string/peso_carregando"
+                    android:textColor="@color/color_text"
+                    android:textSize="12sp" />
+
+                <GridLayout
+                    android:id="@+id/layout_numeric_kpis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_gravity="fill"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        app:cardBackgroundColor="@color/color_surface"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/color_border"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_md">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunito"
+                                android:text="@string/peso_atual"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtPesoAtual"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/nunito_bold"
+                                android:text="@string/peso_indicador_indisponivel"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="24sp" />
+
+                            <TextView
+                                android:id="@+id/txtVariacaoPeso"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/nunito"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_gravity="fill"
+                        android:layout_marginStart="@dimen/spacing_xs"
+                        app:cardBackgroundColor="@color/color_surface"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/color_border"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_md">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunito"
+                                android:text="@string/peso_ganho_total"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtGanhoAcumulado"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/nunito_bold"
+                                android:text="@string/peso_indicador_indisponivel"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="24sp" />
+
+                            <TextView
+                                android:id="@+id/txtPesoInicial"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/nunito"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </GridLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    app:cardBackgroundColor="@color/color_panel_soft"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/spacing_md">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunito"
+                                android:text="@string/painel_imc_atual"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtIMCAtual"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/nunito_bold"
+                                android:text="@string/peso_indicador_indisponivel"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="18sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunito"
+                                android:text="@string/dashboard_imc_pre_gestacional"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtIMCInicial"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/nunito_bold"
+                                android:text="@string/peso_indicador_indisponivel"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="18sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    app:cardBackgroundColor="@color/color_surface"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/color_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/spacing_md"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:accessibilityHeading="true"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/painel_evolucao"
+                                    android:textAppearance="@style/App.Text.Section" />
+                            </LinearLayout>
+
+                            <ImageButton
+                                android:id="@+id/infoGrafico"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/painel_evolucao"
+                                android:padding="12dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_painel_info"
+                                app:tint="@color/color_text" />
+                        </LinearLayout>
+
+                        <RadioGroup
+                            android:id="@+id/metricasPeso"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:checkedButton="@id/metricaPeso"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/metricaPeso"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/painel_metrica_fundo"
+                                android:button="@null"
+                                android:fontFamily="@font/nunito"
+                                android:gravity="center"
+                                android:minHeight="0dp"
+                                android:padding="0dp"
+                                android:text="@string/peso_em_kg"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="13sp" />
+
+                            <RadioButton
+                                android:id="@+id/metricaImc"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/painel_metrica_fundo"
+                                android:button="@null"
+                                android:fontFamily="@font/nunito"
+                                android:gravity="center"
+                                android:minHeight="0dp"
+                                android:padding="0dp"
+                                android:text="@string/painel_metrica_imc"
+                                android:textColor="@color/color_accent_text"
+                                android:textSize="13sp" />
+                        </RadioGroup>
+
+                        <RadioGroup
+                            android:id="@+id/filtrosPeso"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:checkedButton="@id/pesoTudo"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@+id/pesoMensal"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/painel_periodo_fundo"
+                                android:button="@null"
+                                android:fontFamily="@font/nunito"
+                                android:gravity="center"
+                                android:minHeight="0dp"
+                                android:padding="0dp"
+                                android:text="@string/peso_periodo_mensal"
+                                android:textColor="@color/painel_periodo_texto"
+                                android:textSize="12sp" />
+
+                            <RadioButton
+                                android:id="@+id/pesoTrimestral"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/painel_periodo_fundo"
+                                android:button="@null"
+                                android:fontFamily="@font/nunito"
+                                android:gravity="center"
+                                android:minHeight="0dp"
+                                android:padding="0dp"
+                                android:text="@string/peso_periodo_trimestral"
+                                android:textColor="@color/painel_periodo_texto"
+                                android:textSize="12sp" />
+
+                            <RadioButton
+                                android:id="@+id/pesoTudo"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/painel_periodo_fundo"
+                                android:button="@null"
+                                android:fontFamily="@font/nunito"
+                                android:gravity="center"
+                                android:minHeight="0dp"
+                                android:padding="0dp"
+                                android:text="@string/peso_periodo_tudo"
+                                android:textColor="@color/painel_periodo_texto"
+                                android:textSize="12sp" />
+                        </RadioGroup>
+
+                        <com.github.mikephil.charting.charts.LineChart
+                            android:id="@+id/chartPeso"
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:layout_marginTop="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:layout_marginEnd="7dp"
+                                android:background="@drawable/painel_ponto_legenda" />
+
+                            <TextView
+                                android:id="@+id/legendaGrafico"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/nunito"
+                                android:text="@string/painel_peso_registrado"
+                                android:textColor="@color/color_text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:accessibilityHeading="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/peso_registros_recentes"
+                            android:textAppearance="@style/App.Text.Section" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/btnHistoricoCompleto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/nunito"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:text="@string/painel_ver_historico"
+                        android:textColor="@color/color_text"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaRegistrosPeso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:listitem="@layout/item_registro_peso" />
+
+                <TextView
+                    android:id="@+id/statusRegistrosPeso"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/nunito"
+                    android:textColor="@color/color_text"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

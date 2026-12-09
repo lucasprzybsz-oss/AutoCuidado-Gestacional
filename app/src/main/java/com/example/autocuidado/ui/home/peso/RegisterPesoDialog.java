@@ -1,7 +1,9 @@
-package com.example.autocuidado.ui.peso;
+package com.example.autocuidado.ui.home.peso;
 
 import android.app.DatePickerDialog;
 import android.app.Dialog;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.content.Context;
 import android.view.WindowManager;
 import android.widget.EditText;
@@ -18,13 +20,15 @@ import com.example.autocuidado.ui.dialog.DatePickerDialogFactory;
 import com.example.autocuidado.ui.dialog.BottomDialogFactory;
 import com.example.autocuidado.ui.dialog.OnSalvarDados;
 import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public final class RegisterPesoDialog {
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd 'de' MMMM 'de' uuuu", Locale.forLanguageTag("pt-BR"));
 
     private RegisterPesoDialog() {}
 
@@ -44,11 +48,24 @@ public final class RegisterPesoDialog {
         }
         Dialog dialog = BottomDialogFactory.create(context, R.layout.bottom_dialog_registro_peso,
                 R.id.folhaRegistroPeso, R.id.alcaRegistroPeso);
+
+
         if (dialog.getWindow() != null) {
             dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                     | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         }
+
         EditText entrada = dialog.findViewById(R.id.edtPesoRegistro);
+        TextInputLayout campoPeso = dialog.findViewById(R.id.inputPesoRegistro);
+        entrada.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable texto) {
+                if (campoPeso.getError() != null) campoPeso.setError(null);
+            }
+        });
         TextView data = dialog.findViewById(R.id.txtDataRegistroPeso);
         MaterialButtonToggleGroup opcoesData = dialog.findViewById(R.id.toggleDataRegistro);
         selecionarData(data, hoje);
@@ -68,7 +85,9 @@ public final class RegisterPesoDialog {
             configurarLimitesData(calendario, gestante.getDataUltimaMenstruacao(), LocalDate.now());
             calendario.show();
         });
+
         dialog.findViewById(R.id.btnClose).setOnClickListener(v -> dialog.dismiss());
+
         dialog.findViewById(R.id.btnCancelarRegistroPeso).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btnSalvarRegistroPeso).setOnClickListener(v -> {
             if (!pesoService.validarDataRegistro(gestante, dataSelecionada)) {
@@ -79,12 +98,12 @@ public final class RegisterPesoDialog {
             try {
                 peso = Double.parseDouble(entrada.getText().toString().trim().replace(',', '.'));
             } catch (NumberFormatException erro) {
-                entrada.setError(context.getString(R.string.peso_invalido));
+                campoPeso.setError(context.getString(R.string.peso_invalido));
                 entrada.requestFocus();
                 return;
             }
             if (!ValidadorCadastro.valorPositivo(peso)) {
-                entrada.setError(context.getString(R.string.peso_invalido));
+                campoPeso.setError(context.getString(R.string.peso_invalido));
                 entrada.requestFocus();
                 return;
             }
@@ -102,7 +121,6 @@ public final class RegisterPesoDialog {
 
     private void selecionarData(TextView rotulo, LocalDate data) {
         dataSelecionada = data;
-        rotulo.setText(rotulo.getContext().getString(R.string.peso_data_registro_format,
-                data.format(FORMATO_DATA)));
+        rotulo.setText(data.format(FORMATO_DATA));
     }
 }

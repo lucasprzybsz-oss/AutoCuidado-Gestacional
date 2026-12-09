@@ -6,6 +6,7 @@ import com.example.autocuidado.model.RegistroPeso;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.Objects;
 
 // Serviço que implementa as regras de cálculo do peso na gestação
 public class PesoServiceImpl implements PesoService {
@@ -19,17 +20,24 @@ public class PesoServiceImpl implements PesoService {
         return dum != null && !dataRegistro.isBefore(dum) && !dataRegistro.isAfter(LocalDate.now());
     }
 
-    @Override public double calcularIMC(Gestante g){
-        if(g == null){
-            throw new NullPointerException("Gestante não pode ser nula.");
-        }
+    @Override
+    public double calcularIMC(Gestante gestante) {
+        Objects.requireNonNull(gestante, "Gestante não pode ser nula.");
+        return calcularIMC(gestante.getPesoPreGestacional(), gestante.getAltura());
+    }
 
-        double peso = g.getPesoPreGestacional();
-        double altura = g.getAltura();
+    @Override
+    public double calcularIMC(Gestante gestante, RegistroPeso registro) {
+        Objects.requireNonNull(gestante, "Gestante não pode ser nula.");
+        Objects.requireNonNull(registro, "Registro de peso não pode ser nulo.");
+        return calcularIMC(registro.getPesoKg(), gestante.getAltura());
+    }
+
+    private double calcularIMC(double peso, double altura) {
         if (!ValidadorCadastro.valorPositivo(peso) || !ValidadorCadastro.valorPositivo(altura)) {
-            throw new IllegalArgumentException("Peso pré-gestacional e altura devem ser positivos e finitos.");
+            throw new IllegalArgumentException("Peso e altura devem ser positivos e finitos.");
         }
-        return peso/(altura*altura);
+        return peso / (altura * altura);
     }
 
     @Override public double calcularGanhoPeso(Gestante g, RegistroPeso r){

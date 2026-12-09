@@ -26,6 +26,12 @@ public final class PerfilGestanteRepository {
         return cache.carregar(uid);
     }
 
+    public void remover(String uid) {
+        synchronized (TRAVA_CACHE) {
+            cache.remover(uid);
+        }
+    }
+
     public void atualizarCadastro(String uid, Gestante gestante) {
         synchronized (TRAVA_CACHE) {
             PerfilGestante atual = cache.carregar(uid);

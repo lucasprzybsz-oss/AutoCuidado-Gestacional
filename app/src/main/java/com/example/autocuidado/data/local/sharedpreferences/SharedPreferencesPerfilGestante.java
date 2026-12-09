@@ -32,6 +32,11 @@ public final class SharedPreferencesPerfilGestante {
     }
 
 
+    public void remover(String uid) {
+        String chave = CHAVE + "_" + Objects.requireNonNull(uid);
+        preferences.edit().remove(chave).apply();
+    }
+
     @Nullable
     public PerfilGestante carregar(String uid) {
         String chave = CHAVE + "_" + Objects.requireNonNull(uid);

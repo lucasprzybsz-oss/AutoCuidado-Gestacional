@@ -130,12 +130,30 @@
             android:layout_marginTop="@dimen/spacing_xs"
             android:text="@string/login_recover" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogin"
-            style="@style/App.Button.Primary"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:text="@string/login_submit" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                style="@style/App.Button.Primary"
+                android:layout_width="match_parent"
+                android:text="@string/login_submit" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/loginProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:importantForAccessibility="no"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/color_title"
+                app:indicatorSize="20dp"
+                app:trackThickness="2dp" />
+        </FrameLayout>
 
         <TextView
             android:layout_width="match_parent"

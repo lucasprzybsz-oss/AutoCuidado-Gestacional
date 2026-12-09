@@ -404,6 +404,9 @@ public final class HomeFragment extends Fragment {
         lista.setAdapter(null);
         grafico = null;
         adapter = null;
+        gestante = null;
+        uid = null;
+        registros = Collections.emptyList();
         super.onDestroyView();
     }
 

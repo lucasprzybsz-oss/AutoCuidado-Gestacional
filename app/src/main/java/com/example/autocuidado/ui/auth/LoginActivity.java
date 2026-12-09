@@ -12,9 +12,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.ui.MainActivity;
+import com.example.autocuidado.ui.DashboardActivity;
+import com.google.android.material.button.MaterialButton;
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
 import com.example.autocuidado.validation.ValidadorCadastro;
@@ -28,7 +30,9 @@ public class LoginActivity extends AppCompatActivity {
     private EditText senha;
     private TextInputLayout layoutEmail;
     private TextInputLayout layoutSenha;
-    private View entrar;
+    private MaterialButton entrar;
+    private View progresso;
+    private LoginViewModel login;
     private View recuperar;
     private View criarConta;
 
@@ -49,6 +53,8 @@ public class LoginActivity extends AppCompatActivity {
         layoutEmail = findViewById(R.id.layoutEmail);
         layoutSenha = findViewById(R.id.layoutPassword);
         entrar = findViewById(R.id.btnLogin);
+        progresso = findViewById(R.id.loginProgress);
+        login = new ViewModelProvider(this).get(LoginViewModel.class);
         recuperar = findViewById(R.id.btnRecoverPassword);
         criarConta = findViewById(R.id.btnCreateAccount);
 
@@ -65,6 +71,7 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(new Intent(this, RegisterActivity.class));
             finish();
         });
+        login.estado().observe(this, this::mostrarEstadoLogin);
     }
 
     private String lerEmail() {
@@ -94,21 +101,35 @@ public class LoginActivity extends AppCompatActivity {
             senha.requestFocus();
             return;
         }
-        bloquearAcoes(true);
-        auth.entrar(endereco, credencial, new Callback<String>() {
-            @Override
-            public void onSuccess(String uid) {
-                if (!isFinishing() && !isDestroyed()) {
-                    startActivity(new Intent(LoginActivity.this, MainActivity.class));
-                    finish();
-                }
-            }
+        login.entrar(endereco, credencial);
+    }
 
-            @Override
-            public void onError(Exception erro) {
-                mostrarResultado(R.string.login_failed);
-            }
-        });
+    private void mostrarEstadoLogin(LoginViewModel.Estado estado) {
+        boolean carregando = estado == LoginViewModel.Estado.CARREGANDO;
+        progresso.setVisibility(carregando ? View.VISIBLE : View.GONE);
+        entrar.setText(carregando ? R.string.login_loading : R.string.login_submit);
+        bloquearAcoes(carregando);
+
+        switch (estado) {
+            case PAINEL:
+                Intent painel = new Intent(this, DashboardActivity.class);
+                painel.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(painel);
+                finish();
+                break;
+            case CADASTRO:
+                startActivity(new Intent(this, RegisterActivity.class));
+                finish();
+                break;
+            case ERRO_LOGIN:
+            case ERRO_PERFIL:
+                mostrarResultado(estado == LoginViewModel.Estado.ERRO_LOGIN
+                        ? R.string.login_failed : R.string.login_profile_failed);
+                login.consumirErro();
+                break;
+            default:
+                break;
+        }
     }
 
     private void recuperarSenha() {

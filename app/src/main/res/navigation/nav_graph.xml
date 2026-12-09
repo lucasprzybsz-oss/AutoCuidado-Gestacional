@@ -12,11 +12,27 @@
         android:label="Início"
         tools:layout="@layout/fragment_tela_inicial" />
 
-    <fragment
+    <navigation
         android:id="@+id/autocuidadoFragment"
-        android:name="com.example.autocuidado.ui.autocuidado.AutoCuidadoFragment"
-        android:label="AutoCuidado"
-        tools:layout="@layout/fragment_autocuidado" />
+        app:startDestination="@id/autocuidadoTemasFragment">
+
+        <fragment
+            android:id="@+id/autocuidadoTemasFragment"
+            android:name="com.example.autocuidado.ui.autocuidado.AutoCuidadoFragment"
+            android:label="@string/autocuidado_titulo"
+            tools:layout="@layout/fragment_autocuidado">
+            <action
+                android:id="@+id/acaoAbrirConteudoEducativo"
+                app:destination="@id/conteudoEducativoFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/conteudoEducativoFragment"
+            android:name="com.example.autocuidado.ui.autocuidado.ConteudoEducativoFragment"
+            tools:layout="@layout/fragment_conteudo_educativo">
+            <argument android:name="tema" app:argType="string" />
+        </fragment>
+    </navigation>
 
     <fragment
         android:id="@+id/duvidasFragment"

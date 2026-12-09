@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/voltarAutocuidado"
+            style="@style/App.Button.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/autocuidado_voltar" />
+
+        <TextView
+            android:id="@+id/tituloConteudoEducativo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/App.Text.Title"
+            android:accessibilityHeading="true" />
+
+        <TextView
+            android:id="@+id/descricaoConteudoEducativo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/App.Text.Body"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:lineSpacingExtra="@dimen/spacing_xs" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/App.Text.Support"
+            android:text="@string/autocuidado_conteudo_pendente"
+            android:layout_marginTop="@dimen/spacing_lg" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

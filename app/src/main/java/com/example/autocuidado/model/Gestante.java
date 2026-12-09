@@ -14,14 +14,9 @@ public class Gestante implements Serializable {
     private double pesoPreGestacional, altura;
     private LocalDate dataNascimento;
     private String nome;
-    private final String email;
-
-    public Gestante(LocalDate dataUltimaMenstruacao, double pesoPreGestacional, double altura, LocalDate dataNascimento, String nome) {
-        this(dataUltimaMenstruacao, pesoPreGestacional, altura, dataNascimento, nome, null);
-    }
 
     public Gestante(LocalDate dataUltimaMenstruacao, double pesoPreGestacional, double altura,
-                    LocalDate dataNascimento, String nome, String email) {
+                    LocalDate dataNascimento, String nome) {
         this.dataUltimaMenstruacao = Objects.requireNonNull(dataUltimaMenstruacao, "Informe a DUM.");
         if (!ValidadorCadastro.valorPositivo(pesoPreGestacional)
                 || !ValidadorCadastro.valorPositivo(altura)) {
@@ -31,7 +26,6 @@ public class Gestante implements Serializable {
         this.altura = altura;
         this.dataNascimento = dataNascimento;
         this.nome = nome;
-        this.email = email;
 
     }
 
@@ -41,15 +35,6 @@ public class Gestante implements Serializable {
 
     public String getNome() {
         return nome;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public Gestante comEmail(String email) {
-        return new Gestante(dataUltimaMenstruacao, pesoPreGestacional, altura,
-                dataNascimento, nome, email);
     }
 
     public int getIdadeGestacionalSemanas() {

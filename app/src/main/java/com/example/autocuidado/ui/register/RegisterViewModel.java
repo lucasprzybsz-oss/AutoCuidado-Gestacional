@@ -57,8 +57,7 @@ public class RegisterViewModel extends ViewModel {
 
         LocalDate nascimento = birthDate == null ? null : LocalDate.parse(birthDate);
         Gestante gestante = new Gestante(LocalDate.parse(lastMenstrualPeriod),
-                prePregnancyWeightKg, heightCm / 100.0, nascimento, fullName,
-                email == null ? null : email.trim());
+                prePregnancyWeightKg, heightCm / 100.0, nascimento, fullName);
         RegistroPeso pesoInicial = new RegistroPeso(LocalDate.now(), currentWeightKg);
         return new PerfilGestante(gestante, Collections.singletonList(pesoInicial));
     }

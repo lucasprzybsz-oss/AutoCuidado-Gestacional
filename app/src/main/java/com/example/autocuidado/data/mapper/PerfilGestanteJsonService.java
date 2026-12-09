@@ -78,8 +78,7 @@ public final class PerfilGestanteJsonService {
                 dados.getDouble("pesoPreGestacional"),
                 dados.getDouble("altura"),
                 dados.isNull("dataNascimento") ? null : lerData(dados, "dataNascimento"),
-                lerTextoOpcional(dados, "nome"),
-                lerTextoOpcional(dados, "email"));
+                lerTextoOpcional(dados, "nome"));
     }
 
     private static LocalDate lerData(JSONObject dados, String chave) throws JSONException {
@@ -117,9 +116,6 @@ public final class PerfilGestanteJsonService {
     public static Map<String, Object> gestanteParaFirestore(Gestante gestante) {
         Map<String, Object> dadosGestante = new LinkedHashMap<>();
         dadosGestante.put("nome", gestante.getNome());
-        if (gestante.getEmail() != null) {
-            dadosGestante.put("email", gestante.getEmail());
-        }
         dadosGestante.put("dataNascimento", gestante.getDataNascimento() == null
                 ? null : gestante.getDataNascimento().toString());
         dadosGestante.put("dataUltimaMenstruacao", gestante.getDataUltimaMenstruacao().toString());

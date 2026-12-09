@@ -92,9 +92,6 @@ public final class HomeFragment extends Fragment {
             return;
         }
         gestante = perfil.getGestante();
-        if (!ValidadorCadastro.preenchido(gestante.getEmail()) && uid.equals(auth.obterUidAtual())) {
-            gestante = gestante.comEmail(auth.obterEmailAtual());
-        }
 
         if (savedInstanceState != null) {
             periodo = PeriodoPeso.valueOf(savedInstanceState.getString(ESTADO_PERIODO, PeriodoPeso.TUDO.name()));

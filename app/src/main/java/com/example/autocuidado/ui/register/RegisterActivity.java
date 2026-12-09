@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.view.View;
 
-import com.example.autocuidado.ui.home.HomeFragment;
+import com.example.autocuidado.ui.DashboardActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import android.widget.TextView;
@@ -85,7 +85,9 @@ public class RegisterActivity extends AppCompatActivity {
         registerViewModel.getRegistrationResult().observe(this, result -> {
             savingBackCallback.setEnabled(result == RegisterViewModel.Result.SAVING);
             if (result == RegisterViewModel.Result.SAVED) {
-                startActivity(new Intent(this, HomeFragment.class));
+                Intent intent = new Intent(this, DashboardActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
                 finish();
             } else {
                 findViewById(R.id.btnNext).setEnabled(result != RegisterViewModel.Result.SAVING);

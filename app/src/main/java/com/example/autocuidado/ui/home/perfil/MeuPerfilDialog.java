@@ -5,6 +5,7 @@ import android.content.Context;
 import android.widget.TextView;
 
 import com.example.autocuidado.R;
+import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
 import com.example.autocuidado.util.NomeUtils;
 import com.example.autocuidado.ui.dialog.BottomDialogFactory;
 import com.example.autocuidado.validation.ValidadorCadastro;
@@ -25,7 +26,7 @@ public final class MeuPerfilDialog {
                 R.id.folhaMeuPerfil, R.id.alcaMeuPerfil, R.id.conteudoMeuPerfil);
         String naoInformado = context.getString(R.string.perfil_nao_informado);
         String nome = gestante.getNome();
-        String email = gestante.getEmail();
+        String email = new FirebaseAuthService().obterEmailAtual();
         boolean temNome = ValidadorCadastro.preenchido(nome);
         LocalDate nascimento = gestante.getDataNascimento();
         NumberFormat formatoNumero = NumberFormat.getNumberInstance();

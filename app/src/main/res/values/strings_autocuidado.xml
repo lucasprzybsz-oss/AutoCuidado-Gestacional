@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autocuidado_titulo">Autocuidado</string>
+    <string name="autocuidado_introducao_titulo">Cuidar de si também é cuidar.</string>
+    <string name="autocuidado_introducao_descricao">Conheça práticas de autocuidado para sua jornada gestacional.</string>
+    <string name="autocuidado_saude_mental">Saúde mental</string>
+    <string name="autocuidado_saude_mental_resumo">Acolha suas emoções e cuide do seu bem-estar.</string>
+    <string name="autocuidado_alimentacao">Alimentação saudável</string>
+    <string name="autocuidado_alimentacao_resumo">Construa hábitos alimentares que favoreçam sua saúde.</string>
+    <string name="autocuidado_atividade">Atividade física</string>
+    <string name="autocuidado_atividade_resumo">Descubra os benefícios do movimento durante a gestação.</string>
+    <string name="autocuidado_explorar">Explorar conteúdo →</string>
+    <string name="autocuidado_aviso">Os conteúdos educativos complementam as orientações da sua equipe de pré-natal.</string>
+    <string name="autocuidado_conteudo_pendente">O conteúdo deste tema será adicionado aqui.</string>
+    <string name="autocuidado_voltar">Voltar</string>
+</resources>

@@ -9,7 +9,10 @@ import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.concurrent.TimeUnit;
 import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.firestore.Source;
 import com.google.firebase.firestore.WriteBatch;
@@ -23,6 +26,13 @@ import java.util.List;
 public class FirebaseGestanteRepository implements GestanteRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    public void aguardarGravacoesPendentes(Callback<Void> callback) {
+        Tasks.withTimeout(
+                        db.waitForPendingWrites(), 15, TimeUnit.SECONDS)
+                .addOnSuccessListener(callback::onSuccess)
+                .addOnFailureListener(callback::onError);
+    }
 
     @Override
     public void salvar(Gestante gestante, String uid, Callback<Void> callback) {

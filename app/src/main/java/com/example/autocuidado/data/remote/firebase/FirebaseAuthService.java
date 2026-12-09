@@ -50,6 +50,10 @@ public class FirebaseAuthService {
                 .addOnFailureListener(callback::onError);
     }
 
+    public void sair() {
+        auth.signOut();
+    }
+
     public String obterUidAtual() {
         FirebaseUser usuario = auth.getCurrentUser();
         return usuario == null ? null : usuario.getUid();

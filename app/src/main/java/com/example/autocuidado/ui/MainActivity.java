@@ -3,68 +3,42 @@ package com.example.autocuidado.ui;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
 
 import com.example.autocuidado.R;
-import com.example.autocuidado.model.PerfilGestante;
-import com.example.autocuidado.ui.auth.LoginActivity;
-import com.example.autocuidado.ui.home.HomeFragment;
 import com.example.autocuidado.callback.Callback;
 import com.example.autocuidado.data.remote.firebase.FirebaseAuthService;
-import com.example.autocuidado.data.remote.firebase.FirebaseGestanteRepository;
-import com.example.autocuidado.model.Gestante;
-import com.example.autocuidado.data.repository.PerfilGestanteRepository;
+import com.example.autocuidado.data.repository.PreparacaoPerfil;
+import com.example.autocuidado.ui.auth.LoginActivity;
 import com.example.autocuidado.ui.register.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {
+    private boolean manterSplash = true;
+    private final FirebaseAuthService auth = new FirebaseAuthService();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
+        splash.setKeepOnScreenCondition(() -> manterSplash);
         carregarSessao();
     }
 
     private void carregarSessao() {
-
-        String uid = new FirebaseAuthService().obterUidAtual();
+        String uid = auth.obterUidAtual();
         if (uid == null) {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
+            abrir(LoginActivity.class);
             return;
         }
 
-        PerfilGestanteRepository armazenamento = new PerfilGestanteRepository(this);
-        PerfilGestante PerfilDados = armazenamento.carregar(uid);
-        if (PerfilDados != null) {
-            abrirTelaInicial();
-            return;
-        }
-
-        new FirebaseGestanteRepository().buscarPorId(uid, new Callback<Gestante>() {
+        new PreparacaoPerfil(this, auth).preparar(uid, new Callback<Boolean>() {
             @Override
-            public void onSuccess(Gestante perfil) {
-                if (isFinishing() || isDestroyed()) {
-                    return;
+            public void onSuccess(Boolean perfilDisponivel) {
+                if (!isFinishing() && !isDestroyed()) {
+                    abrir(perfilDisponivel ? DashboardActivity.class : RegisterActivity.class);
                 }
-                if (perfil == null) {
-                    abrirRegistro();
-                    return;
-                }
-                armazenamento.atualizarCadastro(uid, perfil);
-                abrirTelaInicial();
             }
 
             @Override
@@ -72,23 +46,19 @@ public class MainActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
+                manterSplash = false;
                 new AlertDialog.Builder(MainActivity.this)
-                        .setMessage("Não foi possível carregar o seu cadastro.")
-                        .setPositiveButton("Tentar novamente", (dialog, which) -> carregarSessao())
-                        .setNegativeButton("Fechar", (dialog, which) -> finish())
+                        .setMessage(R.string.login_profile_failed)
+                        .setPositiveButton(R.string.session_retry, (dialog, which) -> carregarSessao())
+                        .setNegativeButton(R.string.session_close, (dialog, which) -> finish())
+                        .setOnCancelListener(dialog -> finish())
                         .show();
             }
         });
     }
 
-    private void abrirTelaInicial() {
-        Intent intent = new Intent(this, DashboardActivity.class);
-        startActivity(intent);
-        finish();
-    }
-
-    private void abrirRegistro() {
-        startActivity(new Intent(this, RegisterActivity.class));
+    private void abrir(Class<?> destino) {
+        startActivity(new Intent(this, destino));
         finish();
     }
 }

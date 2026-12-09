@@ -13,6 +13,12 @@
         <item name="android:windowBackground">@color/color_background</item>
     </style>
 
+    <style name="Theme.AutocuidadoGestacional.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/color_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.AutocuidadoGestacional</item>
+    </style>
+
     <style name="DatePickerDialogTheme" parent="android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:datePickerStyle">@style/LastMenstrualPeriodPicker</item>
     </style>

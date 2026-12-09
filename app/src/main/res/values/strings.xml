@@ -146,4 +146,14 @@
     <string name="peso_dialogo_exemplo">0,0</string>
     <string name="peso_dialogo_ajuda">Informe o peso medido na data selecionada.</string>
     <string name="peso_salvar_registro">Salvar registro</string>
+    <string name="perfil_sair_titulo">Sair da conta?</string>
+    <string name="perfil_sair_mensagem">Você precisará entrar novamente para acessar seus dados e acompanhar sua gestação.\n\nSeus dados salvos na nuvem serão preservados.</string>
+    <string name="perfil_sair_cancelar">Cancelar</string>
+    <string name="perfil_sair_confirmar">Sair da conta</string>
+    <string name="perfil_sair_sincronizando">Aguardando a sincronização dos seus registros…</string>
+    <string name="perfil_sair_erro">Não foi possível confirmar a sincronização. Verifique sua conexão e tente novamente. Sua sessão continua ativa.</string>
+    <string name="login_loading">Entrando…</string>
+    <string name="login_profile_failed">Não foi possível carregar o seu cadastro. Verifique a conexão e tente novamente.</string>
+    <string name="session_retry">Tentar novamente</string>
+    <string name="session_close">Fechar</string>
 </resources>

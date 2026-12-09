@@ -444,6 +444,12 @@
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <!-- Ação da conta -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSairPerfil"
+            style="@style/App.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/perfil_sair_confirmar" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

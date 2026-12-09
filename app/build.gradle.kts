@@ -68,6 +68,7 @@ dependencies {
 
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation(libs.constraintlayout)
     implementation(libs.material)
     testImplementation(libs.junit)

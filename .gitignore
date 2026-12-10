@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+app/src/test/java/com/example/autocuidado/implementation/PesoServiceImplTest.java
+app/src/test/java/com/example/autocuidado/helpers/ValidadorDataTest.java

@@ -24,8 +24,12 @@ public class ConteudoEducativoFragment extends Fragment {
         TemaAutocuidado tema = TemaAutocuidado.valueOf(requireArguments().getString(ARG_TEMA));
         TextView titulo = view.findViewById(R.id.tituloConteudoEducativo);
         TextView descricao = view.findViewById(R.id.descricaoConteudoEducativo);
+        TextView conteudo = view.findViewById(R.id.textoConteudoEducativo);
         titulo.setText(tema.titulo);
         descricao.setText(tema.descricao);
+        if (conteudo != null) {
+            conteudo.setText(getText(tema.conteudo));
+        }
         view.findViewById(R.id.voltarAutocuidado).setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
     }

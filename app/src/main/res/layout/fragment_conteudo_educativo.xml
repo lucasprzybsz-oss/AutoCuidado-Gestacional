@@ -35,10 +35,12 @@
             android:lineSpacingExtra="@dimen/spacing_xs" />
 
         <TextView
+            android:id="@+id/textoConteudoEducativo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/App.Text.Support"
-            android:text="@string/autocuidado_conteudo_pendente"
-            android:layout_marginTop="@dimen/spacing_lg" />
+            android:textAppearance="@style/App.Text.Body"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:autoLink="web"
+            android:linksClickable="true" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -25,6 +25,7 @@ import com.example.autocuidado.data.remote.firebase.FirebasePesoRepository;
 import com.example.autocuidado.data.repository.PerfilGestanteRepository;
 import com.example.autocuidado.model.Duvida;
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.IdadeGestacional;
 import com.example.autocuidado.model.PerfilGestante;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.service.peso.PeriodoPeso;
@@ -43,7 +44,6 @@ import com.google.firebase.firestore.ListenerRegistration;
 
 import java.text.NumberFormat;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -199,12 +199,13 @@ public final class HomeFragment extends Fragment {
         double valorImc = calculos.calcularIMC(gestante);
         imcInicial.setText(formatoIndicador.format(valorImc));
         imcInicial.setContentDescription(getString(R.string.dashboard_imc_format, valorImc));
-        long diasTotais = ChronoUnit.DAYS.between(gestante.getDataUltimaMenstruacao(), LocalDate.now());
+        IdadeGestacional idadeAtual = gestante.idadeGestacionalEm(LocalDate.now());
+        long diasTotais = idadeAtual.diasTotais();
         LinearProgressIndicator progresso = findViewById(R.id.progressoGestacional);
         progresso.setVisibility(diasTotais >= 0 ? View.VISIBLE : View.GONE);
         if (diasTotais >= 0) {
-            int semanas = (int) (diasTotais / 7);
-            int dias = (int) (diasTotais % 7);
+            int semanas = idadeAtual.semanasCompletas();
+            int dias = idadeAtual.diasRestantes();
             String semanasTexto = getResources().getQuantityString(
                     R.plurals.dashboard_gestation_weeks, semanas, semanas);
             String diasTexto = getResources().getQuantityString(

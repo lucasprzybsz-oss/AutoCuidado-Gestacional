@@ -3,7 +3,6 @@ package com.example.autocuidado.model;
 import com.example.autocuidado.validation.ValidadorCadastro;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -38,11 +37,12 @@ public class Gestante implements Serializable {
     }
 
     public int getIdadeGestacionalSemanas() {
-        return (int) ChronoUnit.WEEKS.between(
-                dataUltimaMenstruacao,
-                LocalDate.now()
-        );
+        return idadeGestacionalEm(LocalDate.now()).semanasCompletas();
     }
+    public IdadeGestacional idadeGestacionalEm(LocalDate data) {
+        return IdadeGestacional.entre(dataUltimaMenstruacao, data);
+    }
+
     public LocalDate getDataUltimaMenstruacao(){return dataUltimaMenstruacao;}
     public double getPesoPreGestacional(){return pesoPreGestacional;}
     public double getAltura(){return altura;}

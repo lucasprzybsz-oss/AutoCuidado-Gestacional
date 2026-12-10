@@ -72,7 +72,7 @@
     <string name="peso_data_registro_format">Data do registro: %1$s</string>
     <string name="peso_invalido">Informe um peso válido em kg.</string>
     <string name="peso_eixos">Semana gestacional × peso (kg)</string>
-    <string name="peso_semana_abreviada">%1$.0f sem</string>
+    <string name="peso_semana_abreviada">%1$d sem</string>
     <string name="peso_historico_titulo">Histórico de peso</string>
     <string name="duvidas_carregando">Carregando dúvidas…</string>
     <string name="perfil_nao_informado">Não informado</string>

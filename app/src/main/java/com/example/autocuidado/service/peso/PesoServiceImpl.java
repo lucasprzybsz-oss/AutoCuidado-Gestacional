@@ -2,10 +2,10 @@ package com.example.autocuidado.service.peso;
 
 import com.example.autocuidado.validation.ValidadorCadastro;
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.IdadeGestacional;
 import com.example.autocuidado.model.RegistroPeso;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 // Serviço que implementa as regras de cálculo do peso na gestação
@@ -58,7 +58,7 @@ public class PesoServiceImpl implements PesoService {
     }
 
     @Override
-    public double converter_data_semana(
+    public IdadeGestacional calcularIdadeGestacional(
             Gestante gestante,
             RegistroPeso registro
     ) {
@@ -68,8 +68,7 @@ public class PesoServiceImpl implements PesoService {
             );
         }
 
-        long dias = ChronoUnit.DAYS.between(gestante.getDataUltimaMenstruacao(), registro.getData());
-        return dias / 7.0;
+        return gestante.idadeGestacionalEm(registro.getData());
     }
 
 

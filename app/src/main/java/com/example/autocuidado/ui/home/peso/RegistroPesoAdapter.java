@@ -47,8 +47,8 @@ public final class RegistroPesoAdapter extends RecyclerView.Adapter<RegistroPeso
     @Override
     public void onBindViewHolder(@NonNull Linha linha, int position) {
         RegistroPeso registro = registros.get(position);
-        double semana = Math.floor(calculos.converter_data_semana(gestante, registro));
-        linha.semana.setText(linha.itemView.getContext().getString(R.string.painel_semana_ordinal, (int) semana));
+        int semana = calculos.calcularIdadeGestacional(gestante, registro).semanasCompletas();
+        linha.semana.setText(linha.itemView.getContext().getString(R.string.painel_semana_ordinal, semana));
         linha.data.setText(registro.getData().format(FORMATO_DATA));
         linha.peso.setText(linha.itemView.getContext().getString(R.string.dashboard_weight_format,
                 formatoPeso.format(registro.getPesoKg())));

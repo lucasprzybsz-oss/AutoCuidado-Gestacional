@@ -1,6 +1,7 @@
 package com.example.autocuidado.service.peso;
 
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.IdadeGestacional;
 import com.example.autocuidado.model.RegistroPeso;
 
 import java.time.LocalDate;
@@ -35,10 +36,11 @@ public interface PesoService {
     double calcularGanhoPeso(Gestante gestante, RegistroPeso registro);
 
 
-    double converter_data_semana(
-            Gestante gestante,
-            RegistroPeso registro
-    );
+    IdadeGestacional calcularIdadeGestacional(Gestante gestante, RegistroPeso registro);
+
+    default double converter_data_semana(Gestante gestante, RegistroPeso registro) {
+        return calcularIdadeGestacional(gestante, registro).semanasFracionarias();
+    }
 
 
 

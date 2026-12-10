@@ -1,6 +1,7 @@
 package com.example.autocuidado.service.peso;
 
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.IdadeGestacional;
 import com.example.autocuidado.model.RegistroPeso;
 import com.github.mikephil.charting.data.Entry;
 
@@ -27,8 +28,9 @@ public final class PesoChartService {
         List<Entry> pontos = new ArrayList<>();
         for (RegistroPeso registro : registros) {
             if (CALCULOS.validarDataRegistro(gestante, registro.getData())) {
-                float semana = (float) CALCULOS.converter_data_semana(gestante, registro);
-                pontos.add(new Entry(semana, (float) valor.applyAsDouble(registro)));
+                IdadeGestacional idade = CALCULOS.calcularIdadeGestacional(gestante, registro);
+                pontos.add(new Entry((float) idade.semanasFracionarias(),
+                        (float) valor.applyAsDouble(registro), idade));
             }
         }
         pontos.sort(Comparator.comparingDouble(Entry::getX));

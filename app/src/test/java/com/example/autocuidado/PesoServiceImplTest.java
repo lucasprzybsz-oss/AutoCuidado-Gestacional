@@ -1,6 +1,7 @@
 package com.example.autocuidado;
 
 import com.example.autocuidado.model.Gestante;
+import com.example.autocuidado.model.IdadeGestacional;
 import com.example.autocuidado.model.RegistroPeso;
 import com.example.autocuidado.service.peso.PesoServiceImpl;
 
@@ -17,6 +18,22 @@ public class PesoServiceImplTest {
     private final PesoServiceImpl servico = new PesoServiceImpl();
     private final LocalDate hoje = LocalDate.now();
     private final LocalDate dum = hoje.minusDays(185);
+    @Test
+    public void preservaSemanasCompletasAteAViradaDaSemana() {
+        LocalDate referencia = LocalDate.of(2025, 1, 1);
+        Gestante perfil = new Gestante(referencia, 68, 1.60, null, "Ana");
+        int[][] casos = {{30, 0}, {30, 3}, {30, 6}, {31, 0}};
+        for (int[] caso : casos) {
+            int semanas = caso[0];
+            int dias = caso[1];
+            RegistroPeso registro = new RegistroPeso(referencia.plusWeeks(semanas).plusDays(dias), 78);
+            IdadeGestacional idade = servico.calcularIdadeGestacional(perfil, registro);
+            assertEquals(semanas, idade.semanasCompletas());
+            assertEquals(dias, idade.diasRestantes());
+            assertEquals(semanas + dias / 7.0, idade.semanasFracionarias(), 1e-9);
+        }
+    }
+
     private final Gestante gestante = new Gestante(dum, 68, 1.60, hoje.minusYears(30), "Ana");
 
     @Test

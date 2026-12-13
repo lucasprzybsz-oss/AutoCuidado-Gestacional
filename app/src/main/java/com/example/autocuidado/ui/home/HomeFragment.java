@@ -66,7 +66,7 @@ public final class HomeFragment extends Fragment {
     private PerfilGestanteRepository perfis;
     private ListenerRegistration observacaoDuvidas;
     private boolean visivel;
-    private boolean salvando;
+    private ListenerRegistration observacaoPesos;
     private int versaoConsultaPeso;
     private LineChart grafico;
     private RegistroPesoAdapter adapter;
@@ -142,11 +142,7 @@ public final class HomeFragment extends Fragment {
         visivel = true;
         preencherContexto();
         atualizarGrafico();
-        if (!salvando) {
-            carregarPesos();
-        } else {
-            habilitarRegistro(false);
-        }
+        observarPesos();
         final View viewObservada = requireView();
 
     }
@@ -154,7 +150,7 @@ public final class HomeFragment extends Fragment {
     @Override
     public void onStop() {
         visivel = false;
-        versaoConsultaPeso++;
+        pararObservacaoPesos();
         if (observacaoDuvidas != null) {
             observacaoDuvidas.remove();
             observacaoDuvidas = null;
@@ -324,58 +320,46 @@ public final class HomeFragment extends Fragment {
         vazio.setVisibility(registros.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    private void carregarPesos() {
-        habilitarRegistro(false);
+    private void observarPesos() {
         TextView status = texto(R.id.statusCarregamentoPeso);
-        status.setText(R.string.peso_carregando);
-        status.setVisibility(View.VISIBLE);
         int versao = ++versaoConsultaPeso;
-        repositorio.listarDoServidor(uid, new Callback<List<RegistroPeso>>() {
-            @Override
-            public void onSuccess(List<RegistroPeso> pesos) {
-                if (telaAtiva() && versao == versaoConsultaPeso) {
-                    perfis.atualizarPesos(uid, pesos);
-                    mostrarRegistros(pesos);
-                    status.setVisibility(View.GONE);
-                    habilitarRegistro(true);
-                }
+        observacaoPesos = repositorio.observar(uid, (pesos, confirmado) -> {
+            if (!telaAtiva() || versao != versaoConsultaPeso) {
+                return;
             }
-
-            @Override
-            public void onError(Exception erro) {
-                if (telaAtiva() && versao == versaoConsultaPeso) {
-                    status.setText(R.string.peso_erro_carregar);
-                    if (registros.isEmpty()) {
-                        grafico.setNoDataText(getString(R.string.peso_erro_carregar));
-                        grafico.setContentDescription(getString(R.string.peso_erro_carregar));
-                        grafico.invalidate();
-                    }
-                    habilitarRegistro(true);
-                }
+            if (confirmado) {
+                perfis.atualizarPesos(uid, pesos);
+            }
+            mostrarRegistros(pesos);
+            status.setVisibility(View.GONE);
+        }, erro -> {
+            if (telaAtiva() && versao == versaoConsultaPeso) {
+                status.setText(R.string.peso_erro_carregar);
+                status.setVisibility(View.VISIBLE);
             }
         });
     }
 
+    private void pararObservacaoPesos() {
+        versaoConsultaPeso++;
+        if (observacaoPesos != null) {
+            observacaoPesos.remove();
+            observacaoPesos = null;
+        }
+    }
+
     private void salvarPeso(RegistroPeso registro) {
-        if (!telaAtiva() || salvando) {
+        if (!telaAtiva()) {
             return;
         }
-        salvando = true;
-        habilitarRegistro(false);
-        repositorio.salvar(uid, gestante, registro, new Callback<Void>() {
+        String uidRegistro = uid;
+        repositorio.salvar(uidRegistro, gestante, registro, new Callback<Void>() {
             @Override
-            public void onSuccess(Void ignorado) {
-                salvando = false;
-                if (telaAtiva()) {
-                    carregarPesos();
-                }
-            }
+            public void onSuccess(Void ignorado) {}
 
             @Override
             public void onError(Exception erro) {
-                salvando = false;
-                if (telaAtiva()) {
-                    habilitarRegistro(true);
+                if (telaAtiva() && uidRegistro.equals(uid)) {
                     Toast.makeText(requireContext(), R.string.peso_erro_salvar,
                             Toast.LENGTH_LONG).show();
                 }
@@ -389,14 +373,10 @@ public final class HomeFragment extends Fragment {
                 && !requireActivity().isFinishing();
     }
 
-    private void habilitarRegistro(boolean habilitado) {
-        findViewById(R.id.btnRegistrarPeso).setEnabled(habilitado);
-    }
-
     @Override
     public void onDestroyView() {
         visivel = false;
-        versaoConsultaPeso++;
+        pararObservacaoPesos();
         if (observacaoDuvidas != null) {
             observacaoDuvidas.remove();
             observacaoDuvidas = null;

@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import com.example.autocuidado.data.mapper.PerfilGestanteJsonService;
 import com.google.firebase.Timestamp;
@@ -21,6 +23,10 @@ import com.example.autocuidado.model.Gestante;
 import com.example.autocuidado.service.peso.PesoServiceImpl;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
+import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.Source;
 
 //Responsabilidade: Rodrigo
@@ -63,11 +69,8 @@ public class FirebasePesoRepository implements PesoRepository {
         Map<String, Object> dados = PerfilGestanteJsonService.pesoParaFirestore(r);
         dados.put("criadoEm", FieldValue.serverTimestamp());
 
-        db.collection("gestantes")
-                .document(uidLimpo)
-                .collection("registrosPeso")
-                .add(dados)
-                .addOnSuccessListener(documentReference -> cb.onSuccess(null))
+        registros(uidLimpo).document().set(dados)
+                .addOnSuccessListener(ignorado -> cb.onSuccess(null))
                 .addOnFailureListener(cb::onError);
     }
 
@@ -76,8 +79,27 @@ public class FirebasePesoRepository implements PesoRepository {
         listar(uid, Source.DEFAULT, cb);
     }
 
-    public void listarDoServidor(String uid, Callback<List<RegistroPeso>> cb) {
-        listar(uid, Source.SERVER, cb);
+    public ListenerRegistration observar(String uid,
+                                         BiConsumer<List<RegistroPeso>, Boolean> aoAtualizar,
+                                         Consumer<Exception> aoFalhar) {
+        return registros(uid).addSnapshotListener(MetadataChanges.INCLUDE, (snapshot, erro) -> {
+            if (erro != null) {
+                aoFalhar.accept(erro);
+                return;
+            }
+
+            boolean confirmado = !snapshot.getMetadata().isFromCache()
+                    && !snapshot.getMetadata().hasPendingWrites();
+            try {
+                aoAtualizar.accept(converter(snapshot), confirmado);
+            } catch (RuntimeException erroDeLeitura) {
+                aoFalhar.accept(erroDeLeitura);
+            }
+        });
+    }
+
+    private CollectionReference registros(String uid) {
+        return db.collection("gestantes").document(uid.trim()).collection("registrosPeso");
     }
 
     private void listar(String uid, Source origem, Callback<List<RegistroPeso>> cb) {
@@ -88,41 +110,40 @@ public class FirebasePesoRepository implements PesoRepository {
             cb.onError(new IllegalArgumentException("UID não pode ser nulo ou em branco."));
             return;
         }
+        registros(uid).get(origem).addOnSuccessListener(snapshot -> {
+            List<RegistroPeso> pesos;
+            try {
+                pesos = converter(snapshot);
+            } catch (RuntimeException erro) {
+                cb.onError(erro);
+                return;
+            }
+            cb.onSuccess(pesos);
+        }).addOnFailureListener(cb::onError);
+    }
 
-        String uidLimpo = uid.trim();
+    private List<RegistroPeso> converter(QuerySnapshot snapshot) {
+        List<QueryDocumentSnapshot> documentos = new ArrayList<>();
+        for (QueryDocumentSnapshot doc : snapshot) {
+            documentos.add(doc);
+        }
+        documentos.sort(Comparator
+                .comparing((QueryDocumentSnapshot doc) -> doc.getString("data"),
+                        Comparator.nullsFirst(Comparator.naturalOrder()))
+                .thenComparing(doc -> doc.getTimestamp("criadoEm",
+                                ServerTimestampBehavior.ESTIMATE),
+                        Comparator.nullsFirst(Comparator.<Timestamp>naturalOrder()))
+                .thenComparing(QueryDocumentSnapshot::getId));
 
-        db.collection("gestantes")
-                .document(uidLimpo)
-                .collection("registrosPeso")
-                .get(origem)
-                .addOnSuccessListener(querySnapshot -> {
-                    List<RegistroPeso> registros = new ArrayList<>();
-
-                    List<QueryDocumentSnapshot> documentos = new ArrayList<>();
-                    for (QueryDocumentSnapshot doc : querySnapshot) {
-                        documentos.add(doc);
-                    }
-                    try {
-                        documentos.sort(Comparator
-                                .comparing((QueryDocumentSnapshot doc) -> doc.getString("data"),
-                                        Comparator.nullsFirst(Comparator.naturalOrder()))
-                                .thenComparing(doc -> doc.getTimestamp("criadoEm",
-                                                ServerTimestampBehavior.ESTIMATE),
-                                        Comparator.nullsFirst(Comparator.<Timestamp>naturalOrder())));
-                        for (QueryDocumentSnapshot doc : documentos) {
-                            String data = doc.getString("data");
-                            Double peso = doc.getDouble("pesoKg");
-                            if (!ValidadorCadastro.registroPesoValido(data, peso)) {
-                                throw new IllegalStateException("Registro de peso inválido: " + doc.getId());
-                            }
-                            registros.add(new RegistroPeso(LocalDate.parse(data), peso));
-                        }
-                    } catch (RuntimeException erro) {
-                        cb.onError(erro);
-                        return;
-                    }
-                    cb.onSuccess(registros);
-                })
-                .addOnFailureListener(cb::onError);
+        List<RegistroPeso> pesos = new ArrayList<>();
+        for (QueryDocumentSnapshot doc : documentos) {
+            String data = doc.getString("data");
+            Double peso = doc.getDouble("pesoKg");
+            if (!ValidadorCadastro.registroPesoValido(data, peso)) {
+                throw new IllegalStateException("Registro de peso inválido: " + doc.getId());
+            }
+            pesos.add(new RegistroPeso(LocalDate.parse(data), peso));
+        }
+        return pesos;
     }
 }

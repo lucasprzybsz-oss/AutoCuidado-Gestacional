@@ -25,7 +25,12 @@ final class EscalasGraficoPeso {
         double primeira = Math.floor(inicio / intervalo);
         double ultima = Math.ceil(fim / intervalo);
 
-        return new EscalaVertical((float) (primeira * intervalo), (float) (ultima * intervalo));
+        float minimo = (float) Math.max(-Float.MAX_VALUE, primeira * intervalo);
+        float maximo = (float) Math.min(Float.MAX_VALUE, ultima * intervalo);
+        if (!Float.isFinite(maximo - minimo) && menor >= 0) {
+            minimo = 0;
+        }
+        return new EscalaVertical(minimo, maximo);
     }
 
     private static double intervaloRegular(double ideal) {

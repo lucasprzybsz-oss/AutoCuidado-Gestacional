@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public final class ChartPesoConfig {
     private ChartPesoConfig() {}
@@ -197,6 +198,9 @@ public final class ChartPesoConfig {
         eixo.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float valor) {
+                if (!Float.isFinite(valor)) {
+                    return "";
+                }
                 String texto = formato.format(new BigDecimal(Float.toString(valor)));
                 return imc ? texto : grafico.getContext().getString(R.string.dashboard_weight_format, texto);
             }
@@ -210,14 +214,17 @@ public final class ChartPesoConfig {
 
     public static void atualizar(LineChart grafico, List<Entry> pontos, int legenda, int descricao) {
         Context context = grafico.getContext();
-        if (pontos.isEmpty()) {
+        List<Entry> pontosValidos = pontos.stream()
+                .filter(ponto -> Float.isFinite(ponto.getX()) && Float.isFinite(ponto.getY()))
+                .collect(Collectors.toList());
+        if (pontosValidos.isEmpty()) {
             grafico.clear();
             grafico.invalidate();
             return;
         }
 
         int corLinha = ContextCompat.getColor(context, R.color.chart_line);
-        LineDataSet serie = new LineDataSet(pontos, context.getString(legenda));
+        LineDataSet serie = new LineDataSet(pontosValidos, context.getString(legenda));
         serie.setAxisDependency(YAxis.AxisDependency.LEFT);
         serie.setColor(corLinha);
         serie.setLineWidth(2.5f);

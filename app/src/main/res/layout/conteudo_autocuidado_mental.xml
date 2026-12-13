@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_emocoes" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_acompanhamento" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_cuidados" />
+
+    <View style="@style/App.Artigo.Divisor" />
+
+    <TextView
+        style="@style/App.Artigo.Secao"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:text="@string/autocuidado_mental_ajuda" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_sinais" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_atencao_imediata" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_mental_cuidado_individual" />
+
+    <LinearLayout style="@style/App.Artigo.Destaque">
+
+        <TextView
+            style="@style/App.Artigo.TituloDestaque"
+            android:text="@string/autocuidado_mental_atencao" />
+
+        <TextView
+            style="@style/App.Artigo.Paragrafo"
+            android:text="@string/autocuidado_mental_tratamento" />
+    </LinearLayout>
+</merge>

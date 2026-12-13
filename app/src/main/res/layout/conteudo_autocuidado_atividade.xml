@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_atividade_limites" />
+
+    <View style="@style/App.Artigo.Divisor" />
+
+    <TextView
+        style="@style/App.Artigo.Secao"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:text="@string/autocuidado_atividade_recomendadas" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:drawableStart="@drawable/ic_autocuidado_caminhada"
+        android:text="@string/autocuidado_atividade_caminhada" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:drawableStart="@drawable/ic_autocuidado_alongamento"
+        android:text="@string/autocuidado_atividade_alongamento" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:drawableStart="@drawable/ic_autocuidado_agua"
+        android:text="@string/autocuidado_atividade_agua" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:drawableStart="@drawable/ic_autocuidado_fortalecimento"
+        android:text="@string/autocuidado_atividade_fortalecimento" />
+
+    <LinearLayout style="@style/App.Artigo.Destaque">
+
+        <TextView
+            style="@style/App.Artigo.TituloDestaque"
+            android:text="@string/autocuidado_atividade_dica" />
+
+        <TextView
+            style="@style/App.Artigo.Paragrafo"
+            android:text="@string/autocuidado_atividade_intensidade" />
+
+        <TextView
+            style="@style/App.Artigo.Paragrafo"
+            android:text="@string/autocuidado_atividade_duracao" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/App.Artigo.Secao"
+        android:text="@string/autocuidado_atividade_cuidados" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_atividade_roupas" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_atividade_quedas" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_atividade_calor" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_atividade_orientacao" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_atividade_sinais" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_atividade_encerramento" />
+</merge>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="@color/color_autocuidado_atividade"
+        android:pathData="M8,0H24Q32,0 32,8V24Q32,32 24,32H8Q0,32 0,24V8Q0,0 8,0Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/color_title"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16,7a1.5,1.5 0,1 1,0,-3a1.5,1.5 0,1 1,0,3 M15,10l-3,5 3,3v6 M14,11l4,3h3 M14,10l-4,2 -2,4 M12,16l-2,4 -3,3" />
+</vector>

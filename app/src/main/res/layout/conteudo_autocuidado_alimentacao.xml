@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_preferencias" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_ultraprocessados" />
+
+    <View style="@style/App.Artigo.Divisor" />
+
+    <TextView
+        style="@style/App.Artigo.Secao"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:text="@string/autocuidado_alimentacao_cuidados" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_alimentacao_agua" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_alimentacao_maos" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_alimentacao_higiene" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_alimentacao_cozimento" />
+
+    <TextView
+        style="@style/App.Artigo.Topico"
+        android:text="@string/autocuidado_alimentacao_conservacao" />
+
+    <TextView
+        style="@style/App.Artigo.Secao"
+        android:text="@string/autocuidado_alimentacao_mudancas" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_escolhas" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_temperos" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_refeicoes" />
+
+    <TextView
+        style="@style/App.Artigo.Paragrafo"
+        android:text="@string/autocuidado_alimentacao_enjoos" />
+
+    <LinearLayout style="@style/App.Artigo.Destaque">
+
+        <TextView
+            style="@style/App.Artigo.TituloDestaque"
+            android:text="@string/autocuidado_alimentacao_acesso" />
+
+        <TextView
+            style="@style/App.Artigo.Paragrafo"
+            android:text="@string/autocuidado_alimentacao_direito" />
+
+        <TextView
+            style="@style/App.Artigo.Paragrafo"
+            android:text="@string/autocuidado_alimentacao_apoio" />
+    </LinearLayout>
+</merge>

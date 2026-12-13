@@ -1,46 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_background"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/voltarAutocuidado"
+        style="@style/App.Button.Link"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_md">
+        android:layout_marginStart="@dimen/spacing_xs"
+        android:contentDescription="@string/autocuidado_voltar"
+        android:text="@string/autocuidado_titulo"
+        android:textColor="@color/color_title"
+        android:textSize="@dimen/text_body"
+        app:icon="@drawable/ic_register_back"
+        app:iconPadding="@dimen/spacing_sm"
+        app:iconSize="20dp"
+        app:iconTint="@color/color_title" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/voltarAutocuidado"
-            style="@style/App.Button.Link"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/autocuidado_voltar" />
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/rolagemConteudoEducativo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <TextView
-            android:id="@+id/tituloConteudoEducativo"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/App.Text.Title"
-            android:accessibilityHeading="true" />
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_sm"
+            android:paddingBottom="@dimen/spacing_lg">
 
-        <TextView
-            android:id="@+id/descricaoConteudoEducativo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="@style/App.Text.Body"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:lineSpacingExtra="@dimen/spacing_xs" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cabecalhoConteudoEducativo"
+                style="@style/App.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/radius_medium"
+                tools:cardBackgroundColor="@color/color_autocuidado_atividade">
 
-        <TextView
-            android:id="@+id/textoConteudoEducativo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="@style/App.Text.Body"
-            android:layout_marginTop="@dimen/spacing_lg"
-            android:autoLink="web"
-            android:linksClickable="true" />
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_md">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito_semibold"
+                            android:text="@string/autocuidado_titulo"
+                            android:textAllCaps="true"
+                            android:textAppearance="@style/App.Text.Small"
+                            android:textColor="@color/color_title" />
+
+                        <TextView
+                            android:id="@+id/tituloConteudoEducativo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:accessibilityHeading="true"
+                            android:textAppearance="@style/App.Text.Title"
+                            tools:text="@string/autocuidado_atividade" />
+
+                        <TextView
+                            android:id="@+id/descricaoConteudoEducativo"
+                            style="@style/App.Artigo.Texto"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            tools:text="@string/autocuidado_atividade_resumo" />
+                    </LinearLayout>
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ilustracaoConteudoEducativo"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_marginStart="@dimen/spacing_input"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/App.Artigo.FormaIlustracao"
+                        tools:src="@drawable/ilustracao_autocuidado_atividade" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/textoConteudoEducativo"
+                style="@style/App.Artigo.Paragrafo"
+                tools:text="@string/autocuidado_atividade_abertura" />
+
+            <LinearLayout
+                android:id="@+id/secoesConteudoEducativo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <View style="@style/App.Artigo.Divisor" />
+
+            <TextView
+                style="@style/App.Artigo.Secao"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="@string/autocuidado_referencias" />
+
+            <TextView
+                android:id="@+id/referenciaCaderneta"
+                style="@style/App.Artigo.Referencia"
+                android:text="@string/autocuidado_fonte_caderneta" />
+
+            <TextView
+                android:id="@+id/referenciaGuiaAtividade"
+                style="@style/App.Artigo.Referencia"
+                android:text="@string/autocuidado_fonte_guia_atividade"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
